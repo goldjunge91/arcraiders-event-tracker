@@ -20,10 +20,16 @@
       --primary: #38bdf8;
       --success: #10b981;
     }
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       background-color: var(--background);
       color: var(--foreground);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .nav-tab {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .timeline-scroll::-webkit-scrollbar {
       height: 9px;
@@ -48,26 +54,116 @@
     }
   </style>
 </head>
-<body class="p-3 md:p-6 min-h-screen">
-  <div class="max-w-[1600px] mx-auto space-y-6">
+<body class="min-h-screen bg-[#090a0f] text-[var(--foreground)] antialiased selection:bg-amber-500/30 selection:text-amber-200">
 
-    <!-- Top Regional World Clocks -->
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-xl">
-      <div class="flex items-center justify-between mb-3 border-b border-[var(--border)] pb-2.5">
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Global Server & Rotation Clocks
-          </span>
+  <!-- ============================================================ -->
+  <!-- 1. STICKY TOP APP NAVIGATION & ACTION BAR                   -->
+  <!-- ============================================================ -->
+  <nav class="sticky top-0 z-50 backdrop-blur-xl bg-[#090a0f]/95 border-b border-[var(--border)] px-3 sm:px-6 py-2.5 transition-all shadow-2xl">
+    <div class="max-w-[1600px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      
+      <!-- Left: Logo, Title & Live Status -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer select-none group" onclick="setTab('timeline')" title="ARC Raiders Rotation Intel">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 flex items-center justify-center font-black text-black text-xs tracking-tighter shadow-[0_0_15px_rgba(245,158,11,0.35)] flex-shrink-0 group-hover:scale-105 transition">
+            ARC
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-sm sm:text-base text-white tracking-wide">ARC RAIDERS</span>
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 uppercase">LIVE TRACKER</span>
+            </div>
+            <div class="text-[10px] text-[var(--muted)] flex items-center gap-1.5 font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Global Server Matrix · 5 Regions</span>
+            </div>
+          </div>
         </div>
-        <div class="text-[11px] text-[var(--muted)] flex items-center gap-2">
-          <span class="bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded font-mono text-[10px]">Auto-Synced every 15m</span>
-          <span class="text-emerald-400 font-semibold flex items-center gap-1">● Live</span>
+
+        <!-- Inline Mini World Clock Ticker -->
+        <div id="miniClockTicker" class="hidden xl:flex items-center gap-2.5 text-[11px] font-mono bg-slate-950/80 border border-slate-800/80 px-3 py-1 rounded-xl text-slate-300 shadow-inner">
+          <span class="text-amber-400 font-bold flex items-center gap-1"><span>🇪🇺</span> CET <span id="mini-clock-europe" class="text-white">--:--</span></span>
+          <span class="text-slate-700">|</span>
+          <span class="text-sky-400 font-semibold flex items-center gap-1"><span>🇺🇸</span> ET <span id="mini-clock-na" class="text-white">--:--</span></span>
+          <span class="text-slate-700">|</span>
+          <span class="text-emerald-400 font-semibold flex items-center gap-1"><span>🇧🇷</span> BRT <span id="mini-clock-sa" class="text-white">--:--</span></span>
+          <span class="text-slate-700">|</span>
+          <span class="text-purple-400 font-semibold flex items-center gap-1"><span>🇦🇺</span> AEDT <span id="mini-clock-oceania" class="text-white">--:--</span></span>
+          <span class="text-slate-700">|</span>
+          <span class="text-rose-400 font-semibold flex items-center gap-1"><span>🇯🇵</span> JST <span id="mini-clock-asia" class="text-white">--:--</span></span>
+        </div>
+
+        <!-- World Clocks Toggle Button -->
+        <button onclick="toggleWorldClocksBar()" id="btn-toggle-clocks" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900/90 border border-slate-700/80 hover:border-slate-500 text-slate-300 hover:text-white flex items-center gap-1.5 transition ml-auto lg:ml-0 shadow-sm" title="Toggle detailed 5-region server clocks">
+          <span>⏰</span>
+          <span class="hidden sm:inline">World Clocks</span>
+          <span id="clocks-toggle-chevron" class="text-[10px] text-amber-400 font-mono transition-transform duration-200">▼</span>
+        </button>
+      </div>
+
+      <!-- Center: Segmented Glowing Navigation Tabs -->
+      <div class="flex items-center bg-slate-950/90 p-1 rounded-2xl border border-slate-800/90 overflow-x-auto shadow-inner self-stretch lg:self-auto gap-1">
+        <button onclick="setTab('timeline')" id="tab-timeline" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-[0_0_12px_rgba(245,158,11,0.2)]">
+          <span>📅</span>
+          <span>Timeline Grid</span>
+        </button>
+        <button onclick="setTab('schedule')" id="tab-schedule" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--muted)] hover:text-white hover:bg-slate-900 transition-all flex items-center gap-1.5 whitespace-nowrap border border-transparent">
+          <span>⏰</span>
+          <span>World Schedule</span>
+        </button>
+        <button onclick="setTab('frequency')" id="tab-frequency" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--muted)] hover:text-white hover:bg-slate-900 transition-all flex items-center gap-1.5 whitespace-nowrap border border-transparent">
+          <span>⚔️</span>
+          <span>Comparisons</span>
+        </button>
+        <button onclick="setTab('matrix')" id="tab-matrix" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--muted)] hover:text-white hover:bg-slate-900 transition-all flex items-center gap-1.5 whitespace-nowrap border border-transparent">
+          <span>🎯</span>
+          <span>Event Deep Dive</span>
+        </button>
+      </div>
+
+      <!-- Right: Global Timeframe & Search Input -->
+      <div class="flex items-center gap-2 self-stretch lg:self-auto justify-end">
+        <!-- History Dropdown -->
+        <div class="flex items-center bg-slate-900/90 border border-slate-700/80 rounded-xl px-2.5 py-1 text-xs shadow-sm">
+          <select id="selectedTimeframe" onchange="renderAll()" class="bg-transparent text-white font-semibold text-xs focus:outline-none cursor-pointer">
+            <option value="ALL" selected>📅 All Recorded History</option>
+            <option value="TODAY">⚡ Today (Up to Now)</option>
+            <option value="WEEK">🗓️ Last 7 Days</option>
+          </select>
+        </div>
+
+        <!-- Global Search Input -->
+        <div class="relative">
+          <input 
+            id="searchInput" 
+            type="text" 
+            placeholder="Search condition or map..." 
+            class="bg-slate-900/90 border border-slate-700/80 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-[var(--muted)] focus:outline-none focus:border-amber-400 w-40 sm:w-52 transition shadow-sm"
+            oninput="renderAll()"
+          />
+          <span class="absolute left-2.5 top-2 text-[var(--muted)] text-xs pointer-events-none">🔍</span>
         </div>
       </div>
 
+    </div>
+  </nav>
+
+  <!-- Expandable Full Regional World Clocks Drawer -->
+  <div id="worldClocksPanel" class="hidden border-b border-[var(--border)] bg-slate-950/90 py-4 px-3 md:px-6 transition-all duration-300">
+    <div class="max-w-[1600px] mx-auto">
+      <div class="flex items-center justify-between mb-2.5 text-xs text-[var(--muted)]">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Detailed Server & Rotation Clocks
+        </span>
+        <span class="font-mono text-[10px] bg-slate-900 border border-slate-800 px-2 py-0.5 rounded text-slate-400">
+          Auto-Synced every 15m with official game servers
+        </span>
+      </div>
+
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        <div class="bg-slate-900/80 border border-amber-500/20 rounded-xl p-3.5 flex flex-col justify-between">
+        <!-- Europe -->
+        <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-white flex items-center gap-1.5 text-sm">🇪🇺 Europe</span>
             <span class="text-[10px] text-amber-400 font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30">CET (UTC+1)</span>
@@ -76,7 +172,8 @@
           <div class="text-[10px] text-[var(--muted)]">Primary Reference</div>
         </div>
 
-        <div class="bg-slate-900/80 border border-sky-500/20 rounded-xl p-3.5 flex flex-col justify-between">
+        <!-- North America -->
+        <div class="bg-slate-900/90 border border-sky-500/30 rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-white flex items-center gap-1.5 text-sm">🇺🇸 North America</span>
             <span class="text-[10px] text-sky-400 font-mono font-bold px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/30">ET (UTC-5)</span>
@@ -85,7 +182,8 @@
           <div class="text-[10px] text-[var(--muted)]">US East & West</div>
         </div>
 
-        <div class="bg-slate-900/80 border border-emerald-500/20 rounded-xl p-3.5 flex flex-col justify-between">
+        <!-- South America -->
+        <div class="bg-slate-900/90 border border-emerald-500/30 rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-white flex items-center gap-1.5 text-sm">🇧🇷 South America</span>
             <span class="text-[10px] text-emerald-400 font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30">BRT (UTC-3)</span>
@@ -94,7 +192,8 @@
           <div class="text-[10px] text-[var(--muted)]">Brazil & LatAm</div>
         </div>
 
-        <div class="bg-slate-900/80 border border-purple-500/20 rounded-xl p-3.5 flex flex-col justify-between">
+        <!-- Oceania -->
+        <div class="bg-slate-900/90 border border-purple-500/30 rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-white flex items-center gap-1.5 text-sm">🇦🇺 Oceania</span>
             <span class="text-[10px] text-purple-400 font-mono font-bold px-1.5 py-0.5 rounded bg-purple-500/10 border border-purple-500/30">AEDT (UTC+11)</span>
@@ -103,7 +202,8 @@
           <div class="text-[10px] text-[var(--muted)]">Sydney / Melbourne</div>
         </div>
 
-        <div class="bg-slate-900/80 border border-rose-500/20 rounded-xl p-3.5 flex flex-col justify-between">
+        <!-- Asia -->
+        <div class="bg-slate-900/90 border border-rose-500/30 rounded-xl p-3.5 flex flex-col justify-between shadow-sm">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-white flex items-center gap-1.5 text-sm">🇯🇵 Asia</span>
             <span class="text-[10px] text-rose-400 font-mono font-bold px-1.5 py-0.5 rounded bg-rose-500/10 border border-rose-500/30">JST (UTC+9)</span>
@@ -113,9 +213,13 @@
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Main Header -->
-    <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border)] pb-5">
+  <!-- Main Content Container -->
+  <main class="max-w-[1600px] mx-auto p-3 sm:p-6 space-y-6">
+
+    <!-- Page Context Banner -->
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
       <div>
         <div class="flex items-center gap-3">
           <span class="px-2.5 py-0.5 text-xs font-bold uppercase rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
@@ -127,46 +231,17 @@
           Event Timeline & Map Rotation Matrix
         </h1>
         <p class="text-xs md:text-sm text-[var(--muted)] mt-0.5">
-          Left column (<span class="text-slate-300 font-semibold">CONDITION & REGIONS</span>) remains fixed while the recorded timeline scrolls through past and current slots.
+          Left column (<span class="text-slate-300 font-semibold">CONDITION & REGIONS</span>) remains fixed while the recorded timeline scrolls through past and current rotations.
         </p>
       </div>
 
-      <!-- Controls: History filter & Search -->
-      <div class="flex flex-wrap items-center gap-3">
-        <div class="flex items-center bg-[var(--card)] border border-[var(--border)] rounded-xl p-1 text-xs">
-          <span class="text-[11px] text-[var(--muted)] px-2 font-semibold">History:</span>
-          <select id="selectedTimeframe" onchange="renderAll()" class="bg-slate-900 text-white font-medium rounded-lg px-2.5 py-1.5 focus:outline-none border border-slate-700 cursor-pointer">
-            <option value="ALL" selected>📅 All Recorded History (Up to Now)</option>
-            <option value="TODAY">⚡ Today (Up to Now)</option>
-            <option value="WEEK">🗓️ Last 7 Days</option>
-          </select>
-        </div>
-
-        <input 
-          id="searchInput" 
-          type="text" 
-          placeholder="Search condition or map..." 
-          class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2 text-xs text-white placeholder:text-[var(--muted)] focus:outline-none focus:border-amber-400 w-56 transition"
-          oninput="renderAll()"
-        />
+      <div class="flex items-center gap-3 text-xs text-[var(--muted)] self-start md:self-auto">
+        <span class="bg-slate-900 border border-slate-800 text-slate-300 px-3 py-1.5 rounded-xl font-mono text-[11px] flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Auto-Synced every 15m
+        </span>
       </div>
     </header>
-
-    <!-- Navigation Tabs -->
-    <div class="flex border-b border-[var(--border)] gap-6 text-xs md:text-sm font-semibold overflow-x-auto">
-      <button onclick="setTab('timeline')" id="tab-timeline" class="pb-3 text-amber-400 border-b-2 border-amber-400 transition flex items-center gap-1.5 whitespace-nowrap">
-        📅 Interactive Timeline Grid
-      </button>
-      <button onclick="setTab('schedule')" id="tab-schedule" class="pb-3 text-[var(--muted)] hover:text-white transition flex items-center gap-1.5 whitespace-nowrap">
-        ⏰ World Schedule Table
-      </button>
-      <button onclick="setTab('frequency')" id="tab-frequency" class="pb-3 text-[var(--muted)] hover:text-white transition flex items-center gap-1.5 whitespace-nowrap">
-        ⚔️ Custom Comparisons
-      </button>
-      <button onclick="setTab('matrix')" id="tab-matrix" class="pb-3 text-[var(--muted)] hover:text-white transition flex items-center gap-1.5 whitespace-nowrap">
-        🎯 Single Event Deep Dive
-      </button>
-    </div>
 
     <!-- TAB 1: INTERACTIVE TIMELINE GRID -->
     <div id="view-timeline" class="space-y-4">
@@ -255,7 +330,7 @@
               <h2 class="text-lg font-bold text-white">Custom Comparison Studio</h2>
             </div>
             <p class="text-xs text-[var(--muted)] mt-0.5">
-              Direct head-to-head analysis by occurrences (Anzahl), presence rates, downtime & sector distributions.
+              Direct head-to-head analysis by occurrences (rotation volume), presence rates, downtime & sector distributions.
             </p>
           </div>
 
@@ -851,7 +926,12 @@
 
     </div>
 
-  </div>
+  </main>
+
+  <!-- Floating Back to Top Button -->
+  <button id="btnBackToTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl bg-amber-500/90 hover:bg-amber-400 text-black font-black flex items-center justify-center shadow-lg shadow-amber-500/25 transition-all opacity-0 pointer-events-none translate-y-3 cursor-pointer" title="Back to Top">
+    ▲
+  </button>
 
   <script src="frequency-uptime.js"></script>
   <script>
@@ -935,22 +1015,128 @@
       renderTimelineGrid();
     }
 
-    function setTab(tabName) {
+    const TAB_HASH_MAP = {
+      timeline: 'timeline',
+      schedule: 'schedule',
+      frequency: 'compare',
+      matrix: 'deepdive'
+    };
+
+    const HASH_TAB_MAP = {
+      '#timeline': 'timeline',
+      '#schedule': 'schedule',
+      '#compare': 'frequency',
+      '#comparisons': 'frequency',
+      '#deepdive': 'matrix',
+      '#deep-dive': 'matrix',
+      '#intel': 'matrix'
+    };
+
+    function setTab(tabName, updateHash = true) {
       ['timeline', 'schedule', 'frequency', 'matrix'].forEach(t => {
         const el = document.getElementById(`view-${t}`);
         if (el) el.classList.add("hidden");
         const btn = document.getElementById(`tab-${t}`);
         if (btn) {
-          btn.classList.remove("text-amber-400", "border-b-2", "border-amber-400");
-          btn.classList.add("text-[var(--muted)]");
+          btn.classList.remove("bg-amber-500/20", "text-amber-300", "border-amber-500/40", "shadow-[0_0_12px_rgba(245,158,11,0.2)]", "font-bold");
+          btn.classList.add("text-[var(--muted)]", "border-transparent", "hover:text-white", "hover:bg-slate-900");
         }
       });
       const targetView = document.getElementById(`view-${tabName}`);
       if (targetView) targetView.classList.remove("hidden");
       const activeBtn = document.getElementById(`tab-${tabName}`);
       if (activeBtn) {
-        activeBtn.classList.remove("text-[var(--muted)]");
-        activeBtn.classList.add("text-amber-400", "border-b-2", "border-amber-400");
+        activeBtn.classList.remove("text-[var(--muted)]", "border-transparent", "hover:text-white", "hover:bg-slate-900");
+        activeBtn.classList.add("bg-amber-500/20", "text-amber-300", "border-amber-500/40", "shadow-[0_0_12px_rgba(245,158,11,0.2)]", "font-bold");
+      }
+
+      if (updateHash && TAB_HASH_MAP[tabName]) {
+        const targetHash = '#' + TAB_HASH_MAP[tabName];
+        if (window.location.hash !== targetHash) {
+          history.replaceState(null, '', targetHash);
+        }
+      }
+    }
+
+    function handleHashRouting() {
+      const fullHash = window.location.hash || '';
+      const baseHash = fullHash.toLowerCase().split('?')[0].split('&')[0];
+      const targetTab = HASH_TAB_MAP[baseHash];
+      if (targetTab) {
+        setTab(targetTab, false);
+      }
+
+      // Check if hash contains event parameter, e.g. #deepdive?event=Harvester
+      const match = fullHash.match(/[?&]event=([^&]+)/i);
+      if (match) {
+        const eventName = decodeURIComponent(match[1]);
+        if (ALL_KNOWN_CONDITIONS.includes(eventName)) {
+          navigateToDeepDive(eventName);
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', handleHashRouting);
+
+    function navigateToDeepDive(cond) {
+      if (cond) {
+        currentIntelCondition = cond;
+        const select = document.getElementById("intelConditionSelect");
+        if (select) select.value = cond;
+      }
+      setTab('matrix');
+      renderAll();
+      const targetView = document.getElementById("view-matrix");
+      if (targetView) {
+        window.scrollTo({ top: targetView.offsetTop - 75, behavior: 'smooth' });
+      }
+    }
+
+    function navigateToCompare(eventA, eventB) {
+      setTab('frequency');
+      setCompareMode('events');
+      if (eventA) {
+        currentDuelA = eventA;
+        const selA = document.getElementById("duelSelectA");
+        if (selA) selA.value = eventA;
+      }
+      if (eventB) {
+        currentDuelB = eventB;
+        const selB = document.getElementById("duelSelectB");
+        if (selB) selB.value = eventB;
+      }
+      onDuelChange();
+      const targetView = document.getElementById("view-frequency");
+      if (targetView) {
+        window.scrollTo({ top: targetView.offsetTop - 75, behavior: 'smooth' });
+      }
+    }
+
+    function navigateToTimeline(cond) {
+      setTab('timeline');
+      if (cond) {
+        expandedEvents.add(cond);
+      }
+      renderTimelineGrid();
+      const targetView = document.getElementById("view-timeline");
+      if (targetView) {
+        window.scrollTo({ top: targetView.offsetTop - 75, behavior: 'smooth' });
+      }
+    }
+
+    function toggleWorldClocksBar() {
+      const panel = document.getElementById("worldClocksPanel");
+      const chevron = document.getElementById("clocks-toggle-chevron");
+      if (!panel) return;
+      const isHidden = panel.classList.contains("hidden");
+      if (isHidden) {
+        panel.classList.remove("hidden");
+        if (chevron) chevron.innerText = "▲";
+        try { localStorage.setItem("worldClocksOpen", "true"); } catch(e) {}
+      } else {
+        panel.classList.add("hidden");
+        if (chevron) chevron.innerText = "▼";
+        try { localStorage.setItem("worldClocksOpen", "false"); } catch(e) {}
       }
     }
 
@@ -962,6 +1148,10 @@
         const clockEl = document.getElementById(`clock-${idKey}`);
         if (clockEl) {
           clockEl.innerText = now.toLocaleTimeString("en-GB", { timeZone: reg.timeZone, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+        const miniEl = document.getElementById(`mini-clock-${idKey}`);
+        if (miniEl) {
+          miniEl.innerText = now.toLocaleTimeString("en-GB", { timeZone: reg.timeZone, hour: '2-digit', minute: '2-digit' });
         }
       });
     }
@@ -1054,7 +1244,7 @@
       // Update range info pill
       const rangePill = document.getElementById("timelineRangeInfo");
       if (rangePill) {
-        rangePill.innerText = `${firstSlot.dateLabel} ${firstSlot.label} ➔ ${lastSlot.dateLabel} ${lastSlot.label} Europe/Berlin (${timelineOffsetHours >= 0 ? '+' : ''}${timelineOffsetHours}h)`;
+        rangePill.innerText = `${firstSlot.dateLabel} ${firstSlot.label} ➔ ${lastSlot.dateLabel} ${lastSlot.label} · Server CET (${timelineOffsetHours >= 0 ? '+' : ''}${timelineOffsetHours}h)`;
       }
 
       const trackStartMs = firstSlot.startMs;
@@ -1087,7 +1277,7 @@
             <!-- Sticky Frozen Left Header (w-80 min-w-[20rem]) -->
             <div class="sticky-col z-30 w-80 min-w-[20rem] flex-shrink-0 border-r border-[var(--border)] px-4 py-3 flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">Condition & Regions</span>
-              <span class="text-[11px] text-amber-400 font-mono font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">Europe/Berlin Clock</span>
+              <span class="text-[11px] text-amber-400 font-mono font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">Server Reference (CET / UTC+1)</span>
             </div>
 
             <!-- Scrollable Timeline Hour Slots Header -->
@@ -1146,7 +1336,11 @@
                     ${hasNoRecordedSlots ? `<span class="text-[10px] text-slate-500 uppercase font-mono font-bold tracking-wider">No recorded slots in loaded history</span>` : ''}
                   </div>
                 </div>
-                <span class="text-slate-600 group-hover:text-slate-400 text-sm font-mono font-bold tracking-tighter flex-shrink-0 ml-1">»</span>
+                <div class="flex items-center gap-1.5 flex-shrink-0 ml-1">
+                  <button onclick="event.stopPropagation(); navigateToDeepDive('${cond}')" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition flex items-center gap-1 shadow-sm opacity-85 hover:opacity-100" title="Open 360° Deep Dive for ${cond}">
+                    <span>🎯</span><span class="hidden sm:inline">Deep Dive</span>
+                  </button>
+                </div>
               </div>
 
               <!-- Main Slot Grid (Spacious Horizontal track) -->
@@ -1371,9 +1565,15 @@
           return `
             <tr class="hover:bg-slate-800/40 transition">
               <td class="py-3 px-3 whitespace-nowrap">${statusBadge}</td>
-              <td class="py-3 px-3 font-bold text-white whitespace-nowrap flex items-center gap-2">
-                ${iconUrl ? `<img src="${iconUrl}" alt="${e.condition}" class="w-5 h-5 rounded object-contain bg-slate-900 border border-slate-700/60" onerror="this.style.display='none'">` : ''}
-                <a href="${e.url || '#'}" target="_blank" class="hover:text-amber-400 transition">${e.condition}</a>
+              <td class="py-3 px-3 font-bold text-white whitespace-nowrap">
+                <div class="flex items-center gap-2">
+                  <button onclick="navigateToDeepDive('${e.condition}')" class="flex items-center gap-2 text-left hover:text-amber-400 transition group" title="Open 360° Deep Dive for ${e.condition}">
+                    ${iconUrl ? `<img src="${iconUrl}" alt="${e.condition}" class="w-5 h-5 rounded object-contain bg-slate-900 border border-slate-700/60 group-hover:border-amber-400 transition" onerror="this.style.display='none'">` : ''}
+                    <span class="underline decoration-slate-700 underline-offset-4 group-hover:decoration-amber-400">${e.condition}</span>
+                    <span class="text-[10px] text-amber-400 font-mono font-normal opacity-0 group-hover:opacity-100 transition">🎯 Deep Dive</span>
+                  </button>
+                  ${e.url ? `<a href="${e.url.replace('/de/', '/en-us/')}" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-300 text-xs ml-1" title="Official Arc Raiders Page (English)">↗</a>` : ''}
+                </div>
               </td>
               <td class="py-3 px-3 text-amber-300 font-semibold whitespace-nowrap">${e.map}</td>
               <td class="py-3 px-3 font-mono text-slate-300 whitespace-nowrap">${euSlot}</td>
@@ -1555,6 +1755,14 @@
                 <div class="text-xs text-amber-300/80 mt-0.5">
                   ${comp.intelA.totalSlots} slots vs. ${comp.intelB.totalSlots} slots (${comp.intelA.uniqueHours}h vs. ${comp.intelB.uniqueHours}h active)
                 </div>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <button onclick="navigateToDeepDive('${condA}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40 transition flex items-center gap-1 shadow-sm">
+                    <span>🎯</span> <span>${condA} Deep Dive</span>
+                  </button>
+                  <button onclick="navigateToDeepDive('${condB}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/40 transition flex items-center gap-1 shadow-sm">
+                    <span>🎯</span> <span>${condB} Deep Dive</span>
+                  </button>
+                </div>
               </div>
             </div>
             <div class="flex items-center gap-2 self-start md:self-auto font-mono text-xs bg-amber-500/20 px-3 py-1.5 rounded-xl border border-amber-500/30">
@@ -1575,6 +1783,14 @@
                 <div class="text-xs text-sky-300/80 mt-0.5">
                   ${comp.intelB.totalSlots} slots vs. ${comp.intelA.totalSlots} slots (${comp.intelB.uniqueHours}h vs. ${comp.intelA.uniqueHours}h active)
                 </div>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <button onclick="navigateToDeepDive('${condA}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40 transition flex items-center gap-1 shadow-sm">
+                    <span>🎯</span> <span>${condA} Deep Dive</span>
+                  </button>
+                  <button onclick="navigateToDeepDive('${condB}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/40 transition flex items-center gap-1 shadow-sm">
+                    <span>🎯</span> <span>${condB} Deep Dive</span>
+                  </button>
+                </div>
               </div>
             </div>
             <div class="flex items-center gap-2 self-start md:self-auto font-mono text-xs bg-sky-500/20 px-3 py-1.5 rounded-xl border border-sky-500/30">
@@ -1593,6 +1809,14 @@
                 </div>
                 <div class="text-xs text-slate-400 mt-0.5">
                   Both events appeared with identical slot counts in the selected timeframe.
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <button onclick="navigateToDeepDive('${condA}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40 transition flex items-center gap-1 shadow-sm">
+                    <span>🎯</span> <span>${condA} Deep Dive</span>
+                  </button>
+                  <button onclick="navigateToDeepDive('${condB}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/40 transition flex items-center gap-1 shadow-sm">
+                    <span>🎯</span> <span>${condB} Deep Dive</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1898,7 +2122,7 @@
           listA.innerHTML = comp.onlyMapAConditions.map(c => {
             const icon = CONDITION_ICONS[c] || "";
             return `
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-300">
+              <span onclick="navigateToDeepDive('${c}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 cursor-pointer transition" title="Open 360° Deep Dive for ${c}">
                 ${icon ? `<img src="${icon}" class="w-4 h-4 rounded" onerror="this.style.display='none'">` : ''}
                 <span>${c}</span>
               </span>
@@ -1918,7 +2142,7 @@
           listShared.innerHTML = comp.commonConditions.map(c => {
             const icon = CONDITION_ICONS[c] || "";
             return `
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
+              <span onclick="navigateToDeepDive('${c}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 cursor-pointer transition" title="Open 360° Deep Dive for ${c}">
                 ${icon ? `<img src="${icon}" class="w-4 h-4 rounded" onerror="this.style.display='none'">` : ''}
                 <span>${c}</span>
               </span>
@@ -1940,7 +2164,7 @@
           listB.innerHTML = comp.onlyMapBConditions.map(c => {
             const icon = CONDITION_ICONS[c] || "";
             return `
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500/10 border border-sky-500/30 text-sky-300">
+              <span onclick="navigateToDeepDive('${c}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 cursor-pointer transition" title="Open 360° Deep Dive for ${c}">
                 ${icon ? `<img src="${icon}" class="w-4 h-4 rounded" onerror="this.style.display='none'">` : ''}
                 <span>${c}</span>
               </span>
@@ -1975,10 +2199,11 @@
             const icon = CONDITION_ICONS[c.condition] || "";
 
             return `
-              <tr class="hover:bg-slate-800/40 transition">
-                <td class="py-2.5 px-3 font-bold text-white flex items-center gap-2">
-                  ${icon ? `<img src="${icon}" alt="${c.condition}" class="w-5 h-5 rounded object-contain bg-slate-900 border border-slate-700/60 flex-shrink-0" onerror="this.style.display='none'">` : ''}
-                  <span>${c.condition}</span>
+              <tr class="hover:bg-slate-800/40 transition cursor-pointer" onclick="navigateToDeepDive('${c.condition}')" title="Click to view 360° Deep Dive for ${c.condition}">
+                <td class="py-2.5 px-3 font-bold text-white flex items-center gap-2 group">
+                  ${icon ? `<img src="${icon}" alt="${c.condition}" class="w-5 h-5 rounded object-contain bg-slate-900 border border-slate-700/60 flex-shrink-0 group-hover:border-amber-400" onerror="this.style.display='none'">` : ''}
+                  <span class="group-hover:text-amber-300 transition underline decoration-slate-700 underline-offset-2">${c.condition}</span>
+                  <span class="text-[10px] text-amber-400 opacity-0 group-hover:opacity-100 transition font-mono">🎯 Deep Dive</span>
                 </td>
                 <td class="py-2.5 px-3 font-mono">
                   <span class="font-bold text-amber-400 text-sm">${c.countA}</span>
@@ -2024,7 +2249,12 @@
       currentIntelCondition = cond;
       const select = document.getElementById("intelConditionSelect");
       if (select) select.value = cond;
+      setTab('matrix');
       renderAll();
+      const targetView = document.getElementById("view-matrix");
+      if (targetView) {
+        window.scrollTo({ top: targetView.offsetTop - 75, behavior: 'smooth' });
+      }
     }
 
     function renderPairComparison() {
@@ -2216,6 +2446,14 @@
                 <p class="text-xs text-slate-400">
                   Comprehensive 360° Profile · Everything recorded for this condition in the selected timeframe
                 </p>
+                <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                  <button onclick="navigateToCompare('${currentIntelCondition}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/40 transition flex items-center gap-1.5 shadow-sm" title="Compare this event against another event in Duel mode">
+                    <span>⚔️</span> Compare Matchup
+                  </button>
+                  <button onclick="navigateToTimeline('${currentIntelCondition}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 shadow-sm" title="Highlight on interactive timeline">
+                    <span>📅</span> View on Timeline
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -2602,9 +2840,34 @@
       }
     }
 
-    // Initial render
+    // Initial render & routing
     renderAll();
     loadRemoteHistory();
+    handleHashRouting();
+
+    // Check saved world clocks state
+    try {
+      if (localStorage.getItem("worldClocksOpen") === "true") {
+        const panel = document.getElementById("worldClocksPanel");
+        const chevron = document.getElementById("clocks-toggle-chevron");
+        if (panel) panel.classList.remove("hidden");
+        if (chevron) chevron.innerText = "▲";
+      }
+    } catch(e) {}
+
+    // Back to top scroll listener
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("btnBackToTop");
+      if (btn) {
+        if (window.scrollY > 300) {
+          btn.classList.remove("opacity-0", "pointer-events-none", "translate-y-3");
+          btn.classList.add("opacity-100", "translate-y-0");
+        } else {
+          btn.classList.add("opacity-0", "pointer-events-none", "translate-y-3");
+          btn.classList.remove("opacity-100", "translate-y-0");
+        }
+      }
+    });
 
     // Re-render needle every 30 seconds
     setInterval(renderTimelineGrid, 30000);

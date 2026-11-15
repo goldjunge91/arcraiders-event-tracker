@@ -73,7 +73,7 @@ CONDITION_ICONS = {
 }
 
 
-def fetch_arcraiders_live(url: str = "https://arcraiders.com/de/map-conditions") -> list:
+def fetch_arcraiders_live(url: str = "https://arcraiders.com/en-us/map-conditions") -> list:
     """
     Fetches the live rotation schedule from arcraiders.com.
     Extracts the official liveEntries JSON payload containing startTimestamp,
@@ -82,19 +82,19 @@ def fetch_arcraiders_live(url: str = "https://arcraiders.com/de/map-conditions")
     """
     headers = {
         "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "Accept-Language": "en-US,en;q=0.9,de;q=0.8"
+        "Accept-Language": "en-US,en;q=0.9"
     }
     req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
     except Exception as e:
-        print(f"Hinweis: Live-Abruf von arcraiders.com fehlgeschlagen: {e}")
+        print(f"Notice: Live fetch from arcraiders.com failed: {e}")
         return []
 
     idx = html.find("liveEntries")
     if idx == -1:
-        print("Kein 'liveEntries' Block im HTML gefunden.")
+        print("No 'liveEntries' block found in HTML.")
         return []
 
     idx_bracket = html.find("[", idx)
@@ -126,14 +126,14 @@ def fetch_arcraiders_live(url: str = "https://arcraiders.com/de/map-conditions")
                     break
 
     if end_idx == -1:
-        print("Konnte liveEntries Klammern nicht schließen.")
+        print("Could not close liveEntries brackets.")
         return []
 
     raw_json = html[idx_bracket:end_idx + 1].replace('\\"', '"').replace('\\\\', '\\')
     try:
         items = json.loads(raw_json)
     except Exception as e:
-        print(f"Fehler beim Parsen von liveEntries JSON: {e}")
+        print(f"Error parsing liveEntries JSON: {e}")
         return []
 
     events = []
@@ -181,7 +181,7 @@ def fetch_arcraiders_live(url: str = "https://arcraiders.com/de/map-conditions")
                 "oceania": reg_ts.get("oceania", [st_ms, et_ms]) if isinstance(reg_ts.get("oceania"), list) else [st_ms, et_ms]
             },
             "slug": slug,
-            "url": f"https://arcraiders.com/de/map-conditions/{slug}",
+            "url": f"https://arcraiders.com/en-us/map-conditions/{slug}",
             "updatedAt": datetime.now(timezone.utc)
         })
 
@@ -205,7 +205,7 @@ def export_full_history_to_json(mongo_uri: str = None, output_path: str = "data/
             collection = db["map_conditions"]
             docs = list(collection.find({}, {"_id": 0}).sort("startTime", -1))
         except Exception as e:
-            print(f"Warnung: Abruf aus MongoDB fehlgeschlagen ({e}). Verwende lokale Events.")
+            print(f"Warning: MongoDB fetch failed ({e}). Using local events.")
 
     if not docs and fallback_events:
         docs = fallback_events
@@ -223,7 +223,7 @@ def export_full_history_to_json(mongo_uri: str = None, output_path: str = "data/
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(docs, f, indent=2, ensure_ascii=False)
-    print(f"Historie dauerhaft exportiert: {len(docs)} Events in {output_path} gesichert.")
+    print(f"History permanently exported: {len(docs)} events saved to {output_path}.")
 
     # Synchronize index.html EMBEDDED_DATASET as well
     index_path = os.path.join(os.path.dirname(output_path), "..", "index.html")
@@ -235,9 +235,9 @@ def export_full_history_to_json(mongo_uri: str = None, output_path: str = "data/
             new_content = re.sub(r"const EMBEDDED_DATASET = \[.*?\];", f"const EMBEDDED_DATASET = {min_json};", content, flags=re.DOTALL)
             with open(index_path, "w", encoding="utf-8") as f:
                 f.write(new_content)
-            print(f"index.html EMBEDDED_DATASET mit {len(docs)} Events synchronisiert.")
+            print(f"index.html EMBEDDED_DATASET synchronized with {len(docs)} events.")
         except Exception as e:
-            print(f"Hinweis: index.html konnte nicht aktualisiert werden ({e}).")
+            print(f"Notice: index.html could not be updated ({e}).")
 
 
 def sync_to_mongodb(events, mongo_uri: str, db_name: str = "arcraiders"):
@@ -245,7 +245,7 @@ def sync_to_mongodb(events, mongo_uri: str, db_name: str = "arcraiders"):
     Upserts events into MongoDB Atlas with permanent retention across months.
     """
     if not HAS_PYMONGO:
-        raise ImportError("pymongo ist nicht installiert.")
+        raise ImportError("pymongo is not installed.")
 
     client_kwargs = {}
     try:
@@ -258,7 +258,7 @@ def sync_to_mongodb(events, mongo_uri: str, db_name: str = "arcraiders"):
     db = client[db_name]
     collection = db["map_conditions"]
 
-    # Eindeutiger Index auf condition, map und startTime
+    # Unique index on condition, map and startTime
     collection.create_index([("condition", 1), ("map", 1), ("startTime", 1)], unique=True)
     collection.create_index([("startTime", 1), ("endTime", 1)])
     collection.create_index([("condition", 1)])
@@ -289,9 +289,9 @@ def sync_to_mongodb(events, mongo_uri: str, db_name: str = "arcraiders"):
 
     if operations:
         res = collection.bulk_write(operations)
-        print(f"MongoDB Sync: {res.upserted_count} neu eingefügt, {res.modified_count} aktualisiert (von {len(operations)} Total).")
+        print(f"MongoDB Sync: {res.upserted_count} newly inserted, {res.modified_count} updated ({len(operations)} total).")
     else:
-        print("Keine Events zum Synchronisieren.")
+        print("No events to synchronize.")
 
 
 def load_env_file():
@@ -312,14 +312,14 @@ if __name__ == "__main__":
     load_env_file()
     mongo_uri = os.environ.get("MONGODB_URI")
 
-    print("Starte Abruf von arcraiders.com...")
+    print("Starting fetch from arcraiders.com...")
     events = fetch_arcraiders_live()
-    print(f"Erfolgreich von arcraiders.com abgerufen: {len(events)} Events")
+    print(f"Successfully fetched from arcraiders.com: {len(events)} events")
 
     if mongo_uri:
         if events:
             sync_to_mongodb(events, mongo_uri)
         export_full_history_to_json(mongo_uri, "data/events.json", fallback_events=events)
     else:
-        print("Kein MONGODB_URI gesetzt - exportiere Daten direkt in data/events.json.")
+        print("No MONGODB_URI set - exporting data directly to data/events.json.")
         export_full_history_to_json(None, "data/events.json", fallback_events=events)
