@@ -59,50 +59,77 @@
   <!-- ============================================================ -->
   <!-- 1. STICKY TOP APP NAVIGATION & ACTION BAR                   -->
   <!-- ============================================================ -->
-  <nav class="sticky top-0 z-50 backdrop-blur-xl bg-[#090a0f]/95 border-b border-[var(--border)] px-3 sm:px-6 py-2.5 transition-all shadow-2xl">
-    <div class="max-w-[1600px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-      
-      <!-- Left: Logo, Title & Live Status -->
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 cursor-pointer select-none group" onclick="setTab('timeline')" title="ARC Raiders Rotation Intel">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 flex items-center justify-center font-black text-black text-xs tracking-tighter shadow-[0_0_15px_rgba(245,158,11,0.35)] flex-shrink-0 group-hover:scale-105 transition">
-            ARC
+  <nav class="sticky top-0 z-50 backdrop-blur-xl bg-[#090a0f]/95 border-b border-[var(--border)] px-3 sm:px-6 py-2 transition-all shadow-2xl">
+    <div class="max-w-[1600px] mx-auto flex flex-col gap-2">
+
+      <!-- Top Row: Brand, World Clocks & Global Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+
+        <!-- Left: Logo, Title & Live Status -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2.5 cursor-pointer select-none group" onclick="setTab('timeline')" title="ARC Raiders Rotation Intel">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 flex items-center justify-center font-black text-black text-xs tracking-tighter shadow-[0_0_15px_rgba(245,158,11,0.35)] flex-shrink-0 group-hover:scale-105 transition">
+              ARC
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-black text-sm text-white tracking-wide">ARC RAIDERS</span>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 uppercase">LIVE TRACKER</span>
+              </div>
+              <div class="text-[10px] text-[var(--muted)] flex items-center gap-1.5 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Global Server Matrix · 5 Regions</span>
+              </div>
+            </div>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-black text-sm sm:text-base text-white tracking-wide">ARC RAIDERS</span>
-              <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 uppercase">LIVE TRACKER</span>
-            </div>
-            <div class="text-[10px] text-[var(--muted)] flex items-center gap-1.5 font-medium">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>Global Server Matrix · 5 Regions</span>
-            </div>
+
+          <!-- Inline Mini World Clock Ticker -->
+          <div id="miniClockTicker" class="hidden xl:flex items-center gap-2 text-[11px] font-mono bg-slate-950/80 border border-slate-800/80 px-2.5 py-1 rounded-xl text-slate-300 shadow-inner">
+            <span class="text-amber-400 font-bold flex items-center gap-1"><span>🇪🇺</span> CET <span id="mini-clock-europe" class="text-white">--:--</span></span>
+            <span class="text-slate-700">|</span>
+            <span class="text-sky-400 font-semibold flex items-center gap-1"><span>🇺🇸</span> ET <span id="mini-clock-na" class="text-white">--:--</span></span>
+            <span class="text-slate-700">|</span>
+            <span class="text-emerald-400 font-semibold flex items-center gap-1"><span>🇧🇷</span> BRT <span id="mini-clock-sa" class="text-white">--:--</span></span>
+            <span class="text-slate-700">|</span>
+            <span class="text-purple-400 font-semibold flex items-center gap-1"><span>🇦🇺</span> AEDT <span id="mini-clock-oceania" class="text-white">--:--</span></span>
+            <span class="text-slate-700">|</span>
+            <span class="text-rose-400 font-semibold flex items-center gap-1"><span>🇯🇵</span> JST <span id="mini-clock-asia" class="text-white">--:--</span></span>
           </div>
         </div>
 
-        <!-- Inline Mini World Clock Ticker -->
-        <div id="miniClockTicker" class="hidden xl:flex items-center gap-2.5 text-[11px] font-mono bg-slate-950/80 border border-slate-800/80 px-3 py-1 rounded-xl text-slate-300 shadow-inner">
-          <span class="text-amber-400 font-bold flex items-center gap-1"><span>🇪🇺</span> CET <span id="mini-clock-europe" class="text-white">--:--</span></span>
-          <span class="text-slate-700">|</span>
-          <span class="text-sky-400 font-semibold flex items-center gap-1"><span>🇺🇸</span> ET <span id="mini-clock-na" class="text-white">--:--</span></span>
-          <span class="text-slate-700">|</span>
-          <span class="text-emerald-400 font-semibold flex items-center gap-1"><span>🇧🇷</span> BRT <span id="mini-clock-sa" class="text-white">--:--</span></span>
-          <span class="text-slate-700">|</span>
-          <span class="text-purple-400 font-semibold flex items-center gap-1"><span>🇦🇺</span> AEDT <span id="mini-clock-oceania" class="text-white">--:--</span></span>
-          <span class="text-slate-700">|</span>
-          <span class="text-rose-400 font-semibold flex items-center gap-1"><span>🇯🇵</span> JST <span id="mini-clock-asia" class="text-white">--:--</span></span>
-        </div>
+        <!-- Right: World Clocks Toggle, Global Timeframe & Search Input -->
+        <div class="flex items-center gap-2 flex-wrap justify-end ml-auto">
+          <button onclick="toggleWorldClocksBar()" id="btn-toggle-clocks" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900/90 border border-slate-700/80 hover:border-slate-500 text-slate-300 hover:text-white flex items-center gap-1.5 transition shadow-sm" title="Toggle detailed 5-region server clocks">
+            <span>⏰</span>
+            <span class="hidden sm:inline">World Clocks</span>
+            <span id="clocks-toggle-chevron" class="text-[10px] text-amber-400 font-mono transition-transform duration-200">▼</span>
+          </button>
 
-        <!-- World Clocks Toggle Button -->
-        <button onclick="toggleWorldClocksBar()" id="btn-toggle-clocks" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900/90 border border-slate-700/80 hover:border-slate-500 text-slate-300 hover:text-white flex items-center gap-1.5 transition ml-auto lg:ml-0 shadow-sm" title="Toggle detailed 5-region server clocks">
-          <span>⏰</span>
-          <span class="hidden sm:inline">World Clocks</span>
-          <span id="clocks-toggle-chevron" class="text-[10px] text-amber-400 font-mono transition-transform duration-200">▼</span>
-        </button>
+          <!-- History Dropdown -->
+          <div class="flex items-center bg-slate-900/90 border border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs shadow-sm">
+            <select id="selectedTimeframe" onchange="renderAll()" class="bg-transparent text-white font-semibold text-xs focus:outline-none cursor-pointer">
+              <option value="ALL" selected>📅 All Recorded History</option>
+              <option value="TODAY">⚡ Today (Up to Now)</option>
+              <option value="WEEK">🗓️ Last 7 Days</option>
+            </select>
+          </div>
+
+          <!-- Global Search Input -->
+          <div class="relative">
+            <input 
+              id="searchInput" 
+              type="text" 
+              placeholder="Search condition or map..." 
+              class="bg-slate-900/90 border border-slate-700/80 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-[var(--muted)] focus:outline-none focus:border-amber-400 w-36 sm:w-52 transition shadow-sm"
+              oninput="renderAll()"
+            />
+            <span class="absolute left-2.5 top-2 text-[var(--muted)] text-xs pointer-events-none">🔍</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Center: Segmented Glowing Navigation Tabs -->
-      <div class="flex items-center bg-slate-950/90 p-1 rounded-2xl border border-slate-800/90 overflow-x-auto shadow-inner self-stretch lg:self-auto gap-1">
+      <!-- Bottom Row: Segmented Glowing Navigation Tabs -->
+      <div class="flex items-center justify-start sm:justify-center bg-slate-950/90 p-1 rounded-2xl border border-slate-800/90 overflow-x-auto shadow-inner gap-1">
         <button onclick="setTab('timeline')" id="tab-timeline" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-[0_0_12px_rgba(245,158,11,0.2)]">
           <span>📅</span>
           <span>Timeline Grid</span>
@@ -123,30 +150,6 @@
           <span>📊</span>
           <span>Analytics &amp; Insights</span>
         </button>
-      </div>
-
-      <!-- Right: Global Timeframe & Search Input -->
-      <div class="flex items-center gap-2 self-stretch lg:self-auto justify-end">
-        <!-- History Dropdown -->
-        <div class="flex items-center bg-slate-900/90 border border-slate-700/80 rounded-xl px-2.5 py-1 text-xs shadow-sm">
-          <select id="selectedTimeframe" onchange="renderAll()" class="bg-transparent text-white font-semibold text-xs focus:outline-none cursor-pointer">
-            <option value="ALL" selected>📅 All Recorded History</option>
-            <option value="TODAY">⚡ Today (Up to Now)</option>
-            <option value="WEEK">🗓️ Last 7 Days</option>
-          </select>
-        </div>
-
-        <!-- Global Search Input -->
-        <div class="relative">
-          <input 
-            id="searchInput" 
-            type="text" 
-            placeholder="Search condition or map..." 
-            class="bg-slate-900/90 border border-slate-700/80 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-[var(--muted)] focus:outline-none focus:border-amber-400 w-40 sm:w-52 transition shadow-sm"
-            oninput="renderAll()"
-          />
-          <span class="absolute left-2.5 top-2 text-[var(--muted)] text-xs pointer-events-none">🔍</span>
-        </div>
       </div>
 
     </div>
