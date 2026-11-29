@@ -2,9 +2,28 @@
   "use strict";
 
   let lastEvents = [];
+  let selectedRegion = "ALL";
+  let pieMode = "all"; // "all" | "single"
+  let pieCondition = "";
   let sortKey = "count";
   let sortDir = "desc";
   let heatmapMode = "count"; // "count" | "row" | "col"
+
+  const PIE_PALETTE = [
+    "#f59e0b", "#38bdf8", "#10b981", "#a855f7", "#f43f5e",
+    "#eab308", "#06b6d4", "#22c55e", "#ec4899", "#6366f1",
+    "#fb923c", "#14b8a6", "#84cc16", "#8b5cf6", "#ef4444",
+    "#64748b", "#0ea5e9", "#d946ef"
+  ];
+
+  const REGION_LABELS = {
+    ALL: "All Regions",
+    europe: "Europe (CET)",
+    "north-america": "North America (ET)",
+    "south-america": "South America (BRT)",
+    oceania: "Oceania (AEDT)",
+    asia: "Asia (JST)"
+  };
 
   const ACCENT_CARD_CLASSES = {
     amber: "border-amber-500/30 bg-amber-500/5 text-amber-300",
@@ -62,20 +81,73 @@
     render(lastEvents);
   }
 
+  function setRegion(regionKey) {
+    selectedRegion = regionKey || "ALL";
+    const activeCls = ["bg-amber-500/20", "text-amber-300", "border-amber-500/40", "font-bold"];
+    const inactiveCls = ["text-[var(--muted)]", "hover:text-white", "border-transparent", "font-semibold"];
+    ["ALL", "europe", "north-america", "south-america", "oceania", "asia"].forEach(r => {
+      const btn = document.getElementById(`btn-reg-${r}`);
+      if (!btn) return;
+      if (r === selectedRegion) {
+        btn.classList.add(...activeCls);
+        btn.classList.remove(...inactiveCls);
+      } else {
+        btn.classList.remove(...activeCls);
+        btn.classList.add(...inactiveCls);
+      }
+    });
+    render(lastEvents);
+  }
+
+  function setPieMode(mode) {
+    pieMode = mode === "single" ? "single" : "all";
+    const activeCls = ["bg-amber-500/20", "text-amber-300", "border-amber-500/40", "font-bold"];
+    const inactiveCls = ["text-[var(--muted)]", "hover:text-white", "border-transparent", "font-semibold"];
+    ["all", "single"].forEach(m => {
+      const btn = document.getElementById(`btn-pie-${m}`);
+      if (!btn) return;
+      if (m === pieMode) {
+        btn.classList.add(...activeCls);
+        btn.classList.remove(...inactiveCls);
+      } else {
+        btn.classList.remove(...activeCls);
+        btn.classList.add(...inactiveCls);
+      }
+    });
+    const sel = document.getElementById("analyticsPieConditionSelect");
+    if (sel) {
+      if (pieMode === "single") sel.classList.remove("hidden");
+      else sel.classList.add("hidden");
+    }
+    render(lastEvents);
+  }
+
+  function setPieCondition(cond) {
+    pieCondition = cond || "";
+    if (pieMode !== "single") {
+      setPieMode("single");
+    } else {
+      render(lastEvents);
+    }
+  }
+
   function render(filteredEvents) {
     if (typeof root.AnalyticsInsights === "undefined") return;
     lastEvents = Array.isArray(filteredEvents) ? filteredEvents : [];
     const icons = root.CONDITION_ICONS || {};
-    const report = root.AnalyticsInsights.buildAnalyticsReport(lastEvents, { useUtc: true });
+    const scopedEvents = root.AnalyticsInsights.filterEventsByRegion(lastEvents, selectedRegion);
+    const report = root.AnalyticsInsights.buildAnalyticsReport(scopedEvents, { useUtc: true });
 
     const badge = document.getElementById("analyticsDatasetBadge");
     if (badge) {
+      const regLabel = REGION_LABELS[selectedRegion] || selectedRegion;
       badge.innerText = report.totalEvents === 0
-        ? "0 events in filter"
-        : `${report.totalEvents.toLocaleString()} events · ${report.uniqueDays} day${report.uniqueDays === 1 ? "" : "s"} · ${report.uniqueHours}h`;
+        ? `0 events (${regLabel})`
+        : `${report.totalEvents.toLocaleString()} events · ${report.uniqueDays} day${report.uniqueDays === 1 ? "" : "s"} · ${regLabel}`;
     }
 
     renderKpis(report, icons);
+    renderPieChart(report, icons);
     renderInsights(report);
     renderRhythmProfiles(report, icons);
     renderTopPairings(report, icons);
@@ -135,6 +207,126 @@
         <div class="text-[11px] text-slate-400 mt-1">${rarestActive ? `${rarestActive.ratePerActiveDay.toFixed(1)}/day · avg ${rarestActive.avgCooldownHours ? rarestActive.avgCooldownHours.toFixed(1) + "h" : "—"} gap` : "—"}</div>
       </div>
     `;
+  }
+
+  function renderPieChart(report, icons) {
+    const svgContainer = document.getElementById("analyticsPieSvgContainer");
+    const legendContainer = document.getElementById("analyticsPieLegend");
+    const selectEl = document.getElementById("analyticsPieConditionSelect");
+    const subtitleEl = document.getElementById("analyticsPieSubtitle");
+    if (!svgContainer || !legendContainer) return;
+
+    const condNames = report.conditions.map(c => c.condition);
+    if (selectEl) {
+      if (!pieCondition || !condNames.includes(pieCondition)) {
+        pieCondition = condNames[0] || "";
+      }
+      selectEl.innerHTML = condNames.map(c =>
+        `<option value="${c}" ${c === pieCondition ? "selected" : ""}>${c}</option>`
+      ).join("");
+    }
+
+    let slices = [];
+    let centerTotal = 0;
+    let centerLabel = "Total Events";
+
+    if (pieMode === "single" && pieCondition) {
+      const condObj = report.conditions.find(c => c.condition === pieCondition);
+      const dist = condObj && condObj.mapDist ? condObj.mapDist : [];
+      centerTotal = condObj ? condObj.count : 0;
+      centerLabel = pieCondition;
+      if (subtitleEl) subtitleEl.innerText = `Sector breakdown for ${pieCondition} (${centerTotal} events).`;
+      slices = dist.map((d, i) => ({
+        label: d.map,
+        count: d.count,
+        pct: d.pct,
+        color: PIE_PALETTE[i % PIE_PALETTE.length],
+        icon: ""
+      }));
+    } else {
+      centerTotal = report.totalEvents;
+      centerLabel = REGION_LABELS[selectedRegion] || "All Events";
+      if (subtitleEl) subtitleEl.innerText = "Share of all recorded conditions — click any slice or item to inspect its sector split.";
+      slices = report.conditions.map((c, i) => ({
+        label: c.condition,
+        count: c.count,
+        pct: c.sharePct,
+        color: PIE_PALETTE[i % PIE_PALETTE.length],
+        icon: icons[c.condition] || ""
+      }));
+    }
+
+    if (centerTotal === 0 || slices.length === 0) {
+      svgContainer.innerHTML = `<div class="text-xs text-slate-500 py-10">No data for pie chart.</div>`;
+      legendContainer.innerHTML = "";
+      return;
+    }
+
+    // Build SVG Donut using stroke-dasharray on circles (clean, handles 100% single-slice too!)
+    const size = 220;
+    const cx = 110;
+    const cy = 110;
+    const r = 78;
+    const circumference = 2 * Math.PI * r;
+    let cumulativePct = 0;
+
+    const circlesHtml = slices.map(s => {
+      const dashLen = (s.pct / 100) * circumference;
+      const dashGap = Math.max(0, circumference - dashLen);
+      const offset = -(cumulativePct / 100) * circumference;
+      cumulativePct += s.pct;
+      const clickHandler = pieMode === "all"
+        ? `onclick="AnalyticsUI.setPieCondition('${s.label.replace(/'/g, "\\'")}')"`
+        : "";
+      return `
+        <circle
+          cx="${cx}" cy="${cy}" r="${r}"
+          fill="transparent"
+          stroke="${s.color}"
+          stroke-width="32"
+          stroke-dasharray="${dashLen.toFixed(2)} ${dashGap.toFixed(2)}"
+          stroke-dashoffset="${offset.toFixed(2)}"
+          transform="rotate(-90 ${cx} ${cy})"
+          class="${pieMode === "all" ? "cursor-pointer hover:opacity-85 transition-opacity" : ""}"
+          ${clickHandler}
+        >
+          <title>${s.label}: ${s.count} (${s.pct.toFixed(1)}%)</title>
+        </circle>
+      `;
+    }).join("");
+
+    svgContainer.innerHTML = `
+      <div class="relative w-[220px] h-[220px] flex items-center justify-center">
+        <svg viewBox="0 0 ${size} ${size}" class="w-full h-full drop-shadow-xl">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent" stroke="#1e2230" stroke-width="32"></circle>
+          ${circlesHtml}
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-6 text-center">
+          <div class="text-2xl font-black text-white font-mono leading-none">${centerTotal.toLocaleString()}</div>
+          <div class="text-[10px] text-[var(--muted)] font-semibold mt-1 truncate max-w-[110px]">${centerLabel}</div>
+        </div>
+      </div>
+    `;
+
+    legendContainer.innerHTML = slices.map(s => {
+      const clickAttr = pieMode === "all"
+        ? `onclick="AnalyticsUI.setPieCondition('${s.label.replace(/'/g, "\\'")}')"`
+        : "";
+      const hoverCls = pieMode === "all" ? "cursor-pointer hover:bg-slate-900" : "";
+      return `
+        <div ${clickAttr} class="flex items-center justify-between gap-2 bg-slate-950/60 border border-slate-800/80 rounded-lg px-2.5 py-1.5 ${hoverCls} transition">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color: ${s.color}"></span>
+            ${s.icon ? `<img src="${s.icon}" class="w-4 h-4 rounded object-contain flex-shrink-0" alt="" onerror="this.style.display='none'">` : ""}
+            <span class="text-xs font-semibold text-white truncate">${s.label}</span>
+          </div>
+          <div class="text-right font-mono text-[11px] flex-shrink-0">
+            <span class="text-white font-bold">${s.count}</span>
+            <span class="text-slate-400 ml-1">(${s.pct.toFixed(1)}%)</span>
+          </div>
+        </div>
+      `;
+    }).join("");
   }
 
   function renderInsights(report) {
@@ -513,6 +705,9 @@
   }
 
   root.AnalyticsUI = {
+    setRegion,
+    setPieMode,
+    setPieCondition,
     sortConditions,
     setHeatmapMode,
     render

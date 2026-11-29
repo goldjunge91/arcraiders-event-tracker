@@ -606,10 +606,31 @@
     };
   }
 
+  function filterEventsByRegion(events, regionKey) {
+    const items = Array.isArray(events) ? events : [];
+    if (!regionKey || regionKey === "ALL") return items;
+
+    const filtered = [];
+    items.forEach(e => {
+      const rts = e && e.regionTimestamps;
+      const pair = rts && rts[regionKey];
+      if (!Array.isArray(pair) || pair.length !== 2) return;
+      const startMs = parseUtcTimestamp(pair[0]);
+      const endMs = parseUtcTimestamp(pair[1]);
+      if (startMs === null || endMs === null || endMs <= startMs) return;
+      filtered.push(Object.assign({}, e, {
+        startTime: startMs,
+        endTime: endMs
+      }));
+    });
+    return filtered;
+  }
+
   return {
     parseUtcTimestamp,
     parseAnalyticsCsv,
     mergeEventSources,
+    filterEventsByRegion,
     formatDurationHours,
     buildAnalyticsReport
   };

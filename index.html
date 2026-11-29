@@ -954,11 +954,56 @@
             Macro-level analysis across all recorded rotations, sector distributions, cooldown cadences, and simultaneous event overlaps.
           </p>
         </div>
+
+        <!-- Region Filter -->
+        <div class="flex items-center gap-2 flex-wrap self-start md:self-auto">
+          <span class="text-[11px] text-[var(--muted)] font-semibold">Region:</span>
+          <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs flex-wrap gap-0.5">
+            <button onclick="AnalyticsUI.setRegion('ALL')" id="btn-reg-ALL" class="px-2.5 py-1 rounded-lg font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">🌍 All</button>
+            <button onclick="AnalyticsUI.setRegion('europe')" id="btn-reg-europe" class="px-2.5 py-1 rounded-lg font-semibold text-[var(--muted)] hover:text-white border border-transparent transition">🇪🇺 EU</button>
+            <button onclick="AnalyticsUI.setRegion('north-america')" id="btn-reg-north-america" class="px-2.5 py-1 rounded-lg font-semibold text-[var(--muted)] hover:text-white border border-transparent transition">🇺🇸 NA</button>
+            <button onclick="AnalyticsUI.setRegion('south-america')" id="btn-reg-south-america" class="px-2.5 py-1 rounded-lg font-semibold text-[var(--muted)] hover:text-white border border-transparent transition">🇧🇷 SA</button>
+            <button onclick="AnalyticsUI.setRegion('oceania')" id="btn-reg-oceania" class="px-2.5 py-1 rounded-lg font-semibold text-[var(--muted)] hover:text-white border border-transparent transition">🇦🇺 OCE</button>
+            <button onclick="AnalyticsUI.setRegion('asia')" id="btn-reg-asia" class="px-2.5 py-1 rounded-lg font-semibold text-[var(--muted)] hover:text-white border border-transparent transition">🇯🇵 Asia</button>
+          </div>
+        </div>
       </div>
 
       <!-- Executive KPI Strip -->
       <div id="analyticsKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <!-- Populated dynamically -->
+      </div>
+
+      <!-- Pie Chart: All Events vs Single Event Breakdown -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🥧</span>
+              <span>Event Distribution Pie Chart</span>
+            </h3>
+            <p id="analyticsPieSubtitle" class="text-xs text-[var(--muted)] mt-0.5">
+              Share of all recorded conditions — or pick a single event to see its sector split.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+              <button onclick="AnalyticsUI.setPieMode('all')" id="btn-pie-all" class="px-2.5 py-1 rounded-lg font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">All Events</button>
+              <button onclick="AnalyticsUI.setPieMode('single')" id="btn-pie-single" class="px-2.5 py-1 rounded-lg font-semibold text-[var(--muted)] hover:text-white border border-transparent transition">Single Event</button>
+            </div>
+            <select id="analyticsPieConditionSelect" onchange="AnalyticsUI.setPieCondition(this.value)" class="hidden bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-1.5 text-xs font-semibold text-white focus:outline-none focus:border-amber-400 cursor-pointer">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div id="analyticsPieSvgContainer" class="lg:col-span-5 flex items-center justify-center">
+            <!-- SVG Donut populated dynamically -->
+          </div>
+          <div id="analyticsPieLegend" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <!-- Legend populated dynamically -->
+          </div>
+        </div>
       </div>
 
       <!-- Automated Data Insights -->
