@@ -951,16 +951,8 @@
             </span>
           </div>
           <p class="text-xs text-[var(--muted)] mt-1">
-            Macro-level analysis across all recorded rotations, sector distributions, cooldown cadences, and hourly activity patterns.
+            Macro-level analysis across all recorded rotations, sector distributions, cooldown cadences, and simultaneous event overlaps.
           </p>
-        </div>
-
-        <div class="flex items-center gap-2 self-start md:self-auto">
-          <span class="text-[11px] text-[var(--muted)] font-semibold">Time Basis:</span>
-          <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
-            <button onclick="AnalyticsUI.setTimeMode('local')" id="btn-analytics-local" class="px-2.5 py-1 rounded-lg font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">Local</button>
-            <button onclick="AnalyticsUI.setTimeMode('utc')" id="btn-analytics-utc" class="px-2.5 py-1 rounded-lg font-semibold text-[var(--muted)] hover:text-white border border-transparent transition">UTC</button>
-          </div>
         </div>
       </div>
 
@@ -1006,30 +998,22 @@
         </div>
       </div>
 
-      <!-- 24-Hour Activity Curve & Daily Volume Trend -->
+      <!-- Top Simultaneous Event Pairs & Daily Volume Trend -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-xl">
           <div class="flex items-center justify-between mb-4">
             <div>
               <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                <span>🕒</span>
-                <span>24-Hour Activity Distribution</span>
+                <span>🔗</span>
+                <span>Top Simultaneous Event Pairs</span>
               </h3>
-              <p id="analyticsHourlySubtitle" class="text-xs text-[var(--muted)] mt-0.5">
-                Event volume by hour of day.
+              <p class="text-xs text-[var(--muted)] mt-0.5">
+                Conditions that run in the same hour most often (click to compare).
               </p>
             </div>
-            <span id="analyticsPeakHourBadge" class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300"></span>
           </div>
-          <div id="analyticsHourlyChart" class="h-44 flex items-end gap-1 pt-6 pb-1 border-b border-slate-800/80">
+          <div id="analyticsPairingsList" class="space-y-2.5">
             <!-- Populated dynamically -->
-          </div>
-          <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-2 px-0.5">
-            <span>00:00</span>
-            <span>06:00</span>
-            <span>12:00</span>
-            <span>18:00</span>
-            <span>23:00</span>
           </div>
         </div>
 

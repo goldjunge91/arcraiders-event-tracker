@@ -147,6 +147,7 @@
         dateRange: null,
         conditions: [],
         rhythmGroups: [],
+        topPairings: [],
         maps: [],
         heatmap: { conditions: [], maps: [], cells: {}, maxCell: 0 },
         hourlyDistribution: Array.from({ length: 24 }, (_, h) => ({ hour: h, count: 0 })),
@@ -438,7 +439,17 @@
         }
       }
     });
-    const topPairEntry = Array.from(pairCounts.entries()).sort((a, b) => b[1] - a[1])[0];
+    const sortedPairs = Array.from(pairCounts.entries()).sort((a, b) => b[1] - a[1]);
+    const topPairings = sortedPairs.slice(0, 8).map(([key, hours]) => {
+      const [condA, condB] = key.split("|||");
+      return {
+        condA,
+        condB,
+        hours,
+        sharePct: uniqueHours > 0 ? (hours / uniqueHours) * 100 : 0
+      };
+    });
+    const topPairEntry = sortedPairs[0];
     if (topPairEntry && uniqueHours > 0) {
       const [cA, cB] = topPairEntry[0].split("|||");
       const pairHours = topPairEntry[1];
@@ -476,17 +487,16 @@
       });
     }
 
-    const peakHour = hourlyDistribution.slice().sort((a, b) => b.count - a.count)[0];
-    const quietHour = hourlyDistribution.slice().sort((a, b) => a.count - b.count)[0];
-    if (peakHour && quietHour && peakHour.count > 0) {
-      const tzLabel = useUtc ? "UTC" : "local";
-      const fmtH = h => `${String(h).padStart(2, "0")}:00`;
+    const predictableCandidates = conditions.filter(c => c.count >= 20 && c.topGaps && c.topGaps[0]);
+    if (predictableCandidates.length >= 2) {
+      const mostClockwork = predictableCandidates.slice().sort((a, b) => b.topGaps[0].sharePct - a.topGaps[0].sharePct)[0];
+      const mostErratic = predictableCandidates.slice().sort((a, b) => (b.maxGapHours || 0) - (a.maxGapHours || 0))[0];
       insights.push({
-        type: "timing",
+        type: "predictability",
         accent: "rose",
-        icon: "🕒",
-        title: "Peak Activity Window",
-        body: `Activity peaks around ${fmtH(peakHour.hour)} ${tzLabel} (${peakHour.count} events) and is quietest around ${fmtH(quietHour.hour)} ${tzLabel} (${quietHour.count} events).`
+        icon: "🎯",
+        title: "Most Clockwork vs. Most Erratic",
+        body: `${mostClockwork.condition} is the most predictable (${mostClockwork.topGaps[0].sharePct.toFixed(0)}% of spawns hit an exact ${mostClockwork.topGaps[0].gapHours}h interval), while ${mostErratic.condition} is the most erratic (gaps range from ${mostErratic.minGapHours}h to ${mostErratic.maxGapHours}h).`
       });
     }
 
@@ -527,6 +537,7 @@
       dateRange: Number.isFinite(minMs) && Number.isFinite(maxMs) ? { startMs: minMs, endMs: maxMs } : null,
       conditions,
       rhythmGroups,
+      topPairings,
       maps,
       heatmap: {
         conditions: heatmapConditions,

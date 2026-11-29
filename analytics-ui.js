@@ -62,7 +62,7 @@
     renderKpis(report, icons);
     renderInsights(report);
     renderRhythmProfiles(report, icons);
-    renderHourlyChart(report);
+    renderTopPairings(report, icons);
     renderDailyChart(report);
     renderConditionTable(report, icons);
     renderMapBreakdown(report);
@@ -195,31 +195,37 @@
     }).join("");
   }
 
-  function renderHourlyChart(report) {
-    const hourlyChart = document.getElementById("analyticsHourlyChart");
-    const peakBadge = document.getElementById("analyticsPeakHourBadge");
-    const hourlySubtitle = document.getElementById("analyticsHourlySubtitle");
-    if (hourlySubtitle) {
-      hourlySubtitle.innerText = timeMode === "utc"
-        ? "Event volume by hour of day (UTC)."
-        : "Event volume by hour of day (your local time).";
-    }
-    if (!hourlyChart) return;
+  function renderTopPairings(report, icons) {
+    const container = document.getElementById("analyticsPairingsList");
+    if (!container) return;
 
-    const maxH = Math.max(1, ...report.hourlyDistribution.map(d => d.count));
-    const peakH = report.hourlyDistribution.slice().sort((a, b) => b.count - a.count)[0];
-    if (peakBadge) {
-      peakBadge.innerText = peakH && peakH.count > 0
-        ? `Peak: ${String(peakH.hour).padStart(2, "0")}:00 (${peakH.count})`
-        : "No data";
+    const pairings = report.topPairings || [];
+    if (pairings.length === 0) {
+      container.innerHTML = `<div class="text-xs text-slate-500 py-4 text-center">No simultaneous pairs recorded.</div>`;
+      return;
     }
-    hourlyChart.innerHTML = report.hourlyDistribution.map(d => {
-      const pct = Math.max(4, Math.round((d.count / maxH) * 100));
-      const isPeak = peakH && d.count === peakH.count && d.count > 0;
-      const barCls = isPeak ? "bg-amber-400" : "bg-sky-500/70 hover:bg-sky-400";
+
+    const maxHours = Math.max(1, ...pairings.map(p => p.hours));
+    container.innerHTML = pairings.map(p => {
+      const iconA = icons[p.condA] ? `<img src="${icons[p.condA]}" class="w-4 h-4 rounded object-contain" alt="" onerror="this.style.display='none'">` : "";
+      const iconB = icons[p.condB] ? `<img src="${icons[p.condB]}" class="w-4 h-4 rounded object-contain" alt="" onerror="this.style.display='none'">` : "";
+      const barW = Math.max(4, Math.round((p.hours / maxHours) * 100));
+
       return `
-        <div class="flex-1 h-full flex flex-col justify-end items-center group relative" title="${String(d.hour).padStart(2, "0")}:00 — ${d.count} events">
-          <div class="w-full rounded-t ${barCls} transition-all" style="height: ${d.count === 0 ? 2 : pct}%"></div>
+        <div onclick="navigateToCompare('${p.condA}', '${p.condB}')" class="bg-slate-950/60 hover:bg-slate-900 border border-slate-800/80 rounded-xl px-3 py-2 cursor-pointer transition">
+          <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              ${iconA}
+              <span class="font-bold text-white truncate">${p.condA}</span>
+              <span class="text-slate-500">+</span>
+              ${iconB}
+              <span class="font-bold text-white truncate">${p.condB}</span>
+            </div>
+            <span class="font-mono text-[11px] text-purple-300 font-bold flex-shrink-0">${p.hours}h <span class="text-slate-500 font-normal">(${p.sharePct.toFixed(1)}%)</span></span>
+          </div>
+          <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+            <div class="bg-purple-400 h-full rounded-full" style="width: ${barW}%"></div>
+          </div>
         </div>
       `;
     }).join("");
