@@ -439,35 +439,80 @@
     `;
   }
 
-  function renderInsights(model) {
-    const el = document.getElementById('trialsInsightsContainer');
+  function renderLiveSchedule(model, events) {
+    const el = document.getElementById('trialsLiveScheduleContainer');
     if (!el) return;
 
-    const cards = model.topSpikes.map((spike) => {
-      const icon = getConditionIcon(spike.condition);
-      const trialList = (spike.trials || []).slice(0, 3).map((t) => t.name).join(', ');
+    const nowMs = Date.now();
+    const horizonMs = nowMs + 12 * 3600 * 1000;
+    const activeWeek = model.weekSummaries.find((w) => w.state === 'active') || model.coveredWeeks[model.coveredWeeks.length - 1];
+    const activeMaps = new Set();
+    if (activeWeek && Array.isArray(activeWeek.trials)) {
+      for (const t of activeWeek.trials) {
+        for (const m of (t.map_names || [])) activeMaps.add(m);
+      }
+    }
+
+    const upcoming = (events || [])
+      .map((e) => {
+        const startMs = parseEventUtcMs(e);
+        const durMin = Number(e.durationMinutes) || 60;
+        const endMs = startMs + durMin * 60 * 1000;
+        return { event: e, startMs, endMs };
+      })
+      .filter((x) => !Number.isNaN(x.startMs) && x.endMs > nowMs && x.startMs <= horizonMs)
+      .sort((a, b) => a.startMs - b.startMs);
+
+    if (!upcoming.length) {
+      el.innerHTML = '<div class="col-span-full text-xs text-slate-400">No upcoming rotations found in the next 12 hours of recorded schedule data.</div>';
+      return;
+    }
+
+    // Group by condition+map keeping the earliest active/next slot per condition+map
+    const seen = new Set();
+    const uniqueSlots = [];
+    for (const item of upcoming) {
+      const key = `${item.event.condition}::${item.event.map}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        uniqueSlots.push(item);
+      }
+      if (uniqueSlots.length >= 12) break;
+    }
+
+    el.innerHTML = uniqueSlots.map(({ event: e, startMs, endMs }) => {
+      const icon = getConditionIcon(e.condition);
+      const isLive = nowMs >= startMs && nowMs < endMs;
+      const diffMin = Math.max(0, Math.round((isLive ? endMs - nowMs : startMs - nowMs) / 60000));
+      const h = Math.floor(diffMin / 60);
+      const m = diffMin % 60;
+      const timeLabel = isLive
+        ? `Live · ${h ? `${h}h ` : ''}${m}m left`
+        : `in ${h ? `${h}h ` : ''}${m}m`;
+      const badgeCls = isLive
+        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+        : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+      const isTrialMap = activeMaps.has(e.map);
+      const localStart = new Date(startMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
       return `
-        <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3.5">
+        <div class="bg-slate-950/70 border ${isTrialMap ? 'border-amber-500/40' : 'border-slate-800/90'} rounded-xl p-3.5">
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
+            <button onclick="navigateToDeepDive('${escapeHtml(e.condition)}')" class="flex items-center gap-2 min-w-0 text-left hover:text-amber-400 transition">
               ${icon ? `<img src="${icon}" alt="" class="w-5 h-5 rounded object-contain shrink-0">` : ''}
-              <span class="text-xs font-bold text-white truncate">${escapeHtml(spike.condition)}</span>
-            </div>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-mono font-bold shrink-0">
-              S6W${spike.week} +${spike.deltaPp.toFixed(1)}pp
+              <span class="text-xs font-bold text-white truncate">${escapeHtml(e.condition)}</span>
+            </button>
+            <span class="px-2 py-0.5 rounded border text-[10px] font-mono font-bold shrink-0 ${badgeCls}">
+              ${timeLabel}
             </span>
           </div>
-          <div class="mt-2 text-[11px] text-slate-300 font-mono">
-            ${spike.count} events (${spike.pct.toFixed(1)}% of W${spike.week} vs ${spike.basePct.toFixed(1)}% baseline)
-          </div>
-          <div class="mt-1.5 text-[11px] text-slate-400 line-clamp-2">
-            Active trials: <span class="text-slate-300">${escapeHtml(trialList)}</span>
+          <div class="mt-2 flex items-center justify-between text-[11px]">
+            <span class="${isTrialMap ? 'text-amber-300 font-semibold' : 'text-slate-300'}">${escapeHtml(e.map)}${isTrialMap ? ' · Active Trial Map' : ''}</span>
+            <span class="font-mono text-slate-400">${localStart}</span>
           </div>
         </div>
       `;
     }).join('');
-
-    el.innerHTML = cards;
   }
 
   function updateSyncStatus() {
@@ -485,8 +530,8 @@
     renderKpis(model);
     renderWeekSelector(model);
     renderWeekDetail(model);
+    renderLiveSchedule(model, eventsToUse);
     renderMatrix(model);
-    renderInsights(model);
     updateSyncStatus();
   }
 
