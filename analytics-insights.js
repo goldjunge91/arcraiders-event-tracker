@@ -1,0 +1,468 @@
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.AnalyticsInsights = factory();
+  }
+})(typeof self !== "undefined" ? self : (typeof window !== "undefined" ? window : this), function () {
+  "use strict";
+
+  const MS_PER_HOUR = 60 * 60 * 1000;
+
+  /**
+   * Parse an ISO-like timestamp string as UTC milliseconds if no timezone is specified.
+   */
+  function parseUtcTimestamp(value) {
+    if (typeof value === "number" && Number.isFinite(value)) return value;
+    if (typeof value !== "string" || value.trim() === "") return null;
+    const trimmed = value.trim().replace(" ", "T");
+    const hasTz = /([zZ]|[+-]\d{2}:?\d{2})$/.test(trimmed);
+    const iso = hasTz ? trimmed : `${trimmed}Z`;
+    const ms = Date.parse(iso);
+    return Number.isFinite(ms) ? ms : null;
+  }
+
+  /**
+   * Parse CSV text from data/events_analytics.csv into normalized event objects
+   * compatible with rawEvents.
+   */
+  function parseAnalyticsCsv(csvText, conditionIcons) {
+    if (typeof csvText !== "string" || !csvText.trim()) return [];
+    const lines = csvText.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+    if (lines.length < 2) return [];
+
+    const headers = lines[0].split(",").map(h => h.trim());
+    const idx = {};
+    headers.forEach((h, i) => { idx[h] = i; });
+
+    const required = ["condition", "map", "start_time_utc", "end_time_utc"];
+    if (required.some(col => idx[col] === undefined)) return [];
+
+    const icons = conditionIcons || {};
+    const events = [];
+
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+      const cols = line.split(",");
+      if (cols.length < headers.length) continue;
+
+      const condition = (cols[idx.condition] || "").trim();
+      const map = (cols[idx.map] || "").trim();
+      const startUtcRaw = (cols[idx.start_time_utc] || "").trim();
+      const endUtcRaw = (cols[idx.end_time_utc] || "").trim();
+      if (!condition || !map || !startUtcRaw || !endUtcRaw) continue;
+
+      const startTime = startUtcRaw.replace(" ", "T");
+      const endTime = endUtcRaw.replace(" ", "T");
+      const startMs = parseUtcTimestamp(startTime);
+      const endMs = parseUtcTimestamp(endTime);
+      if (startMs === null || endMs === null) continue;
+
+      const durationMinutes = Number(cols[idx.duration_minutes]) || Math.round((endMs - startMs) / 60000) || 60;
+      const slug = condition.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+      events.push({
+        condition,
+        map,
+        startTime,
+        endTime,
+        durationMinutes,
+        icon: icons[condition] || "",
+        slug,
+        url: `https://arcraiders.com/de/map-conditions/${slug}`,
+        regionTimestamps: {
+          europe: [startMs, endMs],
+          "north-america": [startMs, endMs],
+          "south-america": [startMs, endMs],
+          oceania: [startMs, endMs],
+          asia: [startMs, endMs]
+        },
+        _source: "csv"
+      });
+    }
+
+    return events;
+  }
+
+  /**
+   * Merge primary events (e.g. events.json / EMBEDDED_DATASET) with supplemental CSV events
+   * without overwriting richer regional timestamp records.
+   */
+  function mergeEventSources(primaryEvents, supplementalEvents) {
+    const byKey = new Map();
+    const makeKey = e => `${e.condition}|${e.map}|${String(e.startTime || "").slice(0, 19)}`;
+
+    (supplementalEvents || []).forEach(e => {
+      if (e && e.condition && e.map && e.startTime) {
+        byKey.set(makeKey(e), e);
+      }
+    });
+
+    (primaryEvents || []).forEach(e => {
+      if (e && e.condition && e.map && e.startTime) {
+        byKey.set(makeKey(e), e);
+      }
+    });
+
+    return Array.from(byKey.values());
+  }
+
+  function classifyRhythmProfile(avgCooldownHours, maxGapHours, topGaps) {
+    if (avgCooldownHours === null) {
+      return { id: "single", label: "Single Occurrence", short: "Single", accent: "slate", description: "Only one recorded slot in the selected timeframe." };
+    }
+    if (avgCooldownHours <= 2.0) {
+      return { id: "ultra-fast", label: "Ultra-Fast (1–2h)", short: "1–2h", accent: "amber", description: "Runs almost continuously or every other hour." };
+    }
+    if (avgCooldownHours <= 3.6) {
+      const dom = topGaps && topGaps[0] ? topGaps[0].gapHours : null;
+      const label = dom === 3 ? "Core Cycle (3h)" : "Core Cycle (2–3h)";
+      return { id: "core-cycle", label, short: dom ? `${dom}h Cycle` : "2–3h", accent: "emerald", description: "Consistent core rotation every 2–3 hours." };
+    }
+    if (avgCooldownHours <= 5.5) {
+      return { id: "medium-cycle", label: "Medium Cycle (3–5h)", short: "3–5h", accent: "sky", description: "Regular medium-interval rotation every 3–5 hours." };
+    }
+    if (avgCooldownHours <= 14.0) {
+      return { id: "wave-cluster", label: "Wave / Cluster", short: "Waves", accent: "purple", description: "Appears in active 2–4h bursts separated by multi-hour or multi-day breaks." };
+    }
+    return { id: "daily-rare", label: "Daily / Rare (16h+)", short: "Daily/Rare", accent: "rose", description: "Rare high-cooldown condition (~1× per day or less)." };
+  }
+
+  /**
+   * Build comprehensive analytics and human-readable insights for a list of events.
+   */
+  function buildAnalyticsReport(events, options) {
+    const opts = options || {};
+    const useUtc = Boolean(opts.useUtc);
+    const items = Array.isArray(events) ? events : [];
+
+    if (items.length === 0) {
+      return {
+        totalEvents: 0,
+        uniqueHours: 0,
+        uniqueDays: 0,
+        avgPerHour: 0,
+        avgPerDay: 0,
+        dateRange: null,
+        conditions: [],
+        rhythmGroups: [],
+        maps: [],
+        heatmap: { conditions: [], maps: [], cells: {}, maxCell: 0 },
+        hourlyDistribution: Array.from({ length: 24 }, (_, h) => ({ hour: h, count: 0 })),
+        dailyTrend: [],
+        weekdayDistribution: [],
+        concurrencyDistribution: [],
+        peakConcurrency: { count: 0, slot: null, conditions: [] },
+        exclusivities: [],
+        insights: []
+      };
+    }
+
+    const condCounts = new Map();
+    const condMaps = new Map();
+    const condTimestamps = new Map();
+    const mapCounts = new Map();
+    const mapCondCounts = new Map();
+    const cellCounts = new Map();
+    const hourSlotEvents = new Map();
+    const hourOfDayCounts = new Array(24).fill(0);
+    const dayCounts = new Map();
+    const weekdayCounts = new Map();
+    const weekdayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+    let minMs = Infinity;
+    let maxMs = -Infinity;
+
+    items.forEach(e => {
+      const cond = e.condition || "Unknown";
+      const map = e.map || "Unknown";
+      const startMs = parseUtcTimestamp(e.startTime);
+
+      condCounts.set(cond, (condCounts.get(cond) || 0) + 1);
+      if (!condMaps.has(cond)) condMaps.set(cond, new Set());
+      condMaps.get(cond).add(map);
+
+      mapCounts.set(map, (mapCounts.get(map) || 0) + 1);
+      if (!mapCondCounts.has(map)) mapCondCounts.set(map, new Map());
+      const mc = mapCondCounts.get(map);
+      mc.set(cond, (mc.get(cond) || 0) + 1);
+
+      const cellKey = `${cond}|||${map}`;
+      cellCounts.set(cellKey, (cellCounts.get(cellKey) || 0) + 1);
+
+      if (startMs !== null) {
+        if (startMs < minMs) minMs = startMs;
+        if (startMs > maxMs) maxMs = startMs;
+
+        if (!condTimestamps.has(cond)) condTimestamps.set(cond, []);
+        condTimestamps.get(cond).push(startMs);
+
+        const hourBucket = Math.floor(startMs / MS_PER_HOUR) * MS_PER_HOUR;
+        if (!hourSlotEvents.has(hourBucket)) hourSlotEvents.set(hourBucket, []);
+        hourSlotEvents.get(hourBucket).push({ condition: cond, map });
+
+        const d = new Date(startMs);
+        const hourVal = useUtc ? d.getUTCHours() : d.getHours();
+        hourOfDayCounts[hourVal] += 1;
+
+        const year = useUtc ? d.getUTCFullYear() : d.getFullYear();
+        const month = String((useUtc ? d.getUTCMonth() : d.getMonth()) + 1).padStart(2, "0");
+        const day = String(useUtc ? d.getUTCDate() : d.getDate()).padStart(2, "0");
+        const dayKey = `${year}-${month}-${day}`;
+        dayCounts.set(dayKey, (dayCounts.get(dayKey) || 0) + 1);
+
+        const wd = weekdayNames[useUtc ? d.getUTCDay() : d.getDay()];
+        weekdayCounts.set(wd, (weekdayCounts.get(wd) || 0) + 1);
+      }
+    });
+
+    const totalEvents = items.length;
+    const uniqueHours = hourSlotEvents.size;
+    const uniqueDays = dayCounts.size;
+    const avgPerHour = uniqueHours > 0 ? totalEvents / uniqueHours : 0;
+    const avgPerDay = uniqueDays > 0 ? totalEvents / uniqueDays : 0;
+
+    // Build condition stats including cooldowns
+    const conditions = Array.from(condCounts.entries()).map(([condition, count]) => {
+      const tsList = (condTimestamps.get(condition) || []).slice().sort((a, b) => a - b);
+      // Deduplicate identical start hours when calculating condition-level cooldowns
+      const uniqueCondHours = [];
+      tsList.forEach(ts => {
+        if (uniqueCondHours.length === 0 || ts - uniqueCondHours[uniqueCondHours.length - 1] > 0) {
+          uniqueCondHours.push(ts);
+        }
+      });
+
+      const gaps = [];
+      const gapFreq = new Map();
+      for (let i = 1; i < uniqueCondHours.length; i++) {
+        const g = Math.round((uniqueCondHours[i] - uniqueCondHours[i - 1]) / MS_PER_HOUR);
+        gaps.push(g);
+        gapFreq.set(g, (gapFreq.get(g) || 0) + 1);
+      }
+
+      const topGaps = Array.from(gapFreq.entries())
+        .map(([gapHours, occurrences]) => ({
+          gapHours,
+          occurrences,
+          sharePct: gaps.length > 0 ? (occurrences / gaps.length) * 100 : 0
+        }))
+        .sort((a, b) => b.occurrences - a.occurrences || a.gapHours - b.gapHours)
+        .slice(0, 3);
+
+      const avgCooldownHours = gaps.length > 0 ? gaps.reduce((s, v) => s + v, 0) / gaps.length : null;
+      const minGapHours = gaps.length > 0 ? Math.min(...gaps) : null;
+      const maxGapHours = gaps.length > 0 ? Math.max(...gaps) : null;
+      const dominantGapHours = topGaps.length > 0 ? topGaps[0].gapHours : null;
+      const rhythmProfile = classifyRhythmProfile(avgCooldownHours, maxGapHours, topGaps);
+      const mapsSet = condMaps.get(condition) || new Set();
+
+      return {
+        condition,
+        count,
+        sharePct: (count / totalEvents) * 100,
+        mapCount: mapsSet.size,
+        maps: Array.from(mapsSet).sort(),
+        isExclusive: mapsSet.size === 1,
+        exclusiveMap: mapsSet.size === 1 ? Array.from(mapsSet)[0] : null,
+        avgCooldownHours,
+        minGapHours,
+        maxGapHours,
+        dominantGapHours,
+        topGaps,
+        rhythmProfile
+      };
+    }).sort((a, b) => b.count - a.count || a.condition.localeCompare(b.condition));
+
+    // Build map stats
+    const maps = Array.from(mapCounts.entries()).map(([map, count]) => {
+      const mc = mapCondCounts.get(map) || new Map();
+      const topConditions = Array.from(mc.entries())
+        .map(([condition, cCount]) => ({ condition, count: cCount }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 3);
+
+      return {
+        map,
+        count,
+        sharePct: (count / totalEvents) * 100,
+        distinctConditions: mc.size,
+        topConditions
+      };
+    }).sort((a, b) => b.count - a.count || a.map.localeCompare(b.map));
+
+    // Heatmap
+    const heatmapConditions = conditions.map(c => c.condition);
+    const heatmapMaps = maps.map(m => m.map);
+    const cells = {};
+    let maxCell = 0;
+    cellCounts.forEach((val, key) => {
+      cells[key] = val;
+      if (val > maxCell) maxCell = val;
+    });
+
+    // Concurrency distribution
+    const concMap = new Map();
+    let peakConcurrency = { count: 0, slotMs: null, events: [] };
+    hourSlotEvents.forEach((slotEvts, slotMs) => {
+      const c = slotEvts.length;
+      concMap.set(c, (concMap.get(c) || 0) + 1);
+      if (c > peakConcurrency.count) {
+        peakConcurrency = { count: c, slotMs, events: slotEvts };
+      }
+    });
+
+    const concurrencyDistribution = Array.from(concMap.entries())
+      .map(([concurrentCount, hours]) => ({
+        concurrentCount,
+        hours,
+        sharePct: uniqueHours > 0 ? (hours / uniqueHours) * 100 : 0
+      }))
+      .sort((a, b) => a.concurrentCount - b.concurrentCount);
+
+    // Hourly & Daily trends
+    const hourlyDistribution = hourOfDayCounts.map((count, hour) => ({ hour, count }));
+    const dailyTrend = Array.from(dayCounts.entries())
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([date, count]) => ({ date, count }));
+
+    const weekdayOrder = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const weekdayDistribution = weekdayOrder.map(day => ({
+      day,
+      short: day.slice(0, 3),
+      count: weekdayCounts.get(day) || 0
+    }));
+
+    // Map-exclusive conditions
+    const exclusivities = conditions
+      .filter(c => c.isExclusive)
+      .map(c => ({ condition: c.condition, map: c.exclusiveMap, count: c.count }));
+
+    // Automated Insights
+    const insights = [];
+
+    if (conditions.length >= 2) {
+      const top1 = conditions[0];
+      const top2 = conditions[1];
+      const combinedPct = top1.sharePct + top2.sharePct;
+      insights.push({
+        type: "dominance",
+        accent: "amber",
+        icon: "👑",
+        title: "Top Rotation Dominance",
+        body: `${top1.condition} (${top1.count}) and ${top2.condition} (${top2.count}) together account for ${combinedPct.toFixed(1)}% of all ${totalEvents} recorded events.`
+      });
+    }
+
+    if (exclusivities.length > 0) {
+      const list = exclusivities.slice(0, 4).map(e => `${e.condition} → ${e.map}`).join(" · ");
+      const extra = exclusivities.length > 4 ? ` (+${exclusivities.length - 4} more)` : "";
+      insights.push({
+        type: "exclusivity",
+        accent: "sky",
+        icon: "🗺️",
+        title: `${exclusivities.length} Map-Exclusive Condition${exclusivities.length > 1 ? "s" : ""}`,
+        body: `Certain conditions only spawn on a single sector: ${list}${extra}.`
+      });
+    }
+
+    const withCooldown = conditions.filter(c => c.avgCooldownHours !== null);
+    if (withCooldown.length >= 2) {
+      const fastest = withCooldown.slice().sort((a, b) => a.avgCooldownHours - b.avgCooldownHours)[0];
+      const slowest = withCooldown.slice().sort((a, b) => b.avgCooldownHours - a.avgCooldownHours)[0];
+      insights.push({
+        type: "cadence",
+        accent: "emerald",
+        icon: "⏱️",
+        title: "Fastest vs. Rarest Cadence",
+        body: `${fastest.condition} returns fastest (avg ${fastest.avgCooldownHours.toFixed(1)}h gap), while ${slowest.condition} has the longest wait (avg ${slowest.avgCooldownHours.toFixed(1)}h, max ${slowest.maxGapHours.toFixed(0)}h).`
+      });
+    }
+
+    if (concurrencyDistribution.length > 0) {
+      const modeConc = concurrencyDistribution.slice().sort((a, b) => b.hours - a.hours)[0];
+      insights.push({
+        type: "concurrency",
+        accent: "purple",
+        icon: "⚡",
+        title: "Typical Simultaneous Load",
+        body: `Most hours run ${modeConc.concurrentCount} concurrent events (${modeConc.sharePct.toFixed(1)}% of active hours). Peak recorded concurrency reached ${peakConcurrency.count} simultaneous events.`
+      });
+    }
+
+    const peakHour = hourlyDistribution.slice().sort((a, b) => b.count - a.count)[0];
+    const quietHour = hourlyDistribution.slice().sort((a, b) => a.count - b.count)[0];
+    if (peakHour && quietHour && peakHour.count > 0) {
+      const tzLabel = useUtc ? "UTC" : "local";
+      const fmtH = h => `${String(h).padStart(2, "0")}:00`;
+      insights.push({
+        type: "timing",
+        accent: "rose",
+        icon: "🕒",
+        title: "Peak Activity Window",
+        body: `Activity peaks around ${fmtH(peakHour.hour)} ${tzLabel} (${peakHour.count} events) and is quietest around ${fmtH(quietHour.hour)} ${tzLabel} (${quietHour.count} events).`
+      });
+    }
+
+    if (maps.length >= 2) {
+      const busiestMap = maps[0];
+      const quietestMap = maps[maps.length - 1];
+      const ratio = quietestMap.count > 0 ? (busiestMap.count / quietestMap.count).toFixed(1) : "—";
+      insights.push({
+        type: "sector",
+        accent: "amber",
+        icon: "🧭",
+        title: "Sector Activity Spread",
+        body: `${busiestMap.map} sees ${ratio}× more events than ${quietestMap.map} (${busiestMap.count} vs. ${quietestMap.count} events across ${busiestMap.distinctConditions} vs. ${quietestMap.distinctConditions} conditions).`
+      });
+    }
+
+    // Group conditions by rhythm tier
+    const rhythmOrder = [
+      { id: "ultra-fast", label: "Ultra-Fast (1–2h)", accent: "amber", description: "Runs back-to-back or every other hour." },
+      { id: "core-cycle", label: "Core Cycle (2–3h)", accent: "emerald", description: "Steady 2h or 3h rotation rhythm." },
+      { id: "medium-cycle", label: "Medium Cycle (3–5h)", accent: "sky", description: "Regular 3–5h intervals between spawns." },
+      { id: "wave-cluster", label: "Wave / Cluster", accent: "purple", description: "Active 2–4h bursts separated by long pauses." },
+      { id: "daily-rare", label: "Daily / Rare (16h+)", accent: "rose", description: "Low-frequency conditions (~1× per day or rarer)." },
+      { id: "single", label: "Single Occurrence", accent: "slate", description: "Only 1 slot in the active timeframe." }
+    ];
+
+    const rhythmGroups = rhythmOrder.map(group => {
+      const members = conditions.filter(c => c.rhythmProfile && c.rhythmProfile.id === group.id);
+      return Object.assign({}, group, { conditions: members });
+    }).filter(g => g.conditions.length > 0);
+
+    return {
+      totalEvents,
+      uniqueHours,
+      uniqueDays,
+      avgPerHour,
+      avgPerDay,
+      dateRange: Number.isFinite(minMs) && Number.isFinite(maxMs) ? { startMs: minMs, endMs: maxMs } : null,
+      conditions,
+      rhythmGroups,
+      maps,
+      heatmap: {
+        conditions: heatmapConditions,
+        maps: heatmapMaps,
+        cells,
+        maxCell
+      },
+      hourlyDistribution,
+      dailyTrend,
+      weekdayDistribution,
+      concurrencyDistribution,
+      peakConcurrency,
+      exclusivities,
+      insights
+    };
+  }
+
+  return {
+    parseUtcTimestamp,
+    parseAnalyticsCsv,
+    mergeEventSources,
+    buildAnalyticsReport
+  };
+});
