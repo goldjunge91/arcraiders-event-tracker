@@ -1056,14 +1056,15 @@
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead>
-                <tr class="border-b border-[var(--border)] text-[10px] uppercase tracking-wider text-[var(--muted)]">
-                  <th class="py-2.5 px-2">Condition</th>
-                  <th class="py-2.5 px-2 text-right">Events</th>
-                  <th class="py-2.5 px-2 w-32">Share</th>
+                <tr class="border-b border-[var(--border)] text-[10px] uppercase tracking-wider text-[var(--muted)] select-none">
+                  <th class="py-2.5 px-2 cursor-pointer hover:text-white transition" onclick="AnalyticsUI.sortConditions('condition')">Condition <span id="sort-ind-condition" class="text-amber-400"></span></th>
+                  <th class="py-2.5 px-2 text-right cursor-pointer hover:text-white transition" onclick="AnalyticsUI.sortConditions('count')">Events <span id="sort-ind-count" class="text-amber-400">▼</span></th>
+                  <th class="py-2.5 px-2 text-right cursor-pointer hover:text-white transition" onclick="AnalyticsUI.sortConditions('rate')">Rate/Day <span id="sort-ind-rate" class="text-amber-400"></span></th>
+                  <th class="py-2.5 px-2 w-28">Share</th>
                   <th class="py-2.5 px-2">Rhythm</th>
-                  <th class="py-2.5 px-2 text-right">Avg Gap</th>
+                  <th class="py-2.5 px-2 text-right cursor-pointer hover:text-white transition" onclick="AnalyticsUI.sortConditions('avgGap')">Avg Gap <span id="sort-ind-avgGap" class="text-amber-400"></span></th>
                   <th class="py-2.5 px-2">Top Intervals</th>
-                  <th class="py-2.5 px-2 text-right">Min / Max</th>
+                  <th class="py-2.5 px-2 text-right cursor-pointer hover:text-white transition" onclick="AnalyticsUI.sortConditions('maxGap')">Min / Max <span id="sort-ind-maxGap" class="text-amber-400"></span></th>
                   <th class="py-2.5 px-2 text-right">Sectors</th>
                 </tr>
               </thead>
@@ -1075,6 +1076,20 @@
         </div>
 
         <div class="space-y-5">
+          <!-- Multi-Map Spawn Bias -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-xl">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2 mb-1">
+              <span>🎯</span>
+              <span>Multi-Map Spawn Bias</span>
+            </h3>
+            <p class="text-xs text-[var(--muted)] mb-4">
+              For conditions that spawn on 2+ maps, which sector actually gets them most?
+            </p>
+            <div id="analyticsMultiMapBias" class="space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
           <!-- Sector Breakdown -->
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-xl">
             <h3 class="text-sm font-bold text-white flex items-center gap-2 mb-1">
@@ -1107,15 +1122,20 @@
 
       <!-- Condition x Map Heatmap Matrix -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-xl">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
             <h3 class="text-sm font-bold text-white flex items-center gap-2">
               <span>🔥</span>
               <span>Condition × Sector Heatmap</span>
             </h3>
-            <p class="text-xs text-[var(--muted)] mt-0.5">
-              Exact event count for every Condition and Map combination. Highlighted badges mark map-exclusive conditions.
+            <p id="analyticsHeatmapSubtitle" class="text-xs text-[var(--muted)] mt-0.5">
+              Exact event count for every Condition and Map combination.
             </p>
+          </div>
+          <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs self-start sm:self-auto">
+            <button onclick="AnalyticsUI.setHeatmapMode('count')" id="btn-hm-count" class="px-2.5 py-1 rounded-lg font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">Counts</button>
+            <button onclick="AnalyticsUI.setHeatmapMode('row')" id="btn-hm-row" class="px-2.5 py-1 rounded-lg font-semibold text-[var(--muted)] hover:text-white border border-transparent transition">Condition %</button>
+            <button onclick="AnalyticsUI.setHeatmapMode('col')" id="btn-hm-col" class="px-2.5 py-1 rounded-lg font-semibold text-[var(--muted)] hover:text-white border border-transparent transition">Sector %</button>
           </div>
         </div>
         <div id="analyticsHeatmapContainer" class="overflow-x-auto timeline-scroll">

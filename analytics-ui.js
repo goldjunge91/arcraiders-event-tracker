@@ -1,8 +1,10 @@
 (function (root) {
   "use strict";
 
-  let timeMode = "local";
   let lastEvents = [];
+  let sortKey = "count";
+  let sortDir = "desc";
+  let heatmapMode = "count"; // "count" | "row" | "col"
 
   const ACCENT_CARD_CLASSES = {
     amber: "border-amber-500/30 bg-amber-500/5 text-amber-300",
@@ -22,24 +24,40 @@
     slate: "bg-slate-800 text-slate-300 border-slate-700"
   };
 
-  function setTimeMode(mode) {
-    timeMode = mode === "utc" ? "utc" : "local";
-    const btnLocal = document.getElementById("btn-analytics-local");
-    const btnUtc = document.getElementById("btn-analytics-utc");
-    if (btnLocal && btnUtc) {
-      const activeClasses = ["bg-amber-500/20", "text-amber-300", "border-amber-500/40", "font-bold"];
-      const inactiveClasses = ["text-[var(--muted)]", "hover:text-white", "border-transparent", "font-semibold"];
-      if (timeMode === "local") {
-        btnLocal.classList.add(...activeClasses);
-        btnLocal.classList.remove(...inactiveClasses);
-        btnUtc.classList.remove(...activeClasses);
-        btnUtc.classList.add(...inactiveClasses);
+  function sortConditions(key) {
+    if (sortKey === key) {
+      sortDir = sortDir === "desc" ? "asc" : "desc";
+    } else {
+      sortKey = key;
+      sortDir = key === "condition" ? "asc" : "desc";
+    }
+    ["condition", "count", "rate", "avgGap", "maxGap"].forEach(k => {
+      const el = document.getElementById(`sort-ind-${k}`);
+      if (el) el.innerText = k === sortKey ? (sortDir === "desc" ? "▼" : "▲") : "";
+    });
+    render(lastEvents);
+  }
+
+  function setHeatmapMode(mode) {
+    heatmapMode = mode === "row" || mode === "col" ? mode : "count";
+    const activeCls = ["bg-amber-500/20", "text-amber-300", "border-amber-500/40", "font-bold"];
+    const inactiveCls = ["text-[var(--muted)]", "hover:text-white", "border-transparent", "font-semibold"];
+    ["count", "row", "col"].forEach(m => {
+      const btn = document.getElementById(`btn-hm-${m}`);
+      if (!btn) return;
+      if (m === heatmapMode) {
+        btn.classList.add(...activeCls);
+        btn.classList.remove(...inactiveCls);
       } else {
-        btnUtc.classList.add(...activeClasses);
-        btnUtc.classList.remove(...inactiveClasses);
-        btnLocal.classList.remove(...activeClasses);
-        btnLocal.classList.add(...inactiveClasses);
+        btn.classList.remove(...activeCls);
+        btn.classList.add(...inactiveCls);
       }
+    });
+    const sub = document.getElementById("analyticsHeatmapSubtitle");
+    if (sub) {
+      if (heatmapMode === "row") sub.innerText = "Row-normalized share: where each condition spawns most often.";
+      else if (heatmapMode === "col") sub.innerText = "Column-normalized share: what each sector's event mix looks like.";
+      else sub.innerText = "Exact event count for every Condition and Map combination.";
     }
     render(lastEvents);
   }
@@ -48,9 +66,7 @@
     if (typeof root.AnalyticsInsights === "undefined") return;
     lastEvents = Array.isArray(filteredEvents) ? filteredEvents : [];
     const icons = root.CONDITION_ICONS || {};
-    const report = root.AnalyticsInsights.buildAnalyticsReport(lastEvents, {
-      useUtc: timeMode === "utc"
-    });
+    const report = root.AnalyticsInsights.buildAnalyticsReport(lastEvents, { useUtc: true });
 
     const badge = document.getElementById("analyticsDatasetBadge");
     if (badge) {
@@ -65,6 +81,7 @@
     renderTopPairings(report, icons);
     renderDailyChart(report);
     renderConditionTable(report, icons);
+    renderMultiMapBias(report, icons);
     renderMapBreakdown(report);
     renderConcurrencyBreakdown(report);
     renderHeatmap(report, icons);
@@ -80,7 +97,9 @@
     }
 
     const topCond = report.conditions[0];
-    const rarestCond = report.conditions[report.conditions.length - 1];
+    const activePool = report.conditions.filter(c => !c.isRetired);
+    const retiredCount = report.conditions.length - activePool.length;
+    const rarestActive = activePool.slice().sort((a, b) => a.ratePerActiveDay - b.ratePerActiveDay)[0] || report.conditions[report.conditions.length - 1];
     const topMap = report.maps[0];
     const topIcon = topCond && icons[topCond.condition]
       ? `<img src="${icons[topCond.condition]}" class="w-5 h-5 rounded object-contain bg-slate-900 border border-slate-700/60" alt="">`
@@ -90,7 +109,7 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-lg">
         <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">Total Recorded Events</div>
         <div class="text-2xl font-black text-white mt-1 font-mono">${report.totalEvents.toLocaleString()}</div>
-        <div class="text-[11px] text-slate-400 mt-1">${report.avgPerHour.toFixed(2)} avg / active hour · ${report.avgPerDay.toFixed(1)} / day</div>
+        <div class="text-[11px] text-slate-400 mt-1">${report.avgPerHour.toFixed(2)} / active hour · ${activePool.length} active${retiredCount > 0 ? `, ${retiredCount} retired` : ""}</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-lg">
         <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">Most Frequent Condition</div>
@@ -98,12 +117,12 @@
           ${topIcon}
           <span class="text-base font-black text-amber-300 truncate">${topCond ? topCond.condition : "—"}</span>
         </div>
-        <div class="text-[11px] text-slate-400 mt-1">${topCond ? `${topCond.count} events (${topCond.sharePct.toFixed(1)}% share)` : "—"}</div>
+        <div class="text-[11px] text-slate-400 mt-1">${topCond ? `${topCond.count} events (${topCond.ratePerActiveDay.toFixed(1)}/day)` : "—"}</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-lg">
         <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">Busiest Sector (Map)</div>
         <div class="text-base font-black text-sky-300 mt-1 truncate">${topMap ? topMap.map : "—"}</div>
-        <div class="text-[11px] text-slate-400 mt-1">${topMap ? `${topMap.count} events (${topMap.sharePct.toFixed(1)}%) · ${topMap.distinctConditions} conditions` : "—"}</div>
+        <div class="text-[11px] text-slate-400 mt-1">${topMap ? `${topMap.count} events (${topMap.sharePct.toFixed(1)}%) · ${topMap.distinctConditions} conds` : "—"}</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-lg">
         <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">Peak Concurrency</div>
@@ -111,9 +130,9 @@
         <div class="text-[11px] text-slate-400 mt-1">Simultaneous events in a single hour</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-lg">
-        <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">Rarest Condition</div>
-        <div class="text-base font-black text-emerald-300 mt-1 truncate">${rarestCond ? rarestCond.condition : "—"}</div>
-        <div class="text-[11px] text-slate-400 mt-1">${rarestCond ? `${rarestCond.count} events (${rarestCond.sharePct.toFixed(1)}% share)` : "—"}</div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">Rarest Active Condition</div>
+        <div class="text-base font-black text-emerald-300 mt-1 truncate">${rarestActive ? rarestActive.condition : "—"}</div>
+        <div class="text-[11px] text-slate-400 mt-1">${rarestActive ? `${rarestActive.ratePerActiveDay.toFixed(1)}/day · avg ${rarestActive.avgCooldownHours ? rarestActive.avgCooldownHours.toFixed(1) + "h" : "—"} gap` : "—"}</div>
       </div>
     `;
   }
@@ -169,6 +188,7 @@
             <div class="flex items-center gap-2 min-w-0">
               ${icon}
               <span class="text-xs font-semibold text-white truncate">${c.condition}</span>
+              ${c.isRetired ? `<span class="px-1 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-400">Ended</span>` : ""}
             </div>
             <div class="text-right flex-shrink-0">
               <span class="text-[11px] font-mono font-bold text-slate-200">${avgText}</span>
@@ -249,9 +269,11 @@
     const maxD = Math.max(1, ...report.dailyTrend.map(d => d.count));
     dailyChart.innerHTML = report.dailyTrend.map(d => {
       const pct = Math.max(6, Math.round((d.count / maxD) * 100));
+      const isBelowHalf = d.count < report.avgPerDay * 0.65;
+      const barCls = isBelowHalf ? "bg-slate-600 hover:bg-slate-500" : "bg-emerald-500/75 hover:bg-emerald-400";
       return `
-        <div class="flex-1 min-w-[14px] h-full flex flex-col justify-end items-center group" title="${d.date} — ${d.count} events">
-          <div class="w-full rounded-t bg-emerald-500/75 hover:bg-emerald-400 transition-all" style="height: ${pct}%"></div>
+        <div class="flex-1 min-w-[14px] h-full flex flex-col justify-end items-center group" title="${d.date}: ${d.count} events · ${d.distinctConditions} conditions">
+          <div class="w-full rounded-t ${barCls} transition-all" style="height: ${pct}%"></div>
         </div>
       `;
     }).join("");
@@ -268,7 +290,27 @@
     if (!condBody) return;
 
     const maxCondCount = Math.max(1, ...report.conditions.map(c => c.count));
-    condBody.innerHTML = report.conditions.map(c => {
+    const sorted = report.conditions.slice().sort((a, b) => {
+      let va, vb;
+      if (sortKey === "condition") {
+        return sortDir === "asc" ? a.condition.localeCompare(b.condition) : b.condition.localeCompare(a.condition);
+      } else if (sortKey === "rate") {
+        va = a.ratePerActiveDay;
+        vb = b.ratePerActiveDay;
+      } else if (sortKey === "avgGap") {
+        va = a.avgCooldownHours === null ? -1 : a.avgCooldownHours;
+        vb = b.avgCooldownHours === null ? -1 : b.avgCooldownHours;
+      } else if (sortKey === "maxGap") {
+        va = a.maxGapHours === null ? -1 : a.maxGapHours;
+        vb = b.maxGapHours === null ? -1 : b.maxGapHours;
+      } else {
+        va = a.count;
+        vb = b.count;
+      }
+      return sortDir === "asc" ? va - vb : vb - va;
+    });
+
+    condBody.innerHTML = sorted.map(c => {
       const icon = icons[c.condition] || "";
       const barW = Math.round((c.count / maxCondCount) * 100);
       const avgGap = c.avgCooldownHours !== null ? `${c.avgCooldownHours.toFixed(1)}h` : "—";
@@ -278,6 +320,11 @@
         : "—";
       const rhythmBadgeCls = RHYTHM_BADGE_CLASSES[(c.rhythmProfile && c.rhythmProfile.accent) || "slate"] || RHYTHM_BADGE_CLASSES.slate;
       const rhythmLabel = c.rhythmProfile ? c.rhythmProfile.short : "—";
+      const statusTag = c.isRetired
+        ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-400 border border-slate-700" title="Last seen ${c.lastDate}">Ended ${c.lastDate.slice(5)}</span>`
+        : c.isNew
+          ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" title="Added ${c.firstDate}">Since ${c.firstDate.slice(5)}</span>`
+          : "";
 
       return `
         <tr class="hover:bg-slate-800/40 transition cursor-pointer" onclick="navigateToDeepDive('${c.condition}')">
@@ -285,9 +332,11 @@
             <div class="flex items-center gap-2">
               ${icon ? `<img src="${icon}" class="w-5 h-5 rounded object-contain bg-slate-900 border border-slate-700/60" alt="" onerror="this.style.display='none'">` : ""}
               <span class="font-bold text-white hover:text-amber-300 transition">${c.condition}</span>
+              ${statusTag}
             </div>
           </td>
           <td class="py-2.5 px-2 text-right font-mono font-bold text-white">${c.count}</td>
+          <td class="py-2.5 px-2 text-right font-mono text-slate-300">${c.ratePerActiveDay.toFixed(1)}/d</td>
           <td class="py-2.5 px-2">
             <div class="flex items-center gap-2">
               <div class="flex-1 bg-slate-800 h-1.5 rounded-full overflow-hidden">
@@ -304,6 +353,39 @@
           <td class="py-2.5 px-2 text-right font-mono text-slate-400">${minMax}</td>
           <td class="py-2.5 px-2 text-right font-mono text-slate-300">${c.mapCount}</td>
         </tr>
+      `;
+    }).join("");
+  }
+
+  function renderMultiMapBias(report, icons) {
+    const container = document.getElementById("analyticsMultiMapBias");
+    if (!container) return;
+
+    const biases = (report.multiMapBiases || []).slice(0, 6);
+    if (biases.length === 0) {
+      container.innerHTML = `<div class="text-xs text-slate-500">Not enough multi-map data.</div>`;
+      return;
+    }
+
+    container.innerHTML = biases.map(b => {
+      const icon = icons[b.condition] ? `<img src="${icons[b.condition]}" class="w-4 h-4 rounded object-contain" alt="" onerror="this.style.display='none'">` : "";
+      return `
+        <div onclick="navigateToDeepDive('${b.condition}')" class="cursor-pointer group">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <div class="flex items-center gap-1.5 min-w-0">
+              ${icon}
+              <span class="font-bold text-white group-hover:text-amber-300 transition truncate">${b.condition}</span>
+            </div>
+            <span class="font-mono text-[11px] text-sky-300 font-bold flex-shrink-0">${b.topMap.map} ${b.topMap.pct.toFixed(0)}%</span>
+          </div>
+          <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+            <div class="bg-sky-400 h-full rounded-full" style="width: ${Math.round(b.topMap.pct)}%"></div>
+          </div>
+          <div class="flex justify-between text-[10px] text-slate-500 mt-0.5">
+            <span>${b.mapCount} maps total</span>
+            <span>Lowest: ${b.lowMap.map} (${b.lowMap.pct.toFixed(0)}%)</span>
+          </div>
+        </div>
       `;
     }).join("");
   }
@@ -356,23 +438,44 @@
       return;
     }
 
+    const rowTotals = {};
+    conditions.forEach(c => {
+      rowTotals[c] = maps.reduce((s, m) => s + (cells[`${c}|||${m}`] || 0), 0);
+    });
+    const colTotals = {};
+    maps.forEach(m => {
+      colTotals[m] = conditions.reduce((s, c) => s + (cells[`${c}|||${m}`] || 0), 0);
+    });
+
     const headerCols = maps.map(m => `<th class="py-2 px-2.5 text-center font-bold text-slate-300 whitespace-nowrap">${m}</th>`).join("");
     const rowsHtml = conditions.map(cond => {
       const icon = icons[cond] || "";
-      const rowSum = maps.reduce((s, m) => s + (cells[`${cond}|||${m}`] || 0), 0);
-      const activeMapsForCond = maps.filter(m => (cells[`${cond}|||${m}`] || 0) > 0).length;
+      const rowSum = rowTotals[cond] || 0;
       const cellsHtml = maps.map(m => {
         const val = cells[`${cond}|||${m}`] || 0;
         if (val === 0) {
           return `<td class="py-2 px-2 text-center font-mono text-[11px] text-slate-700">·</td>`;
         }
-        const intensity = val / Math.max(1, maxCell);
+        let intensity = val / Math.max(1, maxCell);
+        let display = String(val);
+        if (heatmapMode === "row") {
+          const pct = rowSum > 0 ? (val / rowSum) * 100 : 0;
+          intensity = pct / 100;
+          display = `${pct.toFixed(0)}%`;
+        } else if (heatmapMode === "col") {
+          const colSum = colTotals[m] || 0;
+          const pct = colSum > 0 ? (val / colSum) * 100 : 0;
+          intensity = pct / 100;
+          display = `${pct.toFixed(0)}%`;
+        }
+
         let bgCls = "bg-amber-500/15 text-amber-200 border-amber-500/20";
-        if (intensity > 0.65) bgCls = "bg-amber-500/45 text-white font-bold border-amber-400/50";
-        else if (intensity > 0.35) bgCls = "bg-amber-500/30 text-amber-100 font-semibold border-amber-500/35";
+        if (intensity > 0.6) bgCls = "bg-amber-500/45 text-white font-bold border-amber-400/50";
+        else if (intensity > 0.3) bgCls = "bg-amber-500/30 text-amber-100 font-semibold border-amber-500/35";
+
         return `
-          <td class="p-1 text-center">
-            <div class="py-1 px-2 rounded-lg border font-mono text-[11px] ${bgCls}">${val}</div>
+          <td class="p-1 text-center" title="${cond} on ${m}: ${val} events">
+            <div class="py-1 px-2 rounded-lg border font-mono text-[11px] ${bgCls}">${display}</div>
           </td>
         `;
       }).join("");
@@ -408,7 +511,8 @@
   }
 
   root.AnalyticsUI = {
-    setTimeMode,
+    sortConditions,
+    setHeatmapMode,
     render
   };
 })(typeof window !== "undefined" ? window : this);

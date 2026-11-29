@@ -148,6 +148,7 @@
         conditions: [],
         rhythmGroups: [],
         topPairings: [],
+        multiMapBiases: [],
         maps: [],
         heatmap: { conditions: [], maps: [], cells: {}, maxCell: 0 },
         hourlyDistribution: Array.from({ length: 24 }, (_, h) => ({ hour: h, count: 0 })),
@@ -171,6 +172,7 @@
     const hourSlotEvents = new Map();
     const hourOfDayCounts = new Array(24).fill(0);
     const dayCounts = new Map();
+    const dayConds = new Map();
     const weekdayCounts = new Map();
     const weekdayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -217,6 +219,8 @@
         const day = String(useUtc ? d.getUTCDate() : d.getDate()).padStart(2, "0");
         const dayKey = `${year}-${month}-${day}`;
         dayCounts.set(dayKey, (dayCounts.get(dayKey) || 0) + 1);
+        if (!dayConds.has(dayKey)) dayConds.set(dayKey, new Set());
+        dayConds.get(dayKey).add(cond);
         if (!condDates.has(cond)) condDates.set(cond, []);
         condDates.get(cond).push(dayKey);
 
@@ -274,6 +278,10 @@
       const datesList = (condDates.get(condition) || []).slice().sort();
       const firstDate = datesList[0] || null;
       const lastDate = datesList[datesList.length - 1] || null;
+      const activeDays = new Set(datesList).size;
+      const ratePerActiveDay = activeDays > 0 ? count / activeDays : count;
+      const backToBackCount = gapFreq.get(1) || 0;
+      const backToBackPct = gaps.length > 0 ? (backToBackCount / gaps.length) * 100 : 0;
 
       return {
         condition,
@@ -281,12 +289,16 @@
         sharePct: (count / totalEvents) * 100,
         mapCount: mapsSet.size,
         maps: Array.from(mapsSet).sort(),
+        mapDist,
         isExclusive: mapsSet.size === 1,
         exclusiveMap: mapsSet.size === 1 ? Array.from(mapsSet)[0] : null,
         topMap,
         lowMap,
         firstDate,
         lastDate,
+        activeDays,
+        ratePerActiveDay,
+        backToBackPct,
         avgCooldownHours,
         minGapHours,
         maxGapHours,
@@ -346,7 +358,21 @@
     const hourlyDistribution = hourOfDayCounts.map((count, hour) => ({ hour, count }));
     const dailyTrend = Array.from(dayCounts.entries())
       .sort((a, b) => a[0].localeCompare(b[0]))
-      .map(([date, count]) => ({ date, count }));
+      .map(([date, count]) => ({
+        date,
+        count,
+        distinctConditions: dayConds.has(date) ? dayConds.get(date).size : 0
+      }));
+
+    // Tag retired / newly added conditions when multi-day span exists
+    const globalFirstDate = dailyTrend.length > 0 ? dailyTrend[0].date : null;
+    const globalLastDate = dailyTrend.length > 0 ? dailyTrend[dailyTrend.length - 1].date : null;
+    conditions.forEach(c => {
+      c.isRetired = Boolean(dailyTrend.length >= 5 && c.lastDate && globalLastDate &&
+        (Date.parse(globalLastDate) - Date.parse(c.lastDate)) >= 3 * 24 * MS_PER_HOUR);
+      c.isNew = Boolean(dailyTrend.length >= 5 && c.firstDate && globalFirstDate &&
+        (Date.parse(c.firstDate) - Date.parse(globalFirstDate)) >= 3 * 24 * MS_PER_HOUR);
+    });
 
     const weekdayOrder = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
     const weekdayDistribution = weekdayOrder.map(day => ({
@@ -381,9 +407,11 @@
       .filter(c => c.mapCount >= 2 && c.topMap && c.lowMap && c.count >= 15)
       .map(c => ({
         condition: c.condition,
+        count: c.count,
         mapCount: c.mapCount,
         topMap: c.topMap,
         lowMap: c.lowMap,
+        mapDist: c.mapDist,
         skewRatio: c.lowMap.count > 0 ? c.topMap.count / c.lowMap.count : c.topMap.count
       }))
       .sort((a, b) => b.topMap.pct - a.topMap.pct);
@@ -500,16 +528,17 @@
       });
     }
 
-    if (maps.length >= 2) {
-      const busiestMap = maps[0];
-      const quietestMap = maps[maps.length - 1];
-      const ratio = quietestMap.count > 0 ? (busiestMap.count / quietestMap.count).toFixed(1) : "—";
+    const chainers = conditions
+      .filter(c => c.count >= 15 && c.backToBackPct > 0)
+      .sort((a, b) => b.backToBackPct - a.backToBackPct);
+    if (chainers.length > 0) {
+      const topChainers = chainers.slice(0, 2).map(c => `${c.condition} (${c.backToBackPct.toFixed(0)}%)`).join(" & ");
       insights.push({
-        type: "sector",
+        type: "streaks",
         accent: "amber",
-        icon: "🧭",
-        title: "Sector Activity Spread",
-        body: `${busiestMap.map} sees ${ratio}× more events than ${quietestMap.map} (${busiestMap.count} vs. ${quietestMap.count} events across ${busiestMap.distinctConditions} vs. ${quietestMap.distinctConditions} conditions).`
+        icon: "🔁",
+        title: "Back-to-Back Streak Tendency",
+        body: `${topChainers} frequently spawn in consecutive 1h slots, while most other conditions enforce at least a 2–3h cooldown.`
       });
     }
 
@@ -538,6 +567,7 @@
       conditions,
       rhythmGroups,
       topPairings,
+      multiMapBiases,
       maps,
       heatmap: {
         conditions: heatmapConditions,
