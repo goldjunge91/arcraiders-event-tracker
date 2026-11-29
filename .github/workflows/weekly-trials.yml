@@ -1,0 +1,36 @@
+name: Weekly Season 6 Trials Sync
+
+on:
+  schedule:
+    # Runs every Tuesday at 00:15 UTC after weekly trial rollover
+    - cron: '15 0 * * 2'
+  workflow_dispatch:
+
+jobs:
+  sync-trials:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install certifi
+        run: pip install certifi
+
+      - name: Fetch latest Season 6 trials from MetaForge
+        run: python scripts/update_trials.py
+
+      - name: Commit updated Season 6 trials snapshot
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Tracker"
+          git add trials-correlation.js || true
+          git diff --staged --quiet || (git commit -m "chore: weekly Season 6 trials sync" && git push)

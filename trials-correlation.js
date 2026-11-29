@@ -1,9 +1,7 @@
 (function (global) {
   'use strict';
 
-  const METAFORGE_TRIALS_API = 'https://metaforge.app/api/arc-raiders/weekly-trials';
-
-  // Season 6 weekly trials snapshot from MetaForge (weeks 1-9)
+  // Season 6 weekly trials snapshot from MetaForge (auto-updated weekly via GitHub Actions)
   const EMBEDDED_S6_TRIALS = [{"week":1,"start":1791460800,"end":1791885600,"state":"past","trials":[{"id":"4DEgq8yC","name":"Damage ARC enemies using a Stiletto","type":"Damage","multiplier":1.5,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-arc-enemies-using-stiletto.webp","guide_link":"https://metaforge.app/arc-raiders/damage-arc-enemies-using-a-stiletto"},{"id":"DJyEiet8","name":"Damage flying ARC enemies using Light Impact Grenades","type":"Damage","multiplier":2,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-flying-arc-enemies-using-light-impact-grenades.webp","guide_link":"https://metaforge.app/arc-raiders/damage-flying-arc-enemies-using-light-impact-grenades"},{"id":"1kTaGoiq","name":"Open Containers","type":"Interact","multiplier":75,"milestones":[1000,2000,3000],"map_names":["Pendola Pass"],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/open-containers-in-pendola-pass.webp","guide_link":"https://metaforge.app/arc-raiders/open-containers-on-pendola-pass"},{"id":"yy1VzhpI","name":"Destroy Skulkers","type":"KillEnemy","multiplier":500,"milestones":[1000,2000,3000],"map_names":["Pendola Pass"],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/destroy-skulkers-on-pendola-pass.webp","guide_link":"https://metaforge.app/arc-raiders/destroy-skulkers"},{"id":"MgCfPn5P","name":"Search frozen Raider Caches","type":"Interact","multiplier":800,"milestones":[1000,2000,3000],"map_names":["Pendola Pass"],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/search-frozen-raider-caches-on-pendola-pass.webp","guide_link":"https://metaforge.app/arc-raiders/search-frozen-raider-caches-on-pendola-pass"}]},{"week":2,"start":1791892800,"end":1792490400,"state":"past","trials":[{"id":"4uLNuDa6","name":"Open Containers in the Commissary Supermarket","type":"Interact","multiplier":200,"milestones":[1000,2000,3000],"map_names":["Pendola Pass"],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/open-containers-in-commissary-supermarket-on-pendola-pass.webp","guide_link":"https://metaforge.app/arc-raiders/open-containers-in-the-commissary-supermarket"},{"id":"hmll6eiA","name":"Harvest plants","type":"Interact","multiplier":250,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/harvest-plants.webp","guide_link":"https://metaforge.app/arc-raiders/harvest-plants"},{"id":"L94qofvT","name":"Damage Bullies","type":"Damage","multiplier":1.3,"milestones":[1000,2000,3000],"map_names":["Pendola Pass"],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-bullies-on-pendola-pass.webp","guide_link":"https://metaforge.app/arc-raiders/damage-bullies"},{"id":"qQNH5uzy","name":"Deal Damage using Skulker Targeter","type":"Damage","multiplier":5,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/deal-damage-using-skulker-targeter.webp","guide_link":"https://metaforge.app/arc-raiders/deal-damage-using-skulker-targeter"},{"id":"hSJJh0x7","name":"Damage ARC using a Bantam","type":"Damage","multiplier":2,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-arc-using-a-bantam.webp","guide_link":"https://metaforge.app/arc-raiders/damage-arc-using-a-bantam"}]},{"week":3,"start":1792497600,"end":1793095200,"state":"past","trials":[{"id":"6QjLnaya","name":"Destroy Ticks, Pops and Fireballs using a Stiletto","type":"KillEnemy","multiplier":200,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/destroy-ticks-pops-and-fireballs-using-a-stiletto.webp","guide_link":"https://metaforge.app/arc-raiders/destroy-ticks-pops-and-fireballs-using-a-stiletto"},{"id":"jyPCh3FB","name":"Search kitchen cabinets","type":"Interact","multiplier":250,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/search-kitchen-cabinets.webp","guide_link":"https://metaforge.app/arc-raiders/search-kitchen-cabinets"},{"id":"EEuzcXDB","name":"Damage ARC enemies using a Rascal","type":"Damage","multiplier":0.7,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-arc-enemies-using-a-rascal.webp","guide_link":"https://metaforge.app/arc-raiders/damage-arc-using-rascal"},{"id":"LAb3SC5I","name":"Deal damage using a Bully Fragmenter","type":"Damage","multiplier":2,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/deal-damage-using-a-bully-fragmenter.webp","guide_link":"https://metaforge.app/arc-raiders/deal-damage-using-a-bully-fragmenter"},{"id":"vMPfVNs9","name":"Open Containers in Old Town","type":"Interact","multiplier":200,"milestones":[1000,2000,3000],"map_names":["Pendola Pass"],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/open-containers-in-old-town-on-pendola-pass.webp","guide_link":"https://metaforge.app/arc-raiders/open-containers-in-old-town-on-pendola-pass"}]},{"week":4,"start":1793102400,"end":1793700000,"state":"past","trials":[{"id":"UDJHPID4","name":"Damage ARC using a Blaze Grenade","type":"Damage","multiplier":1.5,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-arc-using-a-blaze-grenade.webp","guide_link":"https://metaforge.app/arc-raiders/damage-arc-using-blaze-grenade"},{"id":"7y19Xd3l","name":"Search Backpacks","type":"Interact","multiplier":1000,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/search-backpacks.webp","guide_link":"https://metaforge.app/arc-raiders/search-backpacks"},{"id":"uOZS5a8Z","name":"Damage flying ARC enemies using Medium Ammo Weapons","type":"Damage","multiplier":1.3,"milestones":[1000,2000,3000],"map_names":[],"image_url":"","guide_link":null},{"id":"d9bPJuXx","name":"Search Husks","type":"Interact","multiplier":400,"milestones":[1000,2000,3000],"map_names":["Pendola Pass"],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/search-husks-on-pendola-pass-v2.webp","guide_link":"https://metaforge.app/arc-raiders/search-husks-on-pendola-pass"},{"id":"0pZHkXCl","name":"Damage ARC enemies using a Deadline","type":"Damage","multiplier":0.5,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-arc-enemies-using-a-deadline.webp","guide_link":"https://metaforge.app/arc-raiders/damage-arc-enemies-using-the-deadline"}]},{"week":5,"start":1793707200,"end":1794304800,"state":"past","trials":[{"id":"7Ncabehg","name":"Damage ARC Turbines","type":"Damage","multiplier":1.2,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-arc-turbines.webp","guide_link":"https://metaforge.app/arc-raiders/damage-turbines"},{"id":"ZA2WpmAp","name":"Search ARC Couriers","type":"Interact","multiplier":500,"milestones":[1000,2000,3000],"map_names":["Pendola Pass"],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/search-arc-couriers-on-pendola-pass.webp","guide_link":"https://metaforge.app/arc-raiders/search-arc-couriers-on-pendola-pass"},{"id":"XUirqWfM","name":"Damage Comets","type":"Damage","multiplier":4,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-comets.webp","guide_link":"https://metaforge.app/arc-raiders/damage-comets"},{"id":"yRQlDh12","name":"Damage Queens or Matriarchs","type":"Damage","multiplier":0.7,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-queens-or-matriarchs.webp","guide_link":"https://metaforge.app/arc-raiders/damage-queens-or-matriarchs"},{"id":"Vu6JglJo","name":"Search Husks","type":"Interact","multiplier":400,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/search-husks.webp","guide_link":"https://metaforge.app/arc-raiders/search-husks"}]},{"week":6,"start":1794312000,"end":1794909600,"state":"past","trials":[{"id":"rVs4qaTl","name":"Damage ARC enemies using the Hullcracker","type":"Damage","multiplier":0.8,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-arc-enemies-using-the-hullcracker.webp","guide_link":"https://metaforge.app/arc-raiders/damage-arc-using-the-hullcracke"},{"id":"kc2Mpn7b","name":"Damage ARC enemies","type":"Damage","multiplier":0.7,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-arc-enemies.webp","guide_link":"https://metaforge.app/arc-raiders/damage-any-arc-enemies"},{"id":"lOY9CTe2","name":"Open Containers","type":"Interact","multiplier":75,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/open-containers.webp","guide_link":"https://metaforge.app/arc-raiders/open-containers-within-the-spaceport-walls"},{"id":"ItNsQTLl","name":"Search destroyed ARC","type":"Interact","multiplier":120,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/search-destroyed-arc.webp","guide_link":"https://metaforge.app/arc-raiders/loot-arc-enemies"},{"id":"lvOuGi5s","name":"Deal melee damage to ARC enemies","type":"Damage","multiplier":7.5,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/dealmeleedamagetoarcenemies2.webp","guide_link":"https://metaforge.app/arc-raiders/deal-melee-damage-to-arc-enemies"}]},{"week":7,"start":1794916800,"end":1795514400,"state":"past","trials":[{"id":"2c0ak8O2","name":"Open containers in Cielo Sereno Observatory","type":"Interact","multiplier":200,"milestones":[1000,2000,3000],"map_names":["Pendola Pass"],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/open-containers-in-cielo-sereno-observatory-on-pendola-pass.webp","guide_link":"https://metaforge.app/arc-raiders/open-containers-in-cielo-sereno-observatory"},{"id":"I5r7exx6","name":"Loot Weapon Crates","type":"Interact","multiplier":1000,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https:////static.metaforge.app/arc-raiders/weekly-trials/lootweaponcrates.webp","guide_link":"https://metaforge.app/arc-raiders/loot-weapon-crates"},{"id":"zXHVjlhl","name":"Destroy ARC thrusters","type":"DestroyConstructablePart","multiplier":200,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/destroy-arc-thrusters.webp","guide_link":"https://metaforge.app/arc-raiders/destroy-arc-thrusters"},{"id":"T2wZ6r0i","name":"Destroy ground ARC","type":"KillEnemy","multiplier":250,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/destroy-ground-arc.webp","guide_link":"https://metaforge.app/arc-raiders/destroy-ground-arc"},{"id":"aRD3FQIT","name":"Deal Damage using Heavy Ammo weapons","type":"Damage","multiplier":1,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/deal-damage-using-heavy-ammo-weapons.webp","guide_link":"https://metaforge.app/arc-raiders/damage-arc-using-heavy-ammo-weapons"}]},{"week":8,"start":1795521600,"end":1796119200,"state":"active","trials":[{"id":"uuvThBYK","name":"Destroy Leaper legs","type":"DestroyConstructablePart","multiplier":500,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/destroy-leaper-legs.webp","guide_link":"https://metaforge.app/arc-raiders/destroy-leaper-legs"},{"id":"XCtdUK33","name":"Deal damage using Shotguns","type":"Damage","multiplier":1,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/deal-damage-using-shotguns.webp","guide_link":"https://metaforge.app/arc-raiders/deal-damage-using-shotguns"},{"id":"qLuwio4N","name":"Damage Leapers","type":"Damage","multiplier":1.6,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/damage-leapers.webp","guide_link":"https://metaforge.app/arc-raiders/damage-leapers"},{"id":"hmll6eiA","name":"Harvest plants","type":"Interact","multiplier":250,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/harvest-plants.webp","guide_link":"https://metaforge.app/arc-raiders/harvest-plants"},{"id":"P98bMGGa","name":"Open containers in Railyard","type":"Interact","multiplier":200,"milestones":[1000,2000,3000],"map_names":["Pendola Pass"],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/open-containers-in-railyard-on-pendola-pass.webp","guide_link":"https://metaforge.app/arc-raiders/open-containers-in-railyard"}]},{"week":9,"start":1796126400,"end":1796724000,"state":"upcoming","trials":[{"id":"IAaqUH7w","name":"Search Lockers","type":"Interact","multiplier":160,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/weekly-trials/searchlockers2.webp","guide_link":"https://metaforge.app/arc-raiders/search-lockers"},{"id":"8W5ljZZA","name":"Destroy Flying ARC","type":"KillEnemy","multiplier":250,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/destroy-flying-arc.webp","guide_link":null},{"id":"MFz5Ygqb","name":"Open containers in Almatera Station","type":"Interact","multiplier":200,"milestones":[1000,2000,3000],"map_names":["Pendola Pass"],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/open-containers-in-almatera-station-on-pendola-pass.webp","guide_link":null},{"id":"Mi9lP1EU","name":"Deal damage using single Bully Fragmenter","type":"MaxDamage","multiplier":10,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/deal-damage-using-single-bully-fragmenter.webp","guide_link":null},{"id":"TPul6E4j","name":"Deal Damage using Kettle","type":"Damage","multiplier":1.5,"milestones":[1000,2000,3000],"map_names":[],"image_url":"https://static.metaforge.app/arc-raiders/weekly-trials/deal-damage-using-kettle.webp","guide_link":null}]}];
 
   const TRIAL_CONDITION_SYNERGIES = [
@@ -144,12 +142,67 @@
         };
       }).sort((a, b) => b.deltaPp - a.deltaPp || b.count - a.count);
 
+      const trialCorrelations = (w.trials || []).map((t) => {
+        const synergies = findTrialSynergies(t);
+        const enriched = synergies.map((s) => {
+          const item = conditionBreakdown.find((c) => c.condition === s.condition);
+          const mapCount = (t.map_names && t.map_names.length && item)
+            ? t.map_names.reduce((sum, m) => sum + (item.maps[m] || 0), 0)
+            : null;
+          return {
+            condition: s.condition,
+            reason: s.reason,
+            count: item ? item.count : 0,
+            pct: item ? item.pct : 0,
+            deltaPp: item ? item.deltaPp : 0,
+            mapCount
+          };
+        });
+
+        const mapSpecificConditions = (t.map_names && t.map_names.length && wEvents.length)
+          ? Object.entries(
+              wEvents
+                .filter((e) => t.map_names.includes(e.map) && e.condition)
+                .reduce((acc, e) => {
+                  acc[e.condition] = (acc[e.condition] || 0) + 1;
+                  return acc;
+                }, {})
+            )
+              .map(([condition, count]) => ({ condition, count }))
+              .sort((a, b) => b.count - a.count)
+          : [];
+
+        const avgDeltaPp = enriched.length
+          ? enriched.reduce((sum, x) => sum + x.deltaPp, 0) / enriched.length
+          : null;
+
+        let verdict = { label: 'General / Weapon', cls: 'bg-slate-800 text-slate-300 border-slate-700' };
+        if (avgDeltaPp !== null) {
+          if (avgDeltaPp >= 1.0) {
+            verdict = { label: 'Boosted This Week', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' };
+          } else if (avgDeltaPp <= -1.0) {
+            verdict = { label: 'Lower Than Avg', cls: 'bg-rose-500/15 text-rose-300 border-rose-500/30' };
+          } else {
+            verdict = { label: 'Normal Rotation', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30' };
+          }
+        }
+
+        return {
+          trial: t,
+          matching: enriched,
+          mapSpecificConditions,
+          avgDeltaPp,
+          verdict
+        };
+      });
+
       return {
         ...w,
         eventCount: wEvents.length,
         hasTelemetry: wEvents.length > 0,
         counts,
-        conditionBreakdown
+        conditionBreakdown,
+        trialCorrelations
       };
     });
 
@@ -221,7 +274,7 @@
   let s6Weeks = EMBEDDED_S6_TRIALS;
   let selectedWeekNum = 8;
   let lastAllEvents = [];
-  let syncStatusText = 'Embedded Season 6 Snapshot (W1–W9)';
+  let syncStatusText = 'Season 6 Snapshot · Weekly Auto-Sync';
 
   function getConditionIcon(cond) {
     return (global.CONDITION_ICONS && global.CONDITION_ICONS[cond]) || '';
@@ -333,9 +386,9 @@
         : '';
 
       return `
-        <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3.5 flex items-start gap-3">
-          ${t.image_url ? `<img src="${escapeHtml(t.image_url)}" alt="${escapeHtml(t.name)}" class="w-12 h-12 rounded-xl object-cover bg-slate-900 border border-slate-700/60 shrink-0" onerror="this.style.display='none'">` : ''}
-          <div class="min-w-0 flex-1">
+        <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3.5 flex flex-col sm:flex-row items-start gap-3.5">
+          ${t.image_url ? `<img src="${escapeHtml(t.image_url)}" alt="${escapeHtml(t.name)}" class="w-full sm:w-36 h-24 rounded-xl object-contain bg-slate-900/90 p-1 border border-slate-700/60 shrink-0" onerror="this.style.display='none'">` : ''}
+          <div class="min-w-0 flex-1 w-full">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="text-sm font-bold text-white leading-snug">${escapeHtml(t.name)}</div>
@@ -351,7 +404,7 @@
               ${formatMilestoneTargets(t)}
             </div>
             <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex flex-wrap items-center gap-1.5">
-              <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mr-1">Synergy:</span>
+              <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mr-1" title="Map conditions that naturally help complete this trial">Matching Conditions:</span>
               ${synHtml}
             </div>
           </div>
@@ -383,7 +436,7 @@
                   </button>
                   <div class="flex items-center gap-2 shrink-0">
                     <span class="text-xs font-mono text-slate-300">${c.count}× <span class="text-slate-500">(${c.pct.toFixed(1)}%)</span></span>
-                    <span class="px-2 py-0.5 rounded-md border text-[11px] font-mono font-bold ${deltaCls}">
+                    <span class="px-2 py-0.5 rounded-md border text-[11px] font-mono font-bold ${deltaCls}" title="Percentage points vs. overall baseline average (${c.basePct.toFixed(1)}%)">
                       ${c.deltaPp >= 0 ? '+' : ''}${c.deltaPp.toFixed(1)}pp
                     </span>
                   </div>
@@ -412,7 +465,70 @@
       `;
     }
 
+    const perWeekTableHtml = w.hasTelemetry ? `
+      <div class="mb-5 bg-slate-950/70 border border-slate-800/90 rounded-2xl p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">
+              Week ${w.week} Trial-by-Trial Condition Correlation
+            </h4>
+            <p class="text-[11px] text-slate-400">
+              Direct alignment of Week ${w.week}'s 5 unique trials against the Map Conditions that actually ran during ${formatDateRange(w.start, w.end)}.
+            </p>
+          </div>
+          <span class="text-[11px] font-mono text-slate-400 shrink-0">${w.eventCount} recorded events</span>
+        </div>
+        <div class="overflow-x-auto timeline-scroll">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+              <tr>
+                <th class="py-2 px-2.5">Week ${w.week} Trial</th>
+                <th class="py-2 px-2.5">Matching Conditions (Week ${w.week} Count &amp; Shift)</th>
+                <th class="py-2 px-2.5">Map-Specific Conditions</th>
+                <th class="py-2 px-2.5 text-right">Weekly Alignment</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70">
+              ${(w.trialCorrelations || []).map((tc) => {
+                const matchHtml = tc.matching.length
+                  ? tc.matching.map((m) => {
+                      const icon = getConditionIcon(m.condition);
+                      const dCls = m.deltaPp >= 0.5 ? 'text-emerald-300' : m.deltaPp <= -0.5 ? 'text-rose-300' : 'text-slate-300';
+                      return `
+                        <button onclick="navigateToDeepDive('${escapeHtml(m.condition)}')" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700/70 hover:border-amber-400/60 text-[11px] mr-1 mb-1 transition" title="${escapeHtml(m.reason)}">
+                          ${icon ? `<img src="${icon}" alt="" class="w-3.5 h-3.5 rounded object-contain">` : ''}
+                          <span class="text-slate-200">${escapeHtml(m.condition)}</span>
+                          <span class="font-mono text-[10px] ${dCls}">${m.count}× (${m.deltaPp >= 0 ? '+' : ''}${m.deltaPp.toFixed(1)}pp)</span>
+                        </button>
+                      `;
+                    }).join('')
+                  : '<span class="text-[11px] text-slate-500">General / Weapon-based</span>';
+
+                const mapCondHtml = tc.mapSpecificConditions.length
+                  ? tc.mapSpecificConditions.slice(0, 3).map((mc) => `<span class="inline-block px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700/70 text-[10px] font-mono text-slate-300 mr-1 mb-1">${escapeHtml(mc.condition)} (${mc.count}×)</span>`).join('')
+                  : `<span class="text-[11px] text-slate-500">${(tc.trial.map_names && tc.trial.map_names.length) ? escapeHtml(tc.trial.map_names.join(', ')) : 'All Maps'}</span>`;
+
+                return `
+                  <tr class="hover:bg-slate-800/30 transition">
+                    <td class="py-2.5 px-2.5 font-semibold text-white">${escapeHtml(tc.trial.name)}</td>
+                    <td class="py-2.5 px-2.5">${matchHtml}</td>
+                    <td class="py-2.5 px-2.5">${mapCondHtml}</td>
+                    <td class="py-2.5 px-2.5 text-right whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${tc.verdict.cls}">
+                        ${escapeHtml(tc.verdict.label)}${tc.avgDeltaPp !== null ? ` (${tc.avgDeltaPp >= 0 ? '+' : ''}${tc.avgDeltaPp.toFixed(1)}pp)` : ''}
+                      </span>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ` : '';
+
     el.innerHTML = `
+      ${perWeekTableHtml}
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
         <div class="xl:col-span-7 space-y-3">
           <div class="flex items-center justify-between">
@@ -476,7 +592,7 @@
         }
 
         return `
-          <td class="py-2 px-3 text-right font-mono text-xs whitespace-nowrap ${bg}">
+          <td class="py-2 px-3 text-right font-mono text-xs whitespace-nowrap ${bg}" title="Percentage points vs. baseline (${row.basePct.toFixed(1)}%)">
             <div class="${txt}">${cell.deltaPp >= 0 ? '+' : ''}${cell.deltaPp.toFixed(1)}pp</div>
             <div class="text-[10px] text-slate-400">${cell.count} (${cell.pct.toFixed(1)}%)</div>
           </td>
@@ -510,10 +626,10 @@
         <thead class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
           <tr>
             <th class="py-2.5 px-3">Map Condition</th>
-            <th class="py-2.5 px-3 text-right">Baseline</th>
+            <th class="py-2.5 px-3 text-right" title="Overall average share across all recorded rotations">Baseline</th>
             ${weekHeaders}
-            <th class="py-2.5 px-3 text-right">Peak Week</th>
-            <th class="py-2.5 px-3 text-right">Spread</th>
+            <th class="py-2.5 px-3 text-right" title="Week with the highest share for this condition">Peak Week</th>
+            <th class="py-2.5 px-3 text-right" title="Difference between highest and lowest weekly share in percentage points (pp)">Spread</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-800/70">
@@ -579,50 +695,6 @@
     render();
   }
 
-  async function syncLive() {
-    const btn = document.getElementById('btnSyncTrials');
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = 'Syncing...';
-    }
-    try {
-      const resp = await fetch(METAFORGE_TRIALS_API);
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const json = await resp.json();
-      const weeks = (json.weeks || [])
-        .filter((w) => w.season === 6 && Array.isArray(w.trials) && w.trials.length > 0)
-        .map((w) => ({
-          week: w.week,
-          start: w.start,
-          end: w.end,
-          state: w.state,
-          trials: w.trials.map((t) => ({
-            id: t.trial_id,
-            name: t.name,
-            type: t.type,
-            multiplier: t.multiplier,
-            milestones: t.milestones,
-            map_names: t.map_names || [],
-            image_url: t.image_url,
-            guide_link: t.guide_link
-          }))
-        }));
-      if (weeks.length) {
-        s6Weeks = weeks;
-        syncStatusText = `Live MetaForge API synced (${weeks.length} S6 weeks)`;
-        render();
-      }
-    } catch (err) {
-      syncStatusText = `Using embedded S6 snapshot (live fetch failed: ${err.message})`;
-      updateSyncStatus();
-    } finally {
-      if (btn) {
-        btn.disabled = false;
-        btn.textContent = '↻ Sync MetaForge API';
-      }
-    }
-  }
-
   global.TrialsCorrelation = {
     buildCorrelationModel,
     findTrialSynergies,
@@ -631,7 +703,6 @@
 
   global.TrialsCorrelationUI = {
     render,
-    selectWeek,
-    syncLive
+    selectWeek
   };
 })(typeof window !== 'undefined' ? window : globalThis);
