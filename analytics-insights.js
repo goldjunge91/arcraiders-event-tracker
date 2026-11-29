@@ -300,8 +300,10 @@
       const backToBackCount = gapFreq.get(1) || 0;
       const backToBackPct = gaps.length > 0 ? (backToBackCount / gaps.length) * 100 : 0;
       const lastSeenMs = uniqueCondHours.length > 0 ? uniqueCondHours[uniqueCondHours.length - 1] : null;
-      const outOfRotationHours = (lastSeenMs !== null && Number.isFinite(maxMs))
-        ? Math.max(0, Math.round((maxMs - lastSeenMs) / MS_PER_HOUR))
+      const nowRef = Number.isFinite(opts.nowMs) ? opts.nowMs : Date.now();
+      const referenceMs = Number.isFinite(maxMs) ? Math.min(nowRef, maxMs) : nowRef;
+      const outOfRotationHours = (lastSeenMs !== null && Number.isFinite(referenceMs))
+        ? Math.max(0, Math.round((referenceMs - lastSeenMs) / MS_PER_HOUR))
         : null;
 
       return {
@@ -389,10 +391,13 @@
 
     // Tag retired / newly added conditions when multi-day span exists
     const globalFirstDate = dailyTrend.length > 0 ? dailyTrend[0].date : null;
-    const globalLastDate = dailyTrend.length > 0 ? dailyTrend[dailyTrend.length - 1].date : null;
+    const nowRefMs = Number.isFinite(opts.nowMs) ? opts.nowMs : Date.now();
+    const refMs = Number.isFinite(maxMs) ? Math.min(nowRefMs, maxMs) : nowRefMs;
+    const refDateObj = new Date(refMs);
+    const refDateStr = `${refDateObj.getUTCFullYear()}-${String(refDateObj.getUTCMonth() + 1).padStart(2, "0")}-${String(refDateObj.getUTCDate()).padStart(2, "0")}`;
     conditions.forEach(c => {
-      c.isRetired = Boolean(dailyTrend.length >= 5 && c.lastDate && globalLastDate &&
-        (Date.parse(globalLastDate) - Date.parse(c.lastDate)) >= 3 * 24 * MS_PER_HOUR);
+      c.isRetired = Boolean(dailyTrend.length >= 5 && c.lastDate &&
+        (Date.parse(refDateStr) - Date.parse(c.lastDate)) >= 3 * 24 * MS_PER_HOUR);
       c.isNew = Boolean(dailyTrend.length >= 5 && c.firstDate && globalFirstDate &&
         (Date.parse(c.firstDate) - Date.parse(globalFirstDate)) >= 3 * 24 * MS_PER_HOUR);
       const outH = c.outOfRotationHours || 0;
