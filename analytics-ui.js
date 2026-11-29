@@ -50,7 +50,7 @@
       sortKey = key;
       sortDir = key === "condition" ? "asc" : "desc";
     }
-    ["condition", "count", "rate", "avgGap", "maxGap"].forEach(k => {
+    ["condition", "count", "rate", "avgGap", "maxGap", "outOfRotation"].forEach(k => {
       const el = document.getElementById(`sort-ind-${k}`);
       if (el) el.innerText = k === sortKey ? (sortDir === "desc" ? "▼" : "▲") : "";
     });
@@ -150,6 +150,7 @@
     renderPieChart(report, icons);
     renderInsights(report);
     renderRhythmProfiles(report, icons);
+    renderOutOfRotation(report, icons);
     renderTopPairings(report, icons);
     renderDailyChart(report);
     renderConditionTable(report, icons);
@@ -408,6 +409,53 @@
     }).join("");
   }
 
+  function renderOutOfRotation(report, icons) {
+    const grid = document.getElementById("analyticsOutOfRotationGrid");
+    const badge = document.getElementById("analyticsOutOfRotationBadge");
+    if (!grid) return;
+
+    const fmt = root.AnalyticsInsights.formatDurationHours;
+    const list = report.outOfRotationList || [];
+    if (badge) {
+      badge.innerText = list.length === 0 ? "All Active" : `${list.length} Out / Paused`;
+    }
+
+    if (list.length === 0) {
+      grid.innerHTML = `<div class="col-span-full text-xs text-emerald-300 bg-emerald-500/5 border border-emerald-500/20 rounded-xl px-4 py-3">All recorded conditions are currently active within their normal rotation cadence.</div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(c => {
+      const icon = icons[c.condition]
+        ? `<img src="${icons[c.condition]}" class="w-5 h-5 rounded object-contain bg-slate-900 border border-slate-700/60 flex-shrink-0" alt="" onerror="this.style.display='none'">`
+        : "";
+      const outText = fmt(c.outOfRotationHours);
+      const normalAvg = c.avgCooldownHours !== null ? `Normally every ${fmt(c.avgCooldownHours, 1)}` : "Single occurrence";
+      const borderCls = c.isRetired
+        ? "border-rose-500/30 bg-rose-500/5"
+        : "border-amber-500/30 bg-amber-500/5";
+      const pillCls = c.isRetired
+        ? "bg-rose-500/15 text-rose-300 border-rose-500/30"
+        : "bg-amber-500/15 text-amber-300 border-amber-500/30";
+
+      return `
+        <div onclick="navigateToDeepDive('${c.condition}')" class="rounded-xl border ${borderCls} p-3.5 cursor-pointer hover:brightness-110 transition flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              ${icon}
+              <span class="text-xs font-bold text-white truncate">${c.condition}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-md border text-[11px] font-mono font-bold flex-shrink-0 ${pillCls}">Out ${outText}</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>Last: <span class="font-mono text-slate-300">${c.lastDate || "—"}</span></span>
+            <span>${normalAvg}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
   function renderTopPairings(report, icons) {
     const container = document.getElementById("analyticsPairingsList");
     if (!container) return;
@@ -496,6 +544,9 @@
       } else if (sortKey === "maxGap") {
         va = a.maxGapHours === null ? -1 : a.maxGapHours;
         vb = b.maxGapHours === null ? -1 : b.maxGapHours;
+      } else if (sortKey === "outOfRotation") {
+        va = a.outOfRotationHours === null ? -1 : a.outOfRotationHours;
+        vb = b.outOfRotationHours === null ? -1 : b.outOfRotationHours;
       } else {
         va = a.count;
         vb = b.count;
@@ -519,6 +570,15 @@
         : c.isNew
           ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" title="Added ${c.firstDate}">Since ${c.firstDate.slice(5)}</span>`
           : "";
+
+      const outH = c.outOfRotationHours;
+      const outCell = outH === null
+        ? "—"
+        : outH === 0
+          ? `<span class="text-emerald-400 font-semibold">Now</span>`
+          : c.isOutOfRotation
+            ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 font-bold">Out ${fmt(outH)}</span>`
+            : `<span class="text-slate-400">${fmt(outH)} ago</span>`;
 
       return `
         <tr class="hover:bg-slate-800/40 transition cursor-pointer" onclick="navigateToDeepDive('${c.condition}')">
@@ -545,6 +605,7 @@
           <td class="py-2.5 px-2 text-right font-mono text-emerald-300">${avgGap}</td>
           <td class="py-2.5 px-2 whitespace-nowrap">${topGapsHtml}</td>
           <td class="py-2.5 px-2 text-right font-mono text-slate-400">${minMax}</td>
+          <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap">${outCell}</td>
           <td class="py-2.5 px-2 text-right font-mono text-slate-300">${c.mapCount}</td>
         </tr>
       `;

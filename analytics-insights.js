@@ -162,6 +162,7 @@
         dateRange: null,
         conditions: [],
         rhythmGroups: [],
+        outOfRotationList: [],
         topPairings: [],
         multiMapBiases: [],
         maps: [],
@@ -393,7 +394,15 @@
         (Date.parse(globalLastDate) - Date.parse(c.lastDate)) >= 3 * 24 * MS_PER_HOUR);
       c.isNew = Boolean(dailyTrend.length >= 5 && c.firstDate && globalFirstDate &&
         (Date.parse(c.firstDate) - Date.parse(globalFirstDate)) >= 3 * 24 * MS_PER_HOUR);
+      const outH = c.outOfRotationHours || 0;
+      const expectedMax = c.avgCooldownHours !== null ? Math.max(12, c.avgCooldownHours * 2.5) : 24;
+      c.isOutOfRotation = Boolean(outH >= 24 || (outH >= 10 && outH > expectedMax));
     });
+
+    const outOfRotationList = conditions
+      .filter(c => c.isOutOfRotation)
+      .slice()
+      .sort((a, b) => (b.outOfRotationHours || 0) - (a.outOfRotationHours || 0));
 
     const weekdayOrder = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
     const weekdayDistribution = weekdayOrder.map(day => ({
@@ -587,6 +596,7 @@
       dateRange: Number.isFinite(minMs) && Number.isFinite(maxMs) ? { startMs: minMs, endMs: maxMs } : null,
       conditions,
       rhythmGroups,
+      outOfRotationList,
       topPairings,
       multiMapBiases,
       maps,
