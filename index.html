@@ -238,7 +238,7 @@
           Event Timeline & Map Rotation Matrix
         </h1>
         <p class="text-xs md:text-sm text-[var(--muted)] mt-0.5">
-          Left column (<span class="text-slate-300 font-semibold">CONDITION & REGIONS</span>) remains fixed while the recorded timeline scrolls through past and current rotations.
+          Left column (<span class="text-slate-300 font-semibold">CONDITION & REGIONS</span>) remains fixed while the timeline scrolls through past, current, and upcoming rotations.
         </p>
       </div>
 
@@ -267,6 +267,9 @@
                 <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
                 <span>🔴 Live Now</span>
               </button>
+              <button onclick="shiftTimeline(1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition" title="Move 1 hour forward">+1h ▶</button>
+              <button onclick="shiftTimeline(6)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition" title="Move 6 hours forward">+6h ▶</button>
+              <button onclick="shiftTimeline(24)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition" title="Move 24 hours forward">+24h ▶</button>
             </div>
 
             <div id="timelineRangeInfo" class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2.5 py-1.5 rounded-xl border border-amber-500/20 ml-1">
@@ -279,11 +282,11 @@
             <span class="flex items-center gap-1.5 text-emerald-400 font-semibold text-xs">
               <span class="w-3 h-3 rounded border border-emerald-500 bg-emerald-500/20"></span> Active Now
             </span>
+            <span class="flex items-center gap-1.5 text-sky-400 font-semibold text-xs">
+              <span class="w-3 h-3 rounded border border-sky-500/60 bg-sky-500/15"></span> Upcoming
+            </span>
             <span class="flex items-center gap-1.5 text-slate-400 font-semibold text-xs">
               <span class="w-3 h-3 rounded border border-slate-700 bg-slate-800"></span> Finished
-            </span>
-            <span class="flex items-center gap-1.5 text-slate-500 font-semibold text-xs">
-              Only recorded rotations through now
             </span>
           </div>
         </div>
@@ -1525,7 +1528,7 @@
     function getTimelineSlots() {
       const nowMs = Date.now();
       const currentHourStartMs = getTimeZoneHourStartMs(nowMs, TIMELINE_TIME_ZONE);
-      const startHourOffset = -(NUM_SLOTS - 1) + Math.min(timelineOffsetHours, 0);
+      const startHourOffset = -Math.floor(NUM_SLOTS / 2) + timelineOffsetHours;
 
       const slots = [];
       for (let i = 0; i < NUM_SLOTS; i++) {
@@ -1572,7 +1575,7 @@
 
       const activeConditionsInDataset = new Set(
         rawEvents
-          .filter(e => FrequencyUptime.hasStartedInScope(e, "ALL", nowMs))
+          .filter(e => Object.keys(FrequencyUptime.getValidRegionalRanges(e)).length > 0)
           .map(e => e.condition)
       );
       const sortedConditions = [
@@ -1665,10 +1668,6 @@
                   }
 
                   const midSlotMs = s.startMs + 1800 * 1000;
-                  // Only display recorded slots through the current time.
-                  if (s.startMs > nowMs) {
-                    return `<div class="w-[${SLOT_WIDTH_PX}px] min-w-[${SLOT_WIDTH_PX}px] flex-shrink-0 px-2 h-11"></div>`;
-                  }
                   const activeRegionsByMap = {};
 
                   rawEvents.forEach(e => {
@@ -1676,7 +1675,7 @@
                     const rts = FrequencyUptime.getValidRegionalRanges(e);
                     Object.keys(REGIONS).forEach(rk => {
                       const range = rts[rk];
-                      if (range && range[0] <= nowMs) {
+                      if (range) {
                         if (midSlotMs >= range[0] && midSlotMs < range[1]) {
                           if (!activeRegionsByMap[e.map]) activeRegionsByMap[e.map] = new Set();
                           activeRegionsByMap[e.map].add(REGIONS[rk].code);
@@ -1693,10 +1692,13 @@
                   const [mapName, regionCodesSet] = mapEntries[0];
                   const regionCodes = Array.from(regionCodesSet);
                   const isCurrent = s.isCurrentHour;
+                  const isFuture = s.startMs > nowMs;
 
                   let pillStyle = "border-slate-800 bg-slate-900/70 text-slate-300";
                   if (isCurrent) {
                     pillStyle = "border-emerald-500 bg-emerald-500/20 text-emerald-300 shadow-[0_0_14px_rgba(16,185,129,0.3)] font-bold";
+                  } else if (isFuture) {
+                    pillStyle = "border-sky-500/50 bg-sky-500/15 text-sky-300 font-semibold";
                   }
 
                   return `
@@ -1736,16 +1738,12 @@
                       <div class="flex items-center" style="width: ${trackTotalWidthPx}px;">
                         ${slots.map(s => {
                           const midSlotMs = s.startMs + 1800 * 1000;
-                          // Only display up to current time (no future events!)
-                          if (s.startMs > nowMs) {
-                            return `<div class="w-[${SLOT_WIDTH_PX}px] min-w-[${SLOT_WIDTH_PX}px] flex-shrink-0 px-2 h-9"></div>`;
-                          }
                           let runningMap = null;
 
                           rawEvents.forEach(e => {
                             if (e.condition !== cond) return;
                             const range = FrequencyUptime.getValidRegionalRanges(e)[rk];
-                            if (range && range[0] <= nowMs) {
+                            if (range) {
                               if (midSlotMs >= range[0] && midSlotMs < range[1]) {
                                 runningMap = e.map;
                               }
@@ -1757,10 +1755,13 @@
                           }
 
                           const isCurrent = s.isCurrentHour;
+                          const isFuture = s.startMs > nowMs;
 
                           let regionalPill = "border-slate-800 bg-slate-900 text-slate-400";
                           if (isCurrent) {
                             regionalPill = "border-emerald-500 bg-emerald-500/25 text-emerald-300 font-bold shadow-[0_0_10px_rgba(16,185,129,0.25)]";
+                          } else if (isFuture) {
+                            regionalPill = "border-sky-500/40 bg-sky-500/15 text-sky-300 font-semibold";
                           }
 
                           return `
