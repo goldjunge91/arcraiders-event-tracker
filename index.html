@@ -1027,15 +1027,21 @@
 
       <!-- Rotation Rhythms & Cadence Profiles -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-xl">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
             <h3 class="text-sm font-bold text-white flex items-center gap-2">
               <span>🥁</span>
               <span>Rotation Rhythms &amp; Cadence Profiles</span>
             </h3>
-            <p class="text-xs text-[var(--muted)] mt-0.5">
-              Conditions grouped by their typical repeat interval (average cooldown and most frequent hour gaps).
+            <p id="analyticsRhythmSubtitle" class="text-xs text-[var(--muted)] mt-0.5">
+              Conditions grouped by their repeat interval — filter by map to see exact per-map cooldowns.
             </p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <span class="text-[11px] text-[var(--muted)] font-semibold">Map:</span>
+            <select id="analyticsRhythmMapSelect" onchange="AnalyticsUI.setRhythmMap(this.value)" class="bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-1.5 text-xs font-semibold text-white focus:outline-none focus:border-amber-400 cursor-pointer">
+              <option value="ALL">🗺️ All Maps (Global)</option>
+            </select>
           </div>
         </div>
         <div id="analyticsRhythmGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -1058,6 +1064,25 @@
           <span id="analyticsOutOfRotationBadge" class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300"></span>
         </div>
         <div id="analyticsOutOfRotationGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Rotation Trends & Momentum -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>📈</span>
+              <span>Rotation Trends &amp; Momentum</span>
+            </h3>
+            <p id="analyticsTrendsSubtitle" class="text-xs text-[var(--muted)] mt-0.5">
+              Comparing recent daily frequency against the earlier period to spot rising, dropping, and paused events.
+            </p>
+          </div>
+          <span id="analyticsTrendsBadge" class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 self-start sm:self-auto"></span>
+        </div>
+        <div id="analyticsTrendsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
           <!-- Populated dynamically -->
         </div>
       </div>

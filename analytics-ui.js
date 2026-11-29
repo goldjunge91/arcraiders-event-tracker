@@ -3,6 +3,7 @@
 
   let lastEvents = [];
   let selectedRegion = "ALL";
+  let rhythmMap = "ALL";
   let pieMode = "all"; // "all" | "single"
   let pieCondition = "";
   let sortKey = "count";
@@ -131,6 +132,11 @@
     }
   }
 
+  function setRhythmMap(mapName) {
+    rhythmMap = mapName || "ALL";
+    render(lastEvents);
+  }
+
   function render(filteredEvents) {
     if (typeof root.AnalyticsInsights === "undefined") return;
     lastEvents = Array.isArray(filteredEvents) ? filteredEvents : [];
@@ -149,8 +155,9 @@
     renderKpis(report, icons);
     renderPieChart(report, icons);
     renderInsights(report);
-    renderRhythmProfiles(report, icons);
+    renderRhythmProfiles(scopedEvents, report, icons);
     renderOutOfRotation(report, icons);
+    renderTrends(report, icons);
     renderTopPairings(report, icons);
     renderDailyChart(report);
     renderConditionTable(report, icons);
@@ -355,16 +362,42 @@
     }).join("");
   }
 
-  function renderRhythmProfiles(report, icons) {
+  function renderRhythmProfiles(scopedEvents, globalReport, icons) {
     const container = document.getElementById("analyticsRhythmGrid");
+    const selectEl = document.getElementById("analyticsRhythmMapSelect");
+    const subtitleEl = document.getElementById("analyticsRhythmSubtitle");
     if (!container) return;
 
-    if (!report.rhythmGroups || report.rhythmGroups.length === 0) {
+    const availableMaps = (globalReport.maps || []).map(m => m.map);
+    if (selectEl) {
+      if (rhythmMap !== "ALL" && !availableMaps.includes(rhythmMap)) {
+        rhythmMap = "ALL";
+      }
+      selectEl.innerHTML = [
+        `<option value="ALL" ${rhythmMap === "ALL" ? "selected" : ""}>🗺️ All Maps (Global)</option>`,
+        ...availableMaps.map(m => `<option value="${m}" ${rhythmMap === m ? "selected" : ""}>📍 ${m}</option>`)
+      ].join("");
+    }
+
+    const activeReport = rhythmMap === "ALL"
+      ? globalReport
+      : root.AnalyticsInsights.buildAnalyticsReport(
+          scopedEvents.filter(e => e.map === rhythmMap),
+          { useUtc: true }
+        );
+
+    if (subtitleEl) {
+      subtitleEl.innerText = rhythmMap === "ALL"
+        ? "Global repeat intervals across all maps — select a specific map to see exact per-map cooldowns."
+        : `Exact repeat intervals on ${rhythmMap} only (${activeReport.totalEvents} events).`;
+    }
+
+    if (!activeReport.rhythmGroups || activeReport.rhythmGroups.length === 0) {
       container.innerHTML = `<div class="col-span-full text-xs text-slate-500">No rhythm data available.</div>`;
       return;
     }
 
-    container.innerHTML = report.rhythmGroups.map(group => {
+    container.innerHTML = activeReport.rhythmGroups.map(group => {
       const cardCls = ACCENT_CARD_CLASSES[group.accent] || ACCENT_CARD_CLASSES.slate;
       const badgeCls = RHYTHM_BADGE_CLASSES[group.accent] || RHYTHM_BADGE_CLASSES.slate;
       const itemsHtml = group.conditions.map(c => {
@@ -376,17 +409,25 @@
           ? c.topGaps.slice(0, 2).map(g => `${fmt(g.gapHours)} (${g.occurrences}×)`).join(", ")
           : "—";
         const avgText = c.avgCooldownHours !== null ? `Ø ${fmt(c.avgCooldownHours, 1)}` : "1×";
+        const mapHint = rhythmMap === "ALL"
+          ? (c.mapCount === 1 ? c.exclusiveMap : `${c.mapCount} maps · top: ${c.topMap ? c.topMap.map : ""}`)
+          : `${c.count}× on ${rhythmMap}`;
 
         return `
           <div onclick="navigateToDeepDive('${c.condition}')" class="flex items-center justify-between gap-2 bg-slate-950/60 hover:bg-slate-900 border border-slate-800/80 rounded-lg px-2.5 py-1.5 cursor-pointer transition">
             <div class="flex items-center gap-2 min-w-0">
               ${icon}
-              <span class="text-xs font-semibold text-white truncate">${c.condition}</span>
-              ${c.isRetired ? `<span class="px-1 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-400">Out ${fmt(c.outOfRotationHours)}</span>` : ""}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-semibold text-white truncate">${c.condition}</span>
+                  ${c.isRetired ? `<span class="px-1 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-400">Out ${fmt(c.outOfRotationHours)}</span>` : ""}
+                </div>
+                <div class="text-[10px] text-slate-500 truncate">${mapHint}</div>
+              </div>
             </div>
             <div class="text-right flex-shrink-0">
-              <span class="text-[11px] font-mono font-bold text-slate-200">${avgText}</span>
-              <span class="text-[10px] font-mono text-slate-400 ml-1.5 hidden sm:inline">· ${topGapText}</span>
+              <div class="text-[11px] font-mono font-bold text-slate-200">${avgText}</div>
+              <div class="text-[10px] font-mono text-slate-400 hidden sm:block">${topGapText}</div>
             </div>
           </div>
         `;
@@ -450,6 +491,64 @@
           <div class="flex items-center justify-between text-[11px] text-slate-400">
             <span>Last: <span class="font-mono text-slate-300">${c.lastDate || "—"}</span></span>
             <span>${normalAvg}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderTrends(report, icons) {
+    const grid = document.getElementById("analyticsTrendsGrid");
+    const badge = document.getElementById("analyticsTrendsBadge");
+    const sub = document.getElementById("analyticsTrendsSubtitle");
+    if (!grid) return;
+
+    if (!report.trends || !report.trends.items || report.trends.items.length === 0) {
+      if (badge) badge.innerText = "Need 4+ days";
+      grid.innerHTML = `<div class="col-span-full text-xs text-slate-500">Select a wider timeframe (at least 4 days) to compare recent vs. earlier frequency trends.</div>`;
+      return;
+    }
+
+    const t = report.trends;
+    if (badge) badge.innerText = `Last ${t.recentDays}d vs. Prev ${t.earlierDays}d`;
+    if (sub) sub.innerText = `Recent (${t.recentRange}) compared against earlier period (${t.earlierRange}).`;
+
+    // Show top movers (rising, new, dropping, paused) first, up to 12 cards
+    const movers = t.items.filter(i => i.direction !== "steady").slice(0, 12);
+    const displayList = movers.length > 0 ? movers : t.items.slice(0, 8);
+
+    const dirStyle = {
+      rising: { card: "border-emerald-500/30 bg-emerald-500/5", pill: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30", prefix: "↗ +" },
+      new: { card: "border-sky-500/30 bg-sky-500/5", pill: "bg-sky-500/15 text-sky-300 border-sky-500/30", prefix: "✨ New" },
+      dropping: { card: "border-amber-500/30 bg-amber-500/5", pill: "bg-amber-500/15 text-amber-300 border-amber-500/30", prefix: "↘ " },
+      paused: { card: "border-rose-500/30 bg-rose-500/5", pill: "bg-rose-500/15 text-rose-300 border-rose-500/30", prefix: "⏸️ Paused" },
+      steady: { card: "border-slate-700/60 bg-slate-900/40", pill: "bg-slate-800 text-slate-300 border-slate-700", prefix: "➖ " }
+    };
+
+    grid.innerHTML = displayList.map(item => {
+      const st = dirStyle[item.direction] || dirStyle.steady;
+      const icon = icons[item.condition]
+        ? `<img src="${icons[item.condition]}" class="w-5 h-5 rounded object-contain bg-slate-900 border border-slate-700/60 flex-shrink-0" alt="" onerror="this.style.display='none'">`
+        : "";
+      const pillText = item.direction === "new"
+        ? "✨ New"
+        : item.direction === "paused"
+          ? "⏸️ -100%"
+          : `${st.prefix}${Math.round(item.deltaPct)}%`;
+
+      return `
+        <div onclick="navigateToDeepDive('${item.condition}')" class="rounded-xl border ${st.card} p-3.5 cursor-pointer hover:brightness-110 transition flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              ${icon}
+              <span class="text-xs font-bold text-white truncate">${item.condition}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-md border text-[11px] font-mono font-bold flex-shrink-0 ${st.pill}">${pillText}</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+            <span>Prev: <span class="text-slate-300">${item.earlierRate.toFixed(1)}/d</span></span>
+            <span>→</span>
+            <span>Recent: <span class="text-white font-bold">${item.recentRate.toFixed(1)}/d</span></span>
           </div>
         </div>
       `;
@@ -767,6 +866,7 @@
 
   root.AnalyticsUI = {
     setRegion,
+    setRhythmMap,
     setPieMode,
     setPieCondition,
     sortConditions,

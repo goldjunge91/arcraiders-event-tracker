@@ -169,6 +169,7 @@
         heatmap: { conditions: [], maps: [], cells: {}, maxCell: 0 },
         hourlyDistribution: Array.from({ length: 24 }, (_, h) => ({ hour: h, count: 0 })),
         dailyTrend: [],
+        trends: null,
         weekdayDistribution: [],
         concurrencyDistribution: [],
         peakConcurrency: { count: 0, slot: null, conditions: [] },
@@ -587,6 +588,60 @@
       return Object.assign({}, group, { conditions: members });
     }).filter(g => g.conditions.length > 0);
 
+    // Compute momentum / trends (recent window vs earlier window)
+    let trends = null;
+    if (dailyTrend.length >= 4) {
+      const recentDaysCount = Math.min(5, Math.max(2, Math.floor(dailyTrend.length / 3)));
+      const splitIdx = dailyTrend.length - recentDaysCount;
+      const earlierDates = new Set(dailyTrend.slice(0, splitIdx).map(d => d.date));
+      const recentDates = new Set(dailyTrend.slice(splitIdx).map(d => d.date));
+      const earlierDaysCount = earlierDates.size;
+
+      const eCounts = new Map();
+      const rCounts = new Map();
+      items.forEach(e => {
+        const ms = parseUtcTimestamp(e.startTime);
+        if (ms === null) return;
+        const d = new Date(ms);
+        const dayKey = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+        const cond = e.condition || "Unknown";
+        if (earlierDates.has(dayKey)) eCounts.set(cond, (eCounts.get(cond) || 0) + 1);
+        else if (recentDates.has(dayKey)) rCounts.set(cond, (rCounts.get(cond) || 0) + 1);
+      });
+
+      const trendItems = conditions.map(c => {
+        const ec = eCounts.get(c.condition) || 0;
+        const rc = rCounts.get(c.condition) || 0;
+        const earlierRate = earlierDaysCount > 0 ? ec / earlierDaysCount : 0;
+        const recentRate = recentDaysCount > 0 ? rc / recentDaysCount : 0;
+        const deltaPct = earlierRate > 0 ? ((recentRate - earlierRate) / earlierRate) * 100 : (recentRate > 0 ? 100 : 0);
+
+        let direction = "steady";
+        if (earlierRate === 0 && recentRate > 0) direction = "new";
+        else if (recentRate === 0 && earlierRate > 0) direction = "paused";
+        else if (deltaPct >= 20) direction = "rising";
+        else if (deltaPct <= -20) direction = "dropping";
+
+        return {
+          condition: c.condition,
+          earlierCount: ec,
+          recentCount: rc,
+          earlierRate,
+          recentRate,
+          deltaPct,
+          direction
+        };
+      }).sort((a, b) => Math.abs(b.deltaPct) - Math.abs(a.deltaPct));
+
+      trends = {
+        earlierDays: earlierDaysCount,
+        recentDays: recentDaysCount,
+        earlierRange: `${dailyTrend[0].date} – ${dailyTrend[splitIdx - 1].date}`,
+        recentRange: `${dailyTrend[splitIdx].date} – ${dailyTrend[dailyTrend.length - 1].date}`,
+        items: trendItems
+      };
+    }
+
     return {
       totalEvents,
       uniqueHours,
@@ -608,6 +663,7 @@
       },
       hourlyDistribution,
       dailyTrend,
+      trends,
       weekdayDistribution,
       concurrencyDistribution,
       peakConcurrency,
