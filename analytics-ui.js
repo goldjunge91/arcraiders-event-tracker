@@ -272,9 +272,6 @@
         : "—";
       const rhythmBadgeCls = RHYTHM_BADGE_CLASSES[(c.rhythmProfile && c.rhythmProfile.accent) || "slate"] || RHYTHM_BADGE_CLASSES.slate;
       const rhythmLabel = c.rhythmProfile ? c.rhythmProfile.short : "—";
-      const exclusiveTag = c.isExclusive
-        ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30" title="Exclusive to ${c.exclusiveMap}">1 Map</span>`
-        : "";
 
       return `
         <tr class="hover:bg-slate-800/40 transition cursor-pointer" onclick="navigateToDeepDive('${c.condition}')">
@@ -282,7 +279,6 @@
             <div class="flex items-center gap-2">
               ${icon ? `<img src="${icon}" class="w-5 h-5 rounded object-contain bg-slate-900 border border-slate-700/60" alt="" onerror="this.style.display='none'">` : ""}
               <span class="font-bold text-white hover:text-amber-300 transition">${c.condition}</span>
-              ${exclusiveTag}
             </div>
           </td>
           <td class="py-2.5 px-2 text-right font-mono font-bold text-white">${c.count}</td>
@@ -381,7 +377,6 @@
             <button onclick="navigateToDeepDive('${cond}')" class="flex items-center gap-2 text-left hover:text-amber-300 transition">
               ${icon ? `<img src="${icon}" class="w-4 h-4 rounded object-contain" alt="" onerror="this.style.display='none'">` : ""}
               <span class="font-semibold text-white">${cond}</span>
-              ${activeMapsForCond === 1 ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">Exclusive</span>` : ""}
             </button>
           </td>
           ${cellsHtml}

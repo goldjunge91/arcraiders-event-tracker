@@ -161,7 +161,9 @@
 
     const condCounts = new Map();
     const condMaps = new Map();
+    const condMapCounts = new Map();
     const condTimestamps = new Map();
+    const condDates = new Map();
     const mapCounts = new Map();
     const mapCondCounts = new Map();
     const cellCounts = new Map();
@@ -182,6 +184,9 @@
       condCounts.set(cond, (condCounts.get(cond) || 0) + 1);
       if (!condMaps.has(cond)) condMaps.set(cond, new Set());
       condMaps.get(cond).add(map);
+      if (!condMapCounts.has(cond)) condMapCounts.set(cond, new Map());
+      const cmc = condMapCounts.get(cond);
+      cmc.set(map, (cmc.get(map) || 0) + 1);
 
       mapCounts.set(map, (mapCounts.get(map) || 0) + 1);
       if (!mapCondCounts.has(map)) mapCondCounts.set(map, new Map());
@@ -211,6 +216,8 @@
         const day = String(useUtc ? d.getUTCDate() : d.getDate()).padStart(2, "0");
         const dayKey = `${year}-${month}-${day}`;
         dayCounts.set(dayKey, (dayCounts.get(dayKey) || 0) + 1);
+        if (!condDates.has(cond)) condDates.set(cond, []);
+        condDates.get(cond).push(dayKey);
 
         const wd = weekdayNames[useUtc ? d.getUTCDay() : d.getDay()];
         weekdayCounts.set(wd, (weekdayCounts.get(wd) || 0) + 1);
@@ -257,6 +264,15 @@
       const dominantGapHours = topGaps.length > 0 ? topGaps[0].gapHours : null;
       const rhythmProfile = classifyRhythmProfile(avgCooldownHours, maxGapHours, topGaps);
       const mapsSet = condMaps.get(condition) || new Set();
+      const cmc = condMapCounts.get(condition) || new Map();
+      const mapDist = Array.from(cmc.entries())
+        .map(([mapName, mapCnt]) => ({ map: mapName, count: mapCnt, pct: (mapCnt / count) * 100 }))
+        .sort((a, b) => b.count - a.count);
+      const topMap = mapDist[0] || null;
+      const lowMap = mapDist.length > 1 ? mapDist[mapDist.length - 1] : null;
+      const datesList = (condDates.get(condition) || []).slice().sort();
+      const firstDate = datesList[0] || null;
+      const lastDate = datesList[datesList.length - 1] || null;
 
       return {
         condition,
@@ -266,6 +282,10 @@
         maps: Array.from(mapsSet).sort(),
         isExclusive: mapsSet.size === 1,
         exclusiveMap: mapsSet.size === 1 ? Array.from(mapsSet)[0] : null,
+        topMap,
+        lowMap,
+        firstDate,
+        lastDate,
         avgCooldownHours,
         minGapHours,
         maxGapHours,
@@ -355,15 +375,80 @@
       });
     }
 
-    if (exclusivities.length > 0) {
-      const list = exclusivities.slice(0, 4).map(e => `${e.condition} → ${e.map}`).join(" · ");
-      const extra = exclusivities.length > 4 ? ` (+${exclusivities.length - 4} more)` : "";
+    // Multi-map spawn biases (only for conditions that spawn on 2+ maps)
+    const multiMapBiases = conditions
+      .filter(c => c.mapCount >= 2 && c.topMap && c.lowMap && c.count >= 15)
+      .map(c => ({
+        condition: c.condition,
+        mapCount: c.mapCount,
+        topMap: c.topMap,
+        lowMap: c.lowMap,
+        skewRatio: c.lowMap.count > 0 ? c.topMap.count / c.lowMap.count : c.topMap.count
+      }))
+      .sort((a, b) => b.topMap.pct - a.topMap.pct);
+
+    if (multiMapBiases.length > 0) {
+      const topTwo = multiMapBiases.slice(0, 2).map(b =>
+        `${b.condition} spawns ${b.topMap.pct.toFixed(0)}% on ${b.topMap.map} (vs. ${b.lowMap.pct.toFixed(0)}% on ${b.lowMap.map})`
+      ).join("; ");
       insights.push({
-        type: "exclusivity",
+        type: "map-bias",
         accent: "sky",
-        icon: "🗺️",
-        title: `${exclusivities.length} Map-Exclusive Condition${exclusivities.length > 1 ? "s" : ""}`,
-        body: `Certain conditions only spawn on a single sector: ${list}${extra}.`
+        icon: "🎯",
+        title: "Hidden Multi-Map Spawn Bias",
+        body: `Even multi-map events heavily favor specific sectors: ${topTwo}.`
+      });
+    }
+
+    // Rotation pool shifts (conditions that rotated out early or joined mid-period)
+    if (dailyTrend.length >= 5) {
+      const globalFirst = dailyTrend[0].date;
+      const globalLast = dailyTrend[dailyTrend.length - 1].date;
+      const rotatedOut = conditions.filter(c => c.lastDate && c.lastDate < globalLast &&
+        (Date.parse(globalLast) - Date.parse(c.lastDate)) >= 3 * 24 * MS_PER_HOUR);
+      const rotatedIn = conditions.filter(c => c.firstDate && c.firstDate > globalFirst &&
+        (Date.parse(c.firstDate) - Date.parse(globalFirst)) >= 3 * 24 * MS_PER_HOUR);
+
+      if (rotatedOut.length > 0 || rotatedIn.length > 0) {
+        const parts = [];
+        if (rotatedOut.length > 0) {
+          parts.push(`Rotated out: ${rotatedOut.map(c => `${c.condition} (last ${c.lastDate})`).join(", ")}`);
+        }
+        if (rotatedIn.length > 0) {
+          parts.push(`Added later: ${rotatedIn.map(c => `${c.condition} (since ${c.firstDate})`).join(", ")}`);
+        }
+        insights.push({
+          type: "rotation-shift",
+          accent: "emerald",
+          icon: "🔄",
+          title: "Rotation Pool Changes Detected",
+          body: parts.join(" · ") + "."
+        });
+      }
+    }
+
+    // Top simultaneous condition pairing
+    const pairCounts = new Map();
+    hourSlotEvents.forEach(slotEvts => {
+      const uniq = Array.from(new Set(slotEvts.map(e => e.condition))).sort();
+      for (let i = 0; i < uniq.length; i++) {
+        for (let j = i + 1; j < uniq.length; j++) {
+          const pk = `${uniq[i]}|||${uniq[j]}`;
+          pairCounts.set(pk, (pairCounts.get(pk) || 0) + 1);
+        }
+      }
+    });
+    const topPairEntry = Array.from(pairCounts.entries()).sort((a, b) => b[1] - a[1])[0];
+    if (topPairEntry && uniqueHours > 0) {
+      const [cA, cB] = topPairEntry[0].split("|||");
+      const pairHours = topPairEntry[1];
+      const pairPct = (pairHours / uniqueHours) * 100;
+      insights.push({
+        type: "cooccurrence",
+        accent: "purple",
+        icon: "🔗",
+        title: "Most Frequent Overlap Pair",
+        body: `${cA} + ${cB} run simultaneously in ${pairHours} hours (${pairPct.toFixed(1)}% of all active hours).`
       });
     }
 
