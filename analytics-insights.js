@@ -108,6 +108,21 @@
     return Array.from(byKey.values());
   }
 
+  function formatDurationHours(hours, decimals) {
+    if (hours === null || hours === undefined || !Number.isFinite(hours)) return "—";
+    const dec = typeof decimals === "number" ? decimals : 0;
+    if (hours < 24) {
+      return `${hours.toFixed(dec)}h`;
+    }
+    let d = Math.floor(hours / 24);
+    let h = Math.round(hours % 24);
+    if (h === 24) {
+      d += 1;
+      h = 0;
+    }
+    return h > 0 ? `${d}d ${h}h` : `${d}d`;
+  }
+
   function classifyRhythmProfile(avgCooldownHours, maxGapHours, topGaps) {
     if (avgCooldownHours === null) {
       return { id: "single", label: "Single Occurrence", short: "Single", accent: "slate", description: "Only one recorded slot in the selected timeframe." };
@@ -282,6 +297,10 @@
       const ratePerActiveDay = activeDays > 0 ? count / activeDays : count;
       const backToBackCount = gapFreq.get(1) || 0;
       const backToBackPct = gaps.length > 0 ? (backToBackCount / gaps.length) * 100 : 0;
+      const lastSeenMs = uniqueCondHours.length > 0 ? uniqueCondHours[uniqueCondHours.length - 1] : null;
+      const outOfRotationHours = (lastSeenMs !== null && Number.isFinite(maxMs))
+        ? Math.max(0, Math.round((maxMs - lastSeenMs) / MS_PER_HOUR))
+        : null;
 
       return {
         condition,
@@ -296,6 +315,8 @@
         lowMap,
         firstDate,
         lastDate,
+        lastSeenMs,
+        outOfRotationHours,
         activeDays,
         ratePerActiveDay,
         backToBackPct,
@@ -441,7 +462,7 @@
       if (rotatedOut.length > 0 || rotatedIn.length > 0) {
         const parts = [];
         if (rotatedOut.length > 0) {
-          parts.push(`Rotated out: ${rotatedOut.map(c => `${c.condition} (last ${c.lastDate})`).join(", ")}`);
+          parts.push(`Rotated out: ${rotatedOut.map(c => `${c.condition} (out ${formatDurationHours(c.outOfRotationHours)})`).join(", ")}`);
         }
         if (rotatedIn.length > 0) {
           parts.push(`Added later: ${rotatedIn.map(c => `${c.condition} (since ${c.firstDate})`).join(", ")}`);
@@ -500,7 +521,7 @@
         accent: "emerald",
         icon: "⏱️",
         title: "Fastest vs. Rarest Cadence",
-        body: `${fastest.condition} returns fastest (avg ${fastest.avgCooldownHours.toFixed(1)}h gap), while ${slowest.condition} has the longest wait (avg ${slowest.avgCooldownHours.toFixed(1)}h, max ${slowest.maxGapHours.toFixed(0)}h).`
+        body: `${fastest.condition} returns fastest (avg ${formatDurationHours(fastest.avgCooldownHours, 1)} gap), while ${slowest.condition} has the longest wait (avg ${formatDurationHours(slowest.avgCooldownHours, 1)}, max ${formatDurationHours(slowest.maxGapHours)}).`
       });
     }
 
@@ -524,7 +545,7 @@
         accent: "rose",
         icon: "🎯",
         title: "Most Clockwork vs. Most Erratic",
-        body: `${mostClockwork.condition} is the most predictable (${mostClockwork.topGaps[0].sharePct.toFixed(0)}% of spawns hit an exact ${mostClockwork.topGaps[0].gapHours}h interval), while ${mostErratic.condition} is the most erratic (gaps range from ${mostErratic.minGapHours}h to ${mostErratic.maxGapHours}h).`
+        body: `${mostClockwork.condition} is the most predictable (${mostClockwork.topGaps[0].sharePct.toFixed(0)}% of spawns hit an exact ${mostClockwork.topGaps[0].gapHours}h interval), while ${mostErratic.condition} is the most erratic (gaps range from ${formatDurationHours(mostErratic.minGapHours)} to ${formatDurationHours(mostErratic.maxGapHours)}).`
       });
     }
 
@@ -589,6 +610,7 @@
     parseUtcTimestamp,
     parseAnalyticsCsv,
     mergeEventSources,
+    formatDurationHours,
     buildAnalyticsReport
   };
 });

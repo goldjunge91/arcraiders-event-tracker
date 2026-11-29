@@ -178,17 +178,18 @@
         const icon = icons[c.condition]
           ? `<img src="${icons[c.condition]}" class="w-4 h-4 rounded object-contain flex-shrink-0" alt="" onerror="this.style.display='none'">`
           : "";
+        const fmt = root.AnalyticsInsights.formatDurationHours;
         const topGapText = c.topGaps && c.topGaps.length > 0
-          ? c.topGaps.slice(0, 2).map(g => `${g.gapHours}h (${g.occurrences}×)`).join(", ")
+          ? c.topGaps.slice(0, 2).map(g => `${fmt(g.gapHours)} (${g.occurrences}×)`).join(", ")
           : "—";
-        const avgText = c.avgCooldownHours !== null ? `Ø ${c.avgCooldownHours.toFixed(1)}h` : "1×";
+        const avgText = c.avgCooldownHours !== null ? `Ø ${fmt(c.avgCooldownHours, 1)}` : "1×";
 
         return `
           <div onclick="navigateToDeepDive('${c.condition}')" class="flex items-center justify-between gap-2 bg-slate-950/60 hover:bg-slate-900 border border-slate-800/80 rounded-lg px-2.5 py-1.5 cursor-pointer transition">
             <div class="flex items-center gap-2 min-w-0">
               ${icon}
               <span class="text-xs font-semibold text-white truncate">${c.condition}</span>
-              ${c.isRetired ? `<span class="px-1 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-400">Ended</span>` : ""}
+              ${c.isRetired ? `<span class="px-1 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-400">Out ${fmt(c.outOfRotationHours)}</span>` : ""}
             </div>
             <div class="text-right flex-shrink-0">
               <span class="text-[11px] font-mono font-bold text-slate-200">${avgText}</span>
@@ -310,18 +311,19 @@
       return sortDir === "asc" ? va - vb : vb - va;
     });
 
+    const fmt = root.AnalyticsInsights.formatDurationHours;
     condBody.innerHTML = sorted.map(c => {
       const icon = icons[c.condition] || "";
       const barW = Math.round((c.count / maxCondCount) * 100);
-      const avgGap = c.avgCooldownHours !== null ? `${c.avgCooldownHours.toFixed(1)}h` : "—";
-      const minMax = c.minGapHours !== null ? `${c.minGapHours.toFixed(0)}h / ${c.maxGapHours.toFixed(0)}h` : "—";
+      const avgGap = c.avgCooldownHours !== null ? fmt(c.avgCooldownHours, 1) : "—";
+      const minMax = c.minGapHours !== null ? `${fmt(c.minGapHours)} / ${fmt(c.maxGapHours)}` : "—";
       const topGapsHtml = c.topGaps && c.topGaps.length > 0
-        ? c.topGaps.slice(0, 2).map(g => `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-300">${g.gapHours}h (${g.occurrences}×)</span>`).join(" ")
+        ? c.topGaps.slice(0, 2).map(g => `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-300">${fmt(g.gapHours)} (${g.occurrences}×)</span>`).join(" ")
         : "—";
       const rhythmBadgeCls = RHYTHM_BADGE_CLASSES[(c.rhythmProfile && c.rhythmProfile.accent) || "slate"] || RHYTHM_BADGE_CLASSES.slate;
       const rhythmLabel = c.rhythmProfile ? c.rhythmProfile.short : "—";
       const statusTag = c.isRetired
-        ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-400 border border-slate-700" title="Last seen ${c.lastDate}">Ended ${c.lastDate.slice(5)}</span>`
+        ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-mono bg-rose-500/10 text-rose-300 border border-rose-500/30" title="Out of rotation since ${c.lastDate}">Out ${fmt(c.outOfRotationHours)}</span>`
         : c.isNew
           ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" title="Added ${c.firstDate}">Since ${c.firstDate.slice(5)}</span>`
           : "";
