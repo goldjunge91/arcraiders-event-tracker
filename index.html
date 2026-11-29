@@ -1306,7 +1306,8 @@
 
     let rawEvents = Array.isArray(EMBEDDED_DATASET) ? EMBEDDED_DATASET : [];
     let expandedEvents = new Set(["ARC Frigate"]);
-    let timelineOffsetHours = 0; // Relative to the current hour (negative = further past)
+    let timelineOffsetHours = 0; // Relative to the current hour
+    let didInitialTimelineScroll = false;
     const NUM_SLOTS = 14;        // Show 14 hours per window
     const SLOT_WIDTH_PX = 185;   // 185px per hourly column for generous spacing!
 
@@ -1324,9 +1325,31 @@
       renderTimelineGrid();
     }
 
+    function scrollTimelineToLive(smooth = true) {
+      const scrollArea = document.getElementById("timelineScrollArea");
+      if (!scrollArea) return;
+      const nowMs = Date.now();
+      const slots = getTimelineSlots();
+      if (!slots.length) return;
+      const trackStartMs = slots[0].startMs;
+      const trackEndMs = slots[slots.length - 1].endMs;
+      if (nowMs < trackStartMs || nowMs > trackEndMs) return;
+
+      const needlePx = ((nowMs - trackStartMs) / (3600 * 1000)) * SLOT_WIDTH_PX;
+      const stickyColWidth = 320; // w-80 = 20rem = 320px
+      const visibleTrackWidth = Math.max(0, scrollArea.clientWidth - stickyColWidth);
+      const targetLeft = Math.max(0, needlePx - (visibleTrackWidth / 2));
+
+      scrollArea.scrollTo({
+        left: targetLeft,
+        behavior: smooth ? "smooth" : "auto"
+      });
+    }
+
     function resetTimelineToNow() {
       timelineOffsetHours = 0;
       renderTimelineGrid();
+      scrollTimelineToLive(true);
     }
 
     const TAB_HASH_MAP = {
@@ -1790,6 +1813,11 @@
       `;
 
       container.innerHTML = html;
+
+      if (!didInitialTimelineScroll && isLiveInWindow) {
+        didInitialTimelineScroll = true;
+        requestAnimationFrame(() => scrollTimelineToLive(false));
+      }
     }
 
     function refreshTimeframeOptions(nowMs) {
