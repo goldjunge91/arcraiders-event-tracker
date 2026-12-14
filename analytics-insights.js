@@ -70,7 +70,7 @@
         durationMinutes,
         icon: icons[condition] || "",
         slug,
-        url: `https://arcraiders.com/de/map-conditions/${slug}`,
+        url: `https://arcraiders.com/map-conditions/${slug}`,
         regionTimestamps: {
           europe: [startMs, endMs],
           "north-america": [startMs, endMs],

@@ -655,7 +655,11 @@
 
     // 8. Dormant / Excluded Maps (Where condition never spawns)
     const activeMapsSet = new Set(Object.keys(mapCounts));
-    const dormantMaps = KNOWN_MAPS.filter(m => !activeMapsSet.has(m));
+    const allObservedMaps = Array.from(new Set([
+      ...KNOWN_MAPS,
+      ...(Array.isArray(events) ? events : []).map(event => event && event.map).filter(Boolean)
+    ]));
+    const dormantMaps = allObservedMaps.filter(m => !activeMapsSet.has(m));
 
     // 9. Key Lifecycle Summaries
     const minInRotationHours = runDurations.length > 0 ? Math.round(Math.min(...runDurations) * 10) / 10 : 0;

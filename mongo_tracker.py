@@ -34,6 +34,7 @@ ALL_KNOWN_CONDITIONS = [
     "ARC Frigate",
     "Beachcombing",
     "Bird City",
+    "Ceasefire",
     "Close Scrutiny",
     "Cold Snap",
     "Electromagnetic Storm",
@@ -48,6 +49,7 @@ ALL_KNOWN_CONDITIONS = [
     "Night Raid",
     "Prospecting Probes",
     "Redirection",
+    "Snowblind",
     "Uncovered Caches"
 ]
 
@@ -55,6 +57,7 @@ CONDITION_ICONS = {
     "ARC Frigate": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
     "Beachcombing": "https://static.metaforge.app/arc-raiders/custom/beachcombing.webp",
     "Bird City": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
+    "Ceasefire": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
     "Close Scrutiny": "https://static.metaforge.app/arc-raiders/custom/closescrutiny.webp",
     "Cold Snap": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
     "Electromagnetic Storm": "https://static.metaforge.app/arc-raiders/custom/electrical.webp",
@@ -69,29 +72,73 @@ CONDITION_ICONS = {
     "Night Raid": "https://static.metaforge.app/arc-raiders/custom/night.webp",
     "Prospecting Probes": "https://static.metaforge.app/arc-raiders/custom/probe.webp",
     "Redirection": "https://static.metaforge.app/arc-raiders/custom/redirection.webp",
+    "Snowblind": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
     "Uncovered Caches": "https://static.metaforge.app/arc-raiders/custom/cache.webp"
 }
 
 
-def fetch_arcraiders_live(url: str = "https://arcraiders.com/en-us/map-conditions") -> list:
-    """
-    Fetches the live rotation schedule from arcraiders.com.
-    Extracts the official liveEntries JSON payload containing startTimestamp,
-    endTimestamp, and exact regional timestamps for North America, Brazil (South America),
-    East Asia, and Oceania.
-    """
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "Accept-Language": "en-US,en;q=0.9"
-    }
-    req = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            html = resp.read().decode("utf-8", errors="ignore")
-    except Exception as e:
-        print(f"Notice: Live fetch from arcraiders.com failed: {e}")
-        return []
+DEFAULT_MAP_CONDITIONS_URLS = [
+    "https://arcraiders.com/map-conditions",
+    "https://arcraiders.com/en/map-conditions",
+    "https://arcraiders.com/de/map-conditions",
+]
 
+METAFORGE_SCHEDULE_URL = "https://metaforge.app/api/arc-raiders/events-schedule"
+
+
+def fetch_metaforge_condition_icons() -> dict:
+    """
+    Best-effort fetch of condition -> icon URL mappings from MetaForge's schedule API
+    so newly introduced map conditions get their official icon automatically.
+    """
+    req = urllib.request.Request(
+        METAFORGE_SCHEDULE_URL,
+        headers={"User-Agent": "arcraiders-event-tracker/1.0"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
+    except Exception:
+        return {}
+
+    icons = {}
+    for item in payload.get("data", []):
+        name = (item.get("name") or "").strip()
+        icon = (item.get("icon") or "").strip()
+        if name and icon and name not in icons:
+            icons[name] = icon
+    return icons
+
+
+def resolve_condition_icon(cond_name: str, metaforge_icons: dict, icon_cache: dict) -> str:
+    if cond_name in icon_cache:
+        return icon_cache[cond_name]
+
+    icon = CONDITION_ICONS.get(cond_name) or metaforge_icons.get(cond_name, "")
+    if icon:
+        icon_cache[cond_name] = icon
+        return icon
+
+    slug = re.sub(r"[^a-z0-9]+", "-", cond_name.lower()).strip("-")
+    compact = re.sub(r"[^a-z0-9]+", "", cond_name.lower())
+    for candidate in dict.fromkeys([compact, slug]):
+        if not candidate:
+            continue
+        url = f"https://static.metaforge.app/arc-raiders/custom/{candidate}.webp"
+        try:
+            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                if resp.status == 200:
+                    icon_cache[cond_name] = url
+                    return url
+        except Exception:
+            continue
+
+    icon_cache[cond_name] = ""
+    return ""
+
+
+def _extract_live_entries(html: str) -> list:
     idx = html.find("liveEntries")
     if idx == -1:
         print("No 'liveEntries' block found in HTML.")
@@ -131,11 +178,42 @@ def fetch_arcraiders_live(url: str = "https://arcraiders.com/en-us/map-condition
 
     raw_json = html[idx_bracket:end_idx + 1].replace('\\"', '"').replace('\\\\', '\\')
     try:
-        items = json.loads(raw_json)
+        return json.loads(raw_json)
     except Exception as e:
         print(f"Error parsing liveEntries JSON: {e}")
         return []
 
+
+def fetch_arcraiders_live(url: str = None) -> list:
+    """
+    Fetches the live rotation schedule from arcraiders.com.
+    Extracts the official liveEntries JSON payload containing startTimestamp,
+    endTimestamp, and exact regional timestamps for North America, Brazil (South America),
+    East Asia, and Oceania.
+    """
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9"
+    }
+    candidate_urls = [url] if url else DEFAULT_MAP_CONDITIONS_URLS
+    items = []
+    for candidate_url in candidate_urls:
+        req = urllib.request.Request(candidate_url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                html = resp.read().decode("utf-8", errors="ignore")
+        except Exception as e:
+            print(f"Notice: Live fetch from {candidate_url} failed: {e}")
+            continue
+        items = _extract_live_entries(html)
+        if items:
+            break
+
+    if not items:
+        return []
+
+    metaforge_icons = fetch_metaforge_condition_icons()
+    icon_cache = {}
     events = []
     seen = set()
     for it in items:
@@ -159,7 +237,7 @@ def fetch_arcraiders_live(url: str = "https://arcraiders.com/en-us/map-condition
         elif not isinstance(reg_ts, dict):
             reg_ts = {}
 
-        slug = cond_name.lower().replace(" ", "-")
+        slug = re.sub(r"[^a-z0-9]+", "-", cond_name.lower()).strip("-")
 
         key = (cond_name, map_name, st_utc.isoformat())
         if key in seen:
@@ -172,7 +250,7 @@ def fetch_arcraiders_live(url: str = "https://arcraiders.com/en-us/map-condition
             "startTime": st_utc,
             "endTime": et_utc,
             "durationMinutes": dur_min,
-            "icon": CONDITION_ICONS.get(cond_name, ""),
+            "icon": resolve_condition_icon(cond_name, metaforge_icons, icon_cache),
             "regionTimestamps": {
                 "europe": [st_ms, et_ms],
                 "north-america": reg_ts.get("north-america", [st_ms, et_ms]) if isinstance(reg_ts.get("north-america"), list) else [st_ms, et_ms],
@@ -181,7 +259,7 @@ def fetch_arcraiders_live(url: str = "https://arcraiders.com/en-us/map-condition
                 "oceania": reg_ts.get("oceania", [st_ms, et_ms]) if isinstance(reg_ts.get("oceania"), list) else [st_ms, et_ms]
             },
             "slug": slug,
-            "url": f"https://arcraiders.com/en-us/map-conditions/{slug}",
+            "url": f"https://arcraiders.com/map-conditions/{slug}",
             "updatedAt": datetime.now(timezone.utc)
         })
 
@@ -203,7 +281,7 @@ def export_full_history_to_json(mongo_uri: str = None, output_path: str = "data/
             client = MongoClient(mongo_uri, **client_kwargs)
             db = client[db_name]
             collection = db["map_conditions"]
-            docs = list(collection.find({}, {"_id": 0}).sort("startTime", -1))
+            docs = list(collection.find({}, {"_id": 0}).sort([("startTime", -1), ("condition", 1), ("map", 1)]))
         except Exception as e:
             print(f"Warning: MongoDB fetch failed ({e}). Using local events.")
 
@@ -232,7 +310,12 @@ def export_full_history_to_json(mongo_uri: str = None, output_path: str = "data/
             with open(index_path, "r", encoding="utf-8") as f:
                 content = f.read()
             min_json = json.dumps(docs, ensure_ascii=False)
-            new_content = re.sub(r"const EMBEDDED_DATASET = \[.*?\];", f"const EMBEDDED_DATASET = {min_json};", content, flags=re.DOTALL)
+            new_content = re.sub(
+                r"const EMBEDDED_DATASET = \[.*?\];",
+                lambda _: f"const EMBEDDED_DATASET = {min_json};",
+                content,
+                flags=re.DOTALL,
+            )
             with open(index_path, "w", encoding="utf-8") as f:
                 f.write(new_content)
             print(f"index.html EMBEDDED_DATASET synchronized with {len(docs)} events.")
@@ -316,9 +399,12 @@ if __name__ == "__main__":
     events = fetch_arcraiders_live()
     print(f"Successfully fetched from arcraiders.com: {len(events)} events")
 
+    if not events:
+        print("Error: Failed to fetch any live events from arcraiders.com.", file=sys.stderr)
+        sys.exit(1)
+
     if mongo_uri:
-        if events:
-            sync_to_mongodb(events, mongo_uri)
+        sync_to_mongodb(events, mongo_uri)
         export_full_history_to_json(mongo_uri, "data/events.json", fallback_events=events)
     else:
         print("No MONGODB_URI set - exporting data directly to data/events.json.")
