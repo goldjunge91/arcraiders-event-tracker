@@ -1,5 +1,413 @@
 [
   {
+    "condition": "Bird City",
+    "map": "Buried City",
+    "startTime": "2026-12-22T01:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-22T02:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797901200000,
+        1797904800000
+      ],
+      "north-america": [
+        1797926400000,
+        1797930000000
+      ],
+      "south-america": [
+        1797922800000,
+        1797926400000
+      ],
+      "asia": [
+        1797883200000,
+        1797886800000
+      ],
+      "oceania": [
+        1797868800000,
+        1797872400000
+      ]
+    },
+    "slug": "bird-city",
+    "url": "https://arcraiders.com/map-conditions/bird-city"
+  },
+  {
+    "condition": "Ceasefire",
+    "map": "The Blue Gate",
+    "startTime": "2026-12-22T01:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-22T02:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797901200000,
+        1797904800000
+      ],
+      "north-america": [
+        1797926400000,
+        1797930000000
+      ],
+      "south-america": [
+        1797922800000,
+        1797926400000
+      ],
+      "asia": [
+        1797883200000,
+        1797886800000
+      ],
+      "oceania": [
+        1797868800000,
+        1797872400000
+      ]
+    },
+    "slug": "ceasefire",
+    "url": "https://arcraiders.com/map-conditions/ceasefire"
+  },
+  {
+    "condition": "Harvester",
+    "map": "Dam Battlegrounds",
+    "startTime": "2026-12-22T01:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-22T02:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797901200000,
+        1797904800000
+      ],
+      "north-america": [
+        1797926400000,
+        1797930000000
+      ],
+      "south-america": [
+        1797922800000,
+        1797926400000
+      ],
+      "asia": [
+        1797883200000,
+        1797886800000
+      ],
+      "oceania": [
+        1797868800000,
+        1797872400000
+      ]
+    },
+    "slug": "harvester",
+    "url": "https://arcraiders.com/map-conditions/harvester"
+  },
+  {
+    "condition": "Night Raid",
+    "map": "Dam Battlegrounds",
+    "startTime": "2026-12-22T01:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-22T02:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797901200000,
+        1797904800000
+      ],
+      "north-america": [
+        1797926400000,
+        1797930000000
+      ],
+      "south-america": [
+        1797922800000,
+        1797926400000
+      ],
+      "asia": [
+        1797883200000,
+        1797886800000
+      ],
+      "oceania": [
+        1797868800000,
+        1797872400000
+      ]
+    },
+    "slug": "night-raid",
+    "url": "https://arcraiders.com/map-conditions/night-raid"
+  },
+  {
+    "condition": "Matriarch",
+    "map": "The Blue Gate",
+    "startTime": "2026-12-22T00:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-22T01:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797897600000,
+        1797901200000
+      ],
+      "north-america": [
+        1797922800000,
+        1797926400000
+      ],
+      "south-america": [
+        1797919200000,
+        1797922800000
+      ],
+      "asia": [
+        1797879600000,
+        1797883200000
+      ],
+      "oceania": [
+        1797865200000,
+        1797868800000
+      ]
+    },
+    "slug": "matriarch",
+    "url": "https://arcraiders.com/map-conditions/matriarch"
+  },
+  {
+    "condition": "Bird City",
+    "map": "Buried City",
+    "startTime": "2026-12-21T23:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-22T00:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797894000000,
+        1797897600000
+      ],
+      "north-america": [
+        1797919200000,
+        1797922800000
+      ],
+      "south-america": [
+        1797915600000,
+        1797919200000
+      ],
+      "asia": [
+        1797876000000,
+        1797879600000
+      ],
+      "oceania": [
+        1797861600000,
+        1797865200000
+      ]
+    },
+    "slug": "bird-city",
+    "url": "https://arcraiders.com/map-conditions/bird-city"
+  },
+  {
+    "condition": "Harvester",
+    "map": "The Blue Gate",
+    "startTime": "2026-12-21T23:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-22T00:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797894000000,
+        1797897600000
+      ],
+      "north-america": [
+        1797919200000,
+        1797922800000
+      ],
+      "south-america": [
+        1797915600000,
+        1797919200000
+      ],
+      "asia": [
+        1797876000000,
+        1797879600000
+      ],
+      "oceania": [
+        1797861600000,
+        1797865200000
+      ]
+    },
+    "slug": "harvester",
+    "url": "https://arcraiders.com/map-conditions/harvester"
+  },
+  {
+    "condition": "Night Raid",
+    "map": "Stella Montis",
+    "startTime": "2026-12-21T23:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-22T00:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797894000000,
+        1797897600000
+      ],
+      "north-america": [
+        1797919200000,
+        1797922800000
+      ],
+      "south-america": [
+        1797915600000,
+        1797919200000
+      ],
+      "asia": [
+        1797876000000,
+        1797879600000
+      ],
+      "oceania": [
+        1797861600000,
+        1797865200000
+      ]
+    },
+    "slug": "night-raid",
+    "url": "https://arcraiders.com/map-conditions/night-raid"
+  },
+  {
+    "condition": "Ceasefire",
+    "map": "Riven Tides",
+    "startTime": "2026-12-21T21:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T22:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797886800000,
+        1797890400000
+      ],
+      "north-america": [
+        1797912000000,
+        1797915600000
+      ],
+      "south-america": [
+        1797908400000,
+        1797912000000
+      ],
+      "asia": [
+        1797868800000,
+        1797872400000
+      ],
+      "oceania": [
+        1797886800000,
+        1797890400000
+      ]
+    },
+    "slug": "ceasefire",
+    "url": "https://arcraiders.com/map-conditions/ceasefire"
+  },
+  {
+    "condition": "Locked Gate",
+    "map": "The Blue Gate",
+    "startTime": "2026-12-21T21:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T22:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/lockedgate.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797886800000,
+        1797890400000
+      ],
+      "north-america": [
+        1797912000000,
+        1797915600000
+      ],
+      "south-america": [
+        1797908400000,
+        1797912000000
+      ],
+      "asia": [
+        1797868800000,
+        1797872400000
+      ],
+      "oceania": [
+        1797886800000,
+        1797890400000
+      ]
+    },
+    "slug": "locked-gate",
+    "url": "https://arcraiders.com/map-conditions/locked-gate"
+  },
+  {
+    "condition": "Matriarch",
+    "map": "Spaceport",
+    "startTime": "2026-12-21T21:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T22:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797886800000,
+        1797890400000
+      ],
+      "north-america": [
+        1797912000000,
+        1797915600000
+      ],
+      "south-america": [
+        1797908400000,
+        1797912000000
+      ],
+      "asia": [
+        1797868800000,
+        1797872400000
+      ],
+      "oceania": [
+        1797886800000,
+        1797890400000
+      ]
+    },
+    "slug": "matriarch",
+    "url": "https://arcraiders.com/map-conditions/matriarch"
+  },
+  {
+    "condition": "Prospecting Probes",
+    "map": "Dam Battlegrounds",
+    "startTime": "2026-12-21T21:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T22:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/probe.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797886800000,
+        1797890400000
+      ],
+      "north-america": [
+        1797912000000,
+        1797915600000
+      ],
+      "south-america": [
+        1797908400000,
+        1797912000000
+      ],
+      "asia": [
+        1797868800000,
+        1797872400000
+      ],
+      "oceania": [
+        1797886800000,
+        1797890400000
+      ]
+    },
+    "slug": "prospecting-probes",
+    "url": "https://arcraiders.com/map-conditions/prospecting-probes"
+  },
+  {
     "startTime": "2026-12-21T20:00:00",
     "condition": "Bird City",
     "map": "Buried City",
@@ -7,7 +415,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T21:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797883200000,
@@ -34,6 +442,244 @@
     "url": "https://arcraiders.com/map-conditions/bird-city"
   },
   {
+    "condition": "Ceasefire",
+    "map": "Stella Montis",
+    "startTime": "2026-12-21T20:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T21:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797883200000,
+        1797886800000
+      ],
+      "north-america": [
+        1797908400000,
+        1797912000000
+      ],
+      "south-america": [
+        1797904800000,
+        1797908400000
+      ],
+      "asia": [
+        1797865200000,
+        1797868800000
+      ],
+      "oceania": [
+        1797883200000,
+        1797886800000
+      ]
+    },
+    "slug": "ceasefire",
+    "url": "https://arcraiders.com/map-conditions/ceasefire"
+  },
+  {
+    "condition": "Close Scrutiny",
+    "map": "Spaceport",
+    "startTime": "2026-12-21T20:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T21:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/closescrutiny.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797883200000,
+        1797886800000
+      ],
+      "north-america": [
+        1797908400000,
+        1797912000000
+      ],
+      "south-america": [
+        1797904800000,
+        1797908400000
+      ],
+      "asia": [
+        1797865200000,
+        1797868800000
+      ],
+      "oceania": [
+        1797883200000,
+        1797886800000
+      ]
+    },
+    "slug": "close-scrutiny",
+    "url": "https://arcraiders.com/map-conditions/close-scrutiny"
+  },
+  {
+    "condition": "Harvester",
+    "map": "Dam Battlegrounds",
+    "startTime": "2026-12-21T20:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T21:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797883200000,
+        1797886800000
+      ],
+      "north-america": [
+        1797908400000,
+        1797912000000
+      ],
+      "south-america": [
+        1797904800000,
+        1797908400000
+      ],
+      "asia": [
+        1797865200000,
+        1797868800000
+      ],
+      "oceania": [
+        1797883200000,
+        1797886800000
+      ]
+    },
+    "slug": "harvester",
+    "url": "https://arcraiders.com/map-conditions/harvester"
+  },
+  {
+    "condition": "Night Raid",
+    "map": "Pendola Pass",
+    "startTime": "2026-12-21T20:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T21:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797883200000,
+        1797886800000
+      ],
+      "north-america": [
+        1797908400000,
+        1797912000000
+      ],
+      "south-america": [
+        1797904800000,
+        1797908400000
+      ],
+      "asia": [
+        1797865200000,
+        1797868800000
+      ],
+      "oceania": [
+        1797883200000,
+        1797886800000
+      ]
+    },
+    "slug": "night-raid",
+    "url": "https://arcraiders.com/map-conditions/night-raid"
+  },
+  {
+    "condition": "Ceasefire",
+    "map": "Buried City",
+    "startTime": "2026-12-21T19:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T20:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797879600000,
+        1797883200000
+      ],
+      "north-america": [
+        1797904800000,
+        1797908400000
+      ],
+      "south-america": [
+        1797901200000,
+        1797904800000
+      ],
+      "asia": [
+        1797861600000,
+        1797865200000
+      ],
+      "oceania": [
+        1797879600000,
+        1797883200000
+      ]
+    },
+    "slug": "ceasefire",
+    "url": "https://arcraiders.com/map-conditions/ceasefire"
+  },
+  {
+    "condition": "Cold Snap",
+    "map": "Spaceport",
+    "startTime": "2026-12-21T19:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T20:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797879600000,
+        1797883200000
+      ],
+      "north-america": [
+        1797904800000,
+        1797908400000
+      ],
+      "south-america": [
+        1797901200000,
+        1797904800000
+      ],
+      "asia": [
+        1797861600000,
+        1797865200000
+      ],
+      "oceania": [
+        1797879600000,
+        1797883200000
+      ]
+    },
+    "slug": "cold-snap",
+    "url": "https://arcraiders.com/map-conditions/cold-snap"
+  },
+  {
+    "condition": "Husk Graveyard",
+    "map": "The Blue Gate",
+    "startTime": "2026-12-21T19:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T20:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/husk-graveyard.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797879600000,
+        1797883200000
+      ],
+      "north-america": [
+        1797904800000,
+        1797908400000
+      ],
+      "south-america": [
+        1797901200000,
+        1797904800000
+      ],
+      "asia": [
+        1797861600000,
+        1797865200000
+      ],
+      "oceania": [
+        1797879600000,
+        1797883200000
+      ]
+    },
+    "slug": "husk-graveyard",
+    "url": "https://arcraiders.com/map-conditions/husk-graveyard"
+  },
+  {
     "startTime": "2026-12-21T19:00:00",
     "condition": "Matriarch",
     "map": "Dam Battlegrounds",
@@ -41,7 +687,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T20:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797879600000,
@@ -75,7 +721,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T19:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797876000000,
@@ -102,6 +748,74 @@
     "url": "https://arcraiders.com/map-conditions/bird-city"
   },
   {
+    "condition": "Ceasefire",
+    "map": "Pendola Pass",
+    "startTime": "2026-12-21T18:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T19:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797876000000,
+        1797879600000
+      ],
+      "north-america": [
+        1797901200000,
+        1797904800000
+      ],
+      "south-america": [
+        1797897600000,
+        1797901200000
+      ],
+      "asia": [
+        1797858000000,
+        1797861600000
+      ],
+      "oceania": [
+        1797876000000,
+        1797879600000
+      ]
+    },
+    "slug": "ceasefire",
+    "url": "https://arcraiders.com/map-conditions/ceasefire"
+  },
+  {
+    "condition": "Harvester",
+    "map": "The Blue Gate",
+    "startTime": "2026-12-21T18:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T19:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797876000000,
+        1797879600000
+      ],
+      "north-america": [
+        1797901200000,
+        1797904800000
+      ],
+      "south-america": [
+        1797897600000,
+        1797901200000
+      ],
+      "asia": [
+        1797858000000,
+        1797861600000
+      ],
+      "oceania": [
+        1797876000000,
+        1797879600000
+      ]
+    },
+    "slug": "harvester",
+    "url": "https://arcraiders.com/map-conditions/harvester"
+  },
+  {
     "startTime": "2026-12-21T18:00:00",
     "condition": "Hurricane",
     "map": "Spaceport",
@@ -109,7 +823,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T19:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/hurricane.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797876000000,
@@ -143,7 +857,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T19:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797876000000,
@@ -170,6 +884,74 @@
     "url": "https://arcraiders.com/map-conditions/night-raid"
   },
   {
+    "condition": "Ceasefire",
+    "map": "Dam Battlegrounds",
+    "startTime": "2026-12-21T17:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T18:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797872400000,
+        1797876000000
+      ],
+      "north-america": [
+        1797897600000,
+        1797901200000
+      ],
+      "south-america": [
+        1797894000000,
+        1797897600000
+      ],
+      "asia": [
+        1797854400000,
+        1797858000000
+      ],
+      "oceania": [
+        1797872400000,
+        1797876000000
+      ]
+    },
+    "slug": "ceasefire",
+    "url": "https://arcraiders.com/map-conditions/ceasefire"
+  },
+  {
+    "condition": "Hidden Bunker",
+    "map": "Spaceport",
+    "startTime": "2026-12-21T17:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T18:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/hiddenbunker.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797872400000,
+        1797876000000
+      ],
+      "north-america": [
+        1797897600000,
+        1797901200000
+      ],
+      "south-america": [
+        1797894000000,
+        1797897600000
+      ],
+      "asia": [
+        1797854400000,
+        1797858000000
+      ],
+      "oceania": [
+        1797872400000,
+        1797876000000
+      ]
+    },
+    "slug": "hidden-bunker",
+    "url": "https://arcraiders.com/map-conditions/hidden-bunker"
+  },
+  {
     "startTime": "2026-12-21T17:00:00",
     "condition": "Lush Blooms",
     "map": "Dam Battlegrounds",
@@ -177,7 +959,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T18:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/lush.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797872400000,
@@ -211,7 +993,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T18:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797872400000,
@@ -245,7 +1027,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797868800000,
@@ -279,7 +1061,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797868800000,
@@ -313,7 +1095,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797868800000,
@@ -347,7 +1129,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797868800000,
@@ -381,7 +1163,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797868800000,
@@ -415,7 +1197,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T16:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797865200000,
@@ -442,6 +1224,40 @@
     "url": "https://arcraiders.com/map-conditions/arc-frigate"
   },
   {
+    "condition": "ARC Frigate",
+    "map": "Pendola Pass",
+    "startTime": "2026-12-21T15:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T16:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797865200000,
+        1797868800000
+      ],
+      "north-america": [
+        1797865200000,
+        1797868800000
+      ],
+      "south-america": [
+        1797865200000,
+        1797868800000
+      ],
+      "asia": [
+        1797865200000,
+        1797868800000
+      ],
+      "oceania": [
+        1797865200000,
+        1797868800000
+      ]
+    },
+    "slug": "arc-frigate",
+    "url": "https://arcraiders.com/map-conditions/arc-frigate"
+  },
+  {
     "condition": "Ceasefire",
     "map": "Buried City",
     "startTime": "2026-12-21T15:00:00",
@@ -449,7 +1265,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T16:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797865200000,
@@ -476,6 +1292,40 @@
     "url": "https://arcraiders.com/map-conditions/ceasefire"
   },
   {
+    "condition": "Ceasefire",
+    "map": "Riven Tides",
+    "startTime": "2026-12-21T15:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T16:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797865200000,
+        1797868800000
+      ],
+      "north-america": [
+        1797865200000,
+        1797868800000
+      ],
+      "south-america": [
+        1797865200000,
+        1797868800000
+      ],
+      "asia": [
+        1797865200000,
+        1797868800000
+      ],
+      "oceania": [
+        1797865200000,
+        1797868800000
+      ]
+    },
+    "slug": "ceasefire",
+    "url": "https://arcraiders.com/map-conditions/ceasefire"
+  },
+  {
     "condition": "Electromagnetic Storm",
     "map": "The Blue Gate",
     "startTime": "2026-12-21T15:00:00",
@@ -483,7 +1333,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T16:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/electrical.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797865200000,
@@ -510,6 +1360,40 @@
     "url": "https://arcraiders.com/map-conditions/electromagnetic-storm"
   },
   {
+    "condition": "Hurricane",
+    "map": "Dam Battlegrounds",
+    "startTime": "2026-12-21T15:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T16:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/hurricane.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797865200000,
+        1797868800000
+      ],
+      "north-america": [
+        1797865200000,
+        1797868800000
+      ],
+      "south-america": [
+        1797865200000,
+        1797868800000
+      ],
+      "asia": [
+        1797865200000,
+        1797868800000
+      ],
+      "oceania": [
+        1797865200000,
+        1797868800000
+      ]
+    },
+    "slug": "hurricane",
+    "url": "https://arcraiders.com/map-conditions/hurricane"
+  },
+  {
     "condition": "Matriarch",
     "map": "Spaceport",
     "startTime": "2026-12-21T15:00:00",
@@ -517,7 +1401,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T16:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797865200000,
@@ -544,6 +1428,40 @@
     "url": "https://arcraiders.com/map-conditions/matriarch"
   },
   {
+    "condition": "Redirection",
+    "map": "Pendola Pass",
+    "startTime": "2026-12-21T15:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T16:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/redirection.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797865200000,
+        1797868800000
+      ],
+      "north-america": [
+        1797865200000,
+        1797868800000
+      ],
+      "south-america": [
+        1797865200000,
+        1797868800000
+      ],
+      "asia": [
+        1797865200000,
+        1797868800000
+      ],
+      "oceania": [
+        1797865200000,
+        1797868800000
+      ]
+    },
+    "slug": "redirection",
+    "url": "https://arcraiders.com/map-conditions/redirection"
+  },
+  {
     "condition": "Bird City",
     "map": "Buried City",
     "startTime": "2026-12-21T14:00:00",
@@ -551,7 +1469,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T15:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797861600000,
@@ -585,7 +1503,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T15:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797861600000,
@@ -612,6 +1530,40 @@
     "url": "https://arcraiders.com/map-conditions/ceasefire"
   },
   {
+    "condition": "Cold Snap",
+    "map": "Spaceport",
+    "startTime": "2026-12-21T14:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T15:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797861600000,
+        1797865200000
+      ],
+      "north-america": [
+        1797861600000,
+        1797865200000
+      ],
+      "south-america": [
+        1797861600000,
+        1797865200000
+      ],
+      "asia": [
+        1797861600000,
+        1797865200000
+      ],
+      "oceania": [
+        1797861600000,
+        1797865200000
+      ]
+    },
+    "slug": "cold-snap",
+    "url": "https://arcraiders.com/map-conditions/cold-snap"
+  },
+  {
     "condition": "Harvester",
     "map": "Spaceport",
     "startTime": "2026-12-21T14:00:00",
@@ -619,7 +1571,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T15:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797861600000,
@@ -653,7 +1605,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T15:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/hurricane.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797861600000,
@@ -687,7 +1639,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T15:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797861600000,
@@ -721,7 +1673,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T14:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797858000000,
@@ -755,7 +1707,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T14:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/closescrutiny.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797858000000,
@@ -789,7 +1741,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T14:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797858000000,
@@ -823,7 +1775,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T14:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/launchtowerloot.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797858000000,
@@ -857,7 +1809,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T14:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797858000000,
@@ -884,6 +1836,40 @@
     "url": "https://arcraiders.com/map-conditions/matriarch"
   },
   {
+    "map": "Pendola Pass",
+    "startTime": "2026-12-21T13:00:00",
+    "condition": "Redirection",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T14:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/redirection.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797858000000,
+        1797861600000
+      ],
+      "north-america": [
+        1797858000000,
+        1797861600000
+      ],
+      "south-america": [
+        1797858000000,
+        1797861600000
+      ],
+      "asia": [
+        1797858000000,
+        1797861600000
+      ],
+      "oceania": [
+        1797858000000,
+        1797861600000
+      ]
+    },
+    "slug": "redirection",
+    "url": "https://arcraiders.com/map-conditions/redirection"
+  },
+  {
     "map": "Buried City",
     "startTime": "2026-12-21T12:00:00",
     "condition": "Bird City",
@@ -891,7 +1877,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T13:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797854400000,
@@ -925,7 +1911,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T13:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797854400000,
@@ -952,6 +1938,74 @@
     "url": "https://arcraiders.com/map-conditions/ceasefire"
   },
   {
+    "condition": "Ceasefire",
+    "map": "Spaceport",
+    "startTime": "2026-12-21T12:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T13:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797854400000,
+        1797858000000
+      ],
+      "north-america": [
+        1797854400000,
+        1797858000000
+      ],
+      "south-america": [
+        1797854400000,
+        1797858000000
+      ],
+      "asia": [
+        1797854400000,
+        1797858000000
+      ],
+      "oceania": [
+        1797854400000,
+        1797858000000
+      ]
+    },
+    "slug": "ceasefire",
+    "url": "https://arcraiders.com/map-conditions/ceasefire"
+  },
+  {
+    "map": "The Blue Gate",
+    "startTime": "2026-12-21T12:00:00",
+    "condition": "Cold Snap",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T13:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797854400000,
+        1797858000000
+      ],
+      "north-america": [
+        1797854400000,
+        1797858000000
+      ],
+      "south-america": [
+        1797854400000,
+        1797858000000
+      ],
+      "asia": [
+        1797854400000,
+        1797858000000
+      ],
+      "oceania": [
+        1797854400000,
+        1797858000000
+      ]
+    },
+    "slug": "cold-snap",
+    "url": "https://arcraiders.com/map-conditions/cold-snap"
+  },
+  {
     "map": "Dam Battlegrounds",
     "startTime": "2026-12-21T12:00:00",
     "condition": "Harvester",
@@ -959,7 +2013,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T13:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797854400000,
@@ -986,6 +2040,40 @@
     "url": "https://arcraiders.com/map-conditions/harvester"
   },
   {
+    "condition": "Launch Tower Loot",
+    "map": "Spaceport",
+    "startTime": "2026-12-21T12:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T13:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/launchtowerloot.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797854400000,
+        1797858000000
+      ],
+      "north-america": [
+        1797854400000,
+        1797858000000
+      ],
+      "south-america": [
+        1797854400000,
+        1797858000000
+      ],
+      "asia": [
+        1797854400000,
+        1797858000000
+      ],
+      "oceania": [
+        1797854400000,
+        1797858000000
+      ]
+    },
+    "slug": "launch-tower-loot",
+    "url": "https://arcraiders.com/map-conditions/launch-tower-loot"
+  },
+  {
     "map": "The Blue Gate",
     "startTime": "2026-12-21T12:00:00",
     "condition": "Locked Gate",
@@ -993,7 +2081,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T13:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/lockedgate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797854400000,
@@ -1020,6 +2108,40 @@
     "url": "https://arcraiders.com/map-conditions/locked-gate"
   },
   {
+    "map": "Dam Battlegrounds",
+    "startTime": "2026-12-21T12:00:00",
+    "condition": "Matriarch",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 120,
+    "endTime": "2026-12-21T14:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797854400000,
+        1797861600000
+      ],
+      "north-america": [
+        1797854400000,
+        1797861600000
+      ],
+      "south-america": [
+        1797854400000,
+        1797861600000
+      ],
+      "asia": [
+        1797854400000,
+        1797861600000
+      ],
+      "oceania": [
+        1797854400000,
+        1797861600000
+      ]
+    },
+    "slug": "matriarch",
+    "url": "https://arcraiders.com/map-conditions/matriarch"
+  },
+  {
     "map": "Spaceport",
     "startTime": "2026-12-21T12:00:00",
     "condition": "Night Raid",
@@ -1027,7 +2149,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T13:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797854400000,
@@ -1054,6 +2176,74 @@
     "url": "https://arcraiders.com/map-conditions/night-raid"
   },
   {
+    "map": "Pendola Pass",
+    "startTime": "2026-12-21T12:00:00",
+    "condition": "Redirection",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 60,
+    "endTime": "2026-12-21T13:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/redirection.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797854400000,
+        1797858000000
+      ],
+      "north-america": [
+        1797854400000,
+        1797858000000
+      ],
+      "south-america": [
+        1797854400000,
+        1797858000000
+      ],
+      "asia": [
+        1797854400000,
+        1797858000000
+      ],
+      "oceania": [
+        1797854400000,
+        1797858000000
+      ]
+    },
+    "slug": "redirection",
+    "url": "https://arcraiders.com/map-conditions/redirection"
+  },
+  {
+    "condition": "Snowblind",
+    "map": "Pendola Pass",
+    "startTime": "2026-12-21T12:00:00",
+    "createdAt": "2026-12-20T15:50:27.214000",
+    "durationMinutes": 120,
+    "endTime": "2026-12-21T14:00:00",
+    "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
+    "regionTimestamps": {
+      "europe": [
+        1797854400000,
+        1797861600000
+      ],
+      "north-america": [
+        1797854400000,
+        1797861600000
+      ],
+      "south-america": [
+        1797854400000,
+        1797861600000
+      ],
+      "asia": [
+        1797854400000,
+        1797861600000
+      ],
+      "oceania": [
+        1797854400000,
+        1797861600000
+      ]
+    },
+    "slug": "snowblind",
+    "url": "https://arcraiders.com/map-conditions/snowblind"
+  },
+  {
     "map": "Spaceport",
     "startTime": "2026-12-21T11:00:00",
     "condition": "Ceasefire",
@@ -1061,7 +2251,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797850800000,
@@ -1095,7 +2285,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797850800000,
@@ -1129,7 +2319,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/closescrutiny.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797850800000,
@@ -1163,7 +2353,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797850800000,
@@ -1197,7 +2387,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797850800000,
@@ -1231,7 +2421,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797850800000,
@@ -1265,7 +2455,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797850800000,
@@ -1299,7 +2489,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/probe.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797850800000,
@@ -1333,7 +2523,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797847200000,
@@ -1367,7 +2557,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797847200000,
@@ -1401,7 +2591,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797847200000,
@@ -1435,7 +2625,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797847200000,
@@ -1469,7 +2659,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/electrical.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797847200000,
@@ -1503,7 +2693,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797847200000,
@@ -1537,7 +2727,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/lush.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797847200000,
@@ -1571,7 +2761,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797847200000,
@@ -1605,7 +2795,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/probe.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797847200000,
@@ -1639,7 +2829,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797847200000,
@@ -1673,7 +2863,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T10:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797843600000,
@@ -1707,7 +2897,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T10:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797843600000,
@@ -1741,7 +2931,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T10:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/husk-graveyard.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797843600000,
@@ -1775,7 +2965,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T10:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/lush.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797843600000,
@@ -1809,7 +2999,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T10:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797843600000,
@@ -1843,7 +3033,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T10:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797843600000,
@@ -1877,7 +3067,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797840000000,
@@ -1911,7 +3101,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797840000000,
@@ -1945,7 +3135,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797840000000,
@@ -1979,7 +3169,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797840000000,
@@ -2013,7 +3203,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797840000000,
@@ -2047,7 +3237,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797840000000,
@@ -2081,7 +3271,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/hiddenbunker.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797840000000,
@@ -2115,7 +3305,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797840000000,
@@ -2149,7 +3339,7 @@
     "durationMinutes": 120,
     "endTime": "2026-12-21T10:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/redirection.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797840000000,
@@ -2183,7 +3373,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T08:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797836400000,
@@ -2217,7 +3407,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T08:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797836400000,
@@ -2251,7 +3441,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T08:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797836400000,
@@ -2285,7 +3475,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T08:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797836400000,
@@ -2319,7 +3509,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T08:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/lush.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797836400000,
@@ -2353,7 +3543,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T08:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797836400000,
@@ -2387,7 +3577,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T08:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797836400000,
@@ -2421,7 +3611,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T08:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/redirection.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797836400000,
@@ -2455,7 +3645,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T07:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797832800000,
@@ -2489,7 +3679,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T07:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797832800000,
@@ -2523,7 +3713,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T07:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797832800000,
@@ -2557,7 +3747,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T07:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/electrical.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797832800000,
@@ -2591,7 +3781,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T07:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797832800000,
@@ -2625,7 +3815,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T07:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/hiddenbunker.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797832800000,
@@ -2659,7 +3849,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T07:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797832800000,
@@ -2693,7 +3883,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T07:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797832800000,
@@ -2727,7 +3917,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T07:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/redirection.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797832800000,
@@ -2761,7 +3951,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T07:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797832800000,
@@ -2795,7 +3985,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T06:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797829200000,
@@ -2829,7 +4019,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T06:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797829200000,
@@ -2863,7 +4053,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T06:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797829200000,
@@ -2897,7 +4087,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T06:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/closescrutiny.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797829200000,
@@ -2931,7 +4121,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T06:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/electrical.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797829200000,
@@ -2965,7 +4155,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T06:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797829200000,
@@ -2999,7 +4189,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T06:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/lush.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797829200000,
@@ -3033,7 +4223,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T06:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797829200000,
@@ -3067,7 +4257,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T05:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797825600000,
@@ -3101,7 +4291,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T05:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797825600000,
@@ -3135,7 +4325,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T05:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797825600000,
@@ -3169,7 +4359,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T05:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797825600000,
@@ -3203,7 +4393,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T05:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797825600000,
@@ -3237,7 +4427,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T05:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797825600000,
@@ -3271,7 +4461,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T05:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797825600000,
@@ -3305,7 +4495,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T04:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797822000000,
@@ -3339,7 +4529,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T04:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797822000000,
@@ -3373,7 +4563,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T04:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797822000000,
@@ -3407,7 +4597,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T04:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/closescrutiny.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797822000000,
@@ -3441,7 +4631,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T04:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/launchtowerloot.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797822000000,
@@ -3475,7 +4665,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T04:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/lush.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797822000000,
@@ -3509,7 +4699,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T04:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797822000000,
@@ -3543,7 +4733,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T04:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797822000000,
@@ -3577,7 +4767,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T04:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/redirection.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797822000000,
@@ -3611,7 +4801,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T03:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797818400000,
@@ -3645,7 +4835,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T03:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797818400000,
@@ -3679,7 +4869,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T03:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797818400000,
@@ -3713,7 +4903,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T03:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797818400000,
@@ -3747,7 +4937,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T03:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797818400000,
@@ -3781,7 +4971,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T03:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/hurricane.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797818400000,
@@ -3815,7 +5005,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T03:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797818400000,
@@ -3849,7 +5039,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T03:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/probe.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797818400000,
@@ -3883,7 +5073,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T03:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797818400000,
@@ -3917,7 +5107,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T02:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797814800000,
@@ -3951,7 +5141,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T02:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797814800000,
@@ -3985,7 +5175,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T02:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/lockedgate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797814800000,
@@ -4019,7 +5209,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T02:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797814800000,
@@ -4053,7 +5243,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T02:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/probe.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797814800000,
@@ -4087,7 +5277,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T02:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/redirection.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797814800000,
@@ -4121,7 +5311,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T01:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797811200000,
@@ -4155,7 +5345,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T01:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797811200000,
@@ -4189,7 +5379,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T01:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797811200000,
@@ -4223,7 +5413,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T01:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797811200000,
@@ -4257,7 +5447,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T01:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797811200000,
@@ -4291,7 +5481,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T01:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797811200000,
@@ -4325,7 +5515,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T01:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/hiddenbunker.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797811200000,
@@ -4359,7 +5549,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T01:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797811200000,
@@ -4393,7 +5583,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T00:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797807600000,
@@ -4427,7 +5617,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T00:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797807600000,
@@ -4461,7 +5651,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T00:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/electrical.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797807600000,
@@ -4495,7 +5685,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T00:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797807600000,
@@ -4529,7 +5719,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T00:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/husk-graveyard.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797807600000,
@@ -4563,7 +5753,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T00:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797807600000,
@@ -4597,7 +5787,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T00:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797807600000,
@@ -4631,7 +5821,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-21T00:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/redirection.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797807600000,
@@ -4665,7 +5855,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T23:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797804000000,
@@ -4699,7 +5889,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T23:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797804000000,
@@ -4733,7 +5923,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T23:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797804000000,
@@ -4767,7 +5957,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T23:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797804000000,
@@ -4801,7 +5991,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T23:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797804000000,
@@ -4835,7 +6025,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T23:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797804000000,
@@ -4869,7 +6059,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T23:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797804000000,
@@ -4903,7 +6093,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T23:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797804000000,
@@ -4937,7 +6127,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T23:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797804000000,
@@ -4971,7 +6161,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T22:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797800400000,
@@ -5005,7 +6195,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T22:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797800400000,
@@ -5039,7 +6229,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T22:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797800400000,
@@ -5073,7 +6263,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T22:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/launchtowerloot.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797800400000,
@@ -5107,7 +6297,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T22:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797800400000,
@@ -5141,7 +6331,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T21:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797796800000,
@@ -5175,7 +6365,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T21:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797796800000,
@@ -5209,7 +6399,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T21:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797796800000,
@@ -5243,7 +6433,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T21:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797796800000,
@@ -5277,7 +6467,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T21:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/lush.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797796800000,
@@ -5311,7 +6501,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T21:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797796800000,
@@ -5345,7 +6535,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T21:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797796800000,
@@ -5379,7 +6569,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T20:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797793200000,
@@ -5413,7 +6603,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T20:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797793200000,
@@ -5447,7 +6637,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T20:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797793200000,
@@ -5481,7 +6671,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T20:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/closescrutiny.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797793200000,
@@ -5515,7 +6705,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T20:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/electrical.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797793200000,
@@ -5549,7 +6739,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T20:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797793200000,
@@ -5583,7 +6773,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T20:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797793200000,
@@ -5617,7 +6807,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T20:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/probe.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797793200000,
@@ -5651,7 +6841,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T20:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/redirection.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797793200000,
@@ -5685,7 +6875,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T19:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797789600000,
@@ -5719,7 +6909,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T19:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797789600000,
@@ -5753,7 +6943,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T19:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797789600000,
@@ -5787,7 +6977,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T19:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797789600000,
@@ -5821,7 +7011,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T19:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/closescrutiny.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797789600000,
@@ -5855,7 +7045,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T19:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797789600000,
@@ -5889,7 +7079,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T19:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797789600000,
@@ -5923,7 +7113,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T19:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/probe.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797789600000,
@@ -5957,7 +7147,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T19:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797789600000,
@@ -5991,7 +7181,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T18:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797786000000,
@@ -6025,7 +7215,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T18:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797786000000,
@@ -6059,7 +7249,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T18:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797786000000,
@@ -6093,7 +7283,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T18:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/electrical.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797786000000,
@@ -6127,7 +7317,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T18:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797786000000,
@@ -6161,7 +7351,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T18:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797786000000,
@@ -6195,7 +7385,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797782400000,
@@ -6229,7 +7419,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797782400000,
@@ -6263,7 +7453,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797782400000,
@@ -6297,7 +7487,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797782400000,
@@ -6331,7 +7521,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797782400000,
@@ -6365,7 +7555,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797782400000,
@@ -6399,7 +7589,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/lush.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797782400000,
@@ -6433,7 +7623,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797782400000,
@@ -6467,7 +7657,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797782400000,
@@ -6501,7 +7691,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T17:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797782400000,
@@ -6535,7 +7725,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T16:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797778800000,
@@ -6569,7 +7759,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T16:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797778800000,
@@ -6603,7 +7793,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T16:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797778800000,
@@ -6637,7 +7827,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T16:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797778800000,
@@ -6671,7 +7861,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T16:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/launchtowerloot.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797778800000,
@@ -6705,7 +7895,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T16:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797778800000,
@@ -6739,7 +7929,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T16:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797778800000,
@@ -6807,7 +7997,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T15:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797775200000,
@@ -6841,7 +8031,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T15:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797775200000,
@@ -6909,7 +8099,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T15:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797775200000,
@@ -6943,7 +8133,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T15:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/hiddenbunker.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797775200000,
@@ -7011,7 +8201,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T15:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797775200000,
@@ -7079,7 +8269,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T14:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/arcfrigate.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797771600000,
@@ -7147,7 +8337,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T14:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797771600000,
@@ -7249,7 +8439,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T14:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797771600000,
@@ -7283,7 +8473,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T14:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797771600000,
@@ -7317,7 +8507,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T14:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/cache.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797771600000,
@@ -7351,7 +8541,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T13:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797768000000,
@@ -7385,7 +8575,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T13:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797768000000,
@@ -7453,7 +8643,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T13:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797768000000,
@@ -7487,7 +8677,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T13:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797768000000,
@@ -7555,7 +8745,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797764400000,
@@ -7589,7 +8779,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/coldsnap.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797764400000,
@@ -7657,7 +8847,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797764400000,
@@ -7691,7 +8881,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/probe.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797764400000,
@@ -7759,7 +8949,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T12:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797764400000,
@@ -7793,7 +8983,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797760800000,
@@ -7861,7 +9051,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797760800000,
@@ -7895,7 +9085,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797760800000,
@@ -7929,7 +9119,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/hurricane.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797760800000,
@@ -7997,7 +9187,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T11:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797760800000,
@@ -8031,7 +9221,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T10:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797757200000,
@@ -8065,7 +9255,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T10:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/electrical.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797757200000,
@@ -8099,7 +9289,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T10:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/matriarch.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797757200000,
@@ -8133,7 +9323,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T10:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/snowblind.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797757200000,
@@ -8167,7 +9357,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/birdcity.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797753600000,
@@ -8201,7 +9391,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/ceasefire.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797753600000,
@@ -8235,7 +9425,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/closescrutiny.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797753600000,
@@ -8269,7 +9459,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/harvester.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797753600000,
@@ -8337,7 +9527,7 @@
     "durationMinutes": 60,
     "endTime": "2026-12-20T09:00:00",
     "icon": "https://static.metaforge.app/arc-raiders/custom/night.webp",
-    "lastSeenAt": "2026-12-20T10:36:43.161000",
+    "lastSeenAt": "2026-12-20T15:50:27.214000",
     "regionTimestamps": {
       "europe": [
         1797753600000,
